@@ -42,20 +42,68 @@ const contactMethods = [
       </p>
     </div>
 
-    <div class="contact-grid">
-      {contactMethods.map((method) => (
-        <a 
-          href={method.href}
-          class={`contact-card contact-${method.type}`}
-          target={method.external ? "_blank" : undefined}
-          rel={method.external ? "noopener noreferrer" : undefined}
-        >
-          <!-- Pattern Background -->
-          <div class="contact-pattern">
-            <div class="pattern-element"></div>
+    <div class="contact-layout">
+      <!-- Formulario de contacto -->
+      <div class="contact-form-wrapper">
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" class="form-label">Nombre completo <span class="required">*</span></label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Correo electrónico <span class="required">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required />
+            </div>
           </div>
           
-          <div class="contact-content">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone" class="form-label">Teléfono</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+51 999 999 999" />
+            </div>
+            <div class="form-group">
+              <label for="company" class="form-label">Empresa/Institución</label>
+              <input type="text" id="company" name="company" class="form-input" placeholder="Nombre de tu empresa" />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject" class="form-label">Asunto <span class="required">*</span></label>
+            <select id="subject" name="subject" class="form-input form-select" required>
+              <option value="">Selecciona un tema</option>
+              <option value="cotizacion">Solicitar cotización</option>
+              <option value="importacion">Consulta sobre importación</option>
+              <option value="equipos">Información de equipos</option>
+              <option value="soporte">Soporte técnico</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">Mensaje <span class="required">*</span></label>
+            <textarea id="message" name="message" class="form-input form-textarea" rows="4" placeholder="Cuéntanos sobre el equipo que necesitas importar..." required></textarea>
+          </div>
+          
+          <button type="submit" class="form-submit">
+            <span>Enviar mensaje</span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Métodos de contacto rápido -->
+      <div class="contact-methods">
+        <h3 class="methods-title">O contáctanos directamente</h3>
+        {contactMethods.map((method) => (
+          <a 
+            href={method.href}
+            class={`contact-card contact-${method.type}`}
+            target={method.external ? "_blank" : undefined}
+            rel={method.external ? "noopener noreferrer" : undefined}
+          >
             <div class="contact-icon">
               {method.type === "whatsapp" && (
                 <svg fill="currentColor" viewBox="0 0 24 24">
@@ -73,21 +121,16 @@ const contactMethods = [
                 </svg>
               )}
             </div>
-            <div class="contact-text">
-              <h3 class="contact-title">{method.title}</h3>
-              <p class="contact-description">{method.description}</p>
+            <div class="contact-info">
+              <span class="contact-title">{method.title}</span>
               <span class="contact-value">{method.value}</span>
             </div>
-            
-            <div class="contact-cta">
-              <span>Contactar</span>
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
-            </div>
-          </div>
-        </a>
-      ))}
+            <svg class="contact-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -109,163 +152,184 @@ const contactMethods = [
     margin-right: auto;
   }
 
-  /* Masonry Grid */
-  .contact-grid {
+  /* Layout principal */
+  .contact-layout {
     display: grid;
-    gap: 1rem;
+    gap: 2rem;
     grid-template-columns: 1fr;
-    max-width: 64rem;
+    max-width: 72rem;
     margin: 0 auto;
   }
 
-  @media (min-width: 640px) {
-    .contact-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    /* Si hay 3 elementos, el último ocupa todo el ancho */
-    .contact-card:last-child:nth-child(odd) {
-      grid-column: span 2;
+  @media (min-width: 1024px) {
+    .contact-layout {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
     }
   }
 
-  @media (min-width: 1024px) {
-    .contact-grid {
+  /* Formulario */
+  .contact-form-wrapper {
+    background-color: var(--color-bg-secondary);
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .contact-form-wrapper {
+      padding: 2rem;
+    }
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .form-row {
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
     }
+  }
 
-    /* Estilos especiales para la card expandida */
-    .contact-card:last-child:nth-child(odd) .contact-content {
-      flex-direction: row;
-      align-items: center;
-      gap: 2rem;
-    }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 
-    .contact-card:last-child:nth-child(odd) .contact-icon {
-      margin-bottom: 0;
-      width: 4rem;
-      height: 4rem;
-    }
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
 
-    .contact-card:last-child:nth-child(odd) .contact-icon svg {
-      width: 2rem;
-      height: 2rem;
-    }
+  .required {
+    color: #ef4444;
+  }
 
-    .contact-card:last-child:nth-child(odd) .contact-text {
-      flex: 1;
-    }
+  .form-input {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    transition: all var(--transition-normal);
+    width: 100%;
+  }
 
-    .contact-card:last-child:nth-child(odd) .contact-cta {
-      margin-top: 0;
-      flex-shrink: 0;
+  .form-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px rgba(77, 89, 250, 0.1);
+  }
+
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+    padding-right: 2.5rem;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .form-submit {
+      width: auto;
     }
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(77, 89, 250, 0.4);
+  }
+
+  .form-submit:active {
+    transform: translateY(0);
+  }
+
+  /* Métodos de contacto */
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .methods-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
   }
 
   .contact-card {
-    position: relative;
-    border-radius: 1rem;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
     background-color: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
-    transition: all var(--transition-slow);
-    display: block;
+    border-radius: 0.75rem;
+    transition: all var(--transition-normal);
+    text-decoration: none;
   }
 
   .contact-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-xl);
-  }
-
-  /* Pattern backgrounds */
-  .contact-pattern {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 35%;
-    min-height: 70px;
-    overflow: hidden;
-  }
-
-  .pattern-element {
-    width: 100%;
-    height: 100%;
-    opacity: 0.6;
-  }
-
-  /* WhatsApp Pattern - Dots */
-  .contact-whatsapp .pattern-element {
-    background-image: radial-gradient(circle, rgba(37, 211, 102, 0.3) 2px, transparent 2px);
-    background-size: 20px 20px;
-    background-color: rgba(37, 211, 102, 0.05);
-  }
-
-  .contact-whatsapp:hover {
-    border-color: #25d366;
-  }
-
-  /* Email Pattern - Lines */
-  .contact-email .pattern-element {
-    background: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 10px,
-      rgba(77, 89, 250, 0.1) 10px,
-      rgba(77, 89, 250, 0.1) 20px
-    );
-    background-color: rgba(77, 89, 250, 0.03);
-  }
-
-  .contact-email:hover {
-    border-color: var(--color-brand-primary);
-  }
-
-  /* Phone Pattern - Grid */
-  .contact-phone .pattern-element {
-    background-image: 
-      linear-gradient(rgba(69, 115, 222, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(69, 115, 222, 0.1) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-color: rgba(69, 115, 222, 0.02);
-  }
-
-  .contact-phone:hover {
-    border-color: var(--color-brand-secondary);
-  }
-
-  /* Content */
-  .contact-content {
-    position: relative;
-    z-index: 1;
-    padding: 1.5rem;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .contact-text {
-    flex: 1;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 
   .contact-icon {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.625rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1rem;
     flex-shrink: 0;
   }
 
   .contact-icon svg {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
-  /* Icon colors */
   .contact-whatsapp .contact-icon {
     background-color: rgba(37, 211, 102, 0.15);
     color: #25d366;
@@ -281,106 +345,44 @@ const contactMethods = [
     color: var(--color-brand-secondary);
   }
 
-  .contact-title {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.25rem;
-    color: var(--color-text);
-    margin-bottom: 0.5rem;
+  .contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
   }
 
-  .contact-description {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    margin-bottom: 0.75rem;
+  .contact-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-text);
   }
 
   .contact-value {
-    font-weight: 600;
-    font-size: 0.9rem;
-    display: block;
-    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
   }
 
-  .contact-whatsapp .contact-value {
-    color: #25d366;
-  }
-
-  .contact-email .contact-value {
-    color: var(--color-brand-primary);
-  }
-
-  .contact-phone .contact-value {
-    color: var(--color-brand-secondary);
-  }
-
-  .contact-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
-    font-size: 0.875rem;
-    padding: 0.625rem 1rem;
-    border-radius: 0.5rem;
+  .contact-arrow {
+    color: var(--color-text-muted);
     transition: all var(--transition-normal);
-    width: fit-content;
+    flex-shrink: 0;
   }
 
-  .contact-cta svg {
-    width: 1rem;
-    height: 1rem;
-    transition: transform var(--transition-normal);
-  }
-
-  .contact-card:hover .contact-cta svg {
+  .contact-card:hover .contact-arrow {
+    color: var(--color-brand-primary);
     transform: translateX(4px);
   }
 
-  .contact-whatsapp .contact-cta {
-    background-color: rgba(37, 211, 102, 0.1);
-    color: #25d366;
+  .contact-whatsapp:hover {
+    border-color: #25d366;
   }
 
-  .contact-whatsapp:hover .contact-cta {
-    background-color: #25d366;
-    color: white;
+  .contact-email:hover {
+    border-color: var(--color-brand-primary);
   }
 
-  .contact-email .contact-cta {
-    background-color: rgba(77, 89, 250, 0.1);
-    color: var(--color-brand-primary);
-  }
-
-  .contact-email:hover .contact-cta {
-    background-color: var(--color-brand-primary);
-    color: white;
-  }
-
-  .contact-phone .contact-cta {
-    background-color: rgba(69, 115, 222, 0.1);
-    color: var(--color-brand-secondary);
-  }
-
-  .contact-phone:hover .contact-cta {
-    background-color: var(--color-brand-secondary);
-    color: white;
-  }
-
-  .contact-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: 0.875rem;
-  }
-
-  .footer-icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
-    color: var(--color-brand-primary);
+  .contact-phone:hover {
+    border-color: var(--color-brand-secondary);
   }
 </style>

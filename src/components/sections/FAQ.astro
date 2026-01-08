@@ -229,16 +229,17 @@ for (let i = 0; i < faqItems.length; i += 3) {
   /* Desktop Accordion */
   .faq-container {
     display: none;
-    max-width: 48rem;
+    max-width: 72rem;
     margin-left: auto;
     margin-right: auto;
-    flex-direction: column;
     gap: 1rem;
   }
 
   @media (min-width: 768px) {
     .faq-container {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
     }
   }
 
