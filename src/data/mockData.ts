@@ -11,90 +11,90 @@ import type {
 
 export const services: Service[] = [
   {
-    id: "importacion",
-    icon: "IconPackage",
-    title: "Importación de Equipos Científicos",
+    id: "microscopios",
+    icon: "IconMicroscope",
+    title: "Microscopios y Óptica",
     description:
-      "Gestión integral de importación de instrumentos y equipos de laboratorio con todas las certificaciones necesarias.",
+      "Microscopios ópticos, electrónicos y de fluorescencia de las mejores marcas internacionales.",
     features: [
-      "Trámites aduaneros completos",
-      "Certificaciones FDA y CE",
-      "Seguro internacional",
-      "Seguimiento en tiempo real",
+      "Microscopios ópticos",
+      "Microscopios electrónicos",
+      "Estereomicroscopios",
+      "Accesorios y lentes",
     ],
   },
   {
-    id: "distribucion",
-    icon: "IconTruck",
-    title: "Distribución Nacional",
+    id: "centrifugas",
+    icon: "IconRotate",
+    title: "Centrífugas y Rotores",
     description:
-      "Red de distribución especializada que cubre todo el territorio peruano con equipos sensibles.",
+      "Centrífugas de alta velocidad, ultracentrífugas y microcentrífugas para todo tipo de laboratorio.",
     features: [
-      "Cobertura nacional",
-      "Transporte especializado",
-      "Rastreo GPS",
-      "Entrega en 24-48h",
+      "Centrífugas clínicas",
+      "Ultracentrífugas",
+      "Microcentrífugas",
+      "Rotores especializados",
     ],
   },
   {
-    id: "certificacion",
-    icon: "IconCertificate",
-    title: "Certificaciones y Registros",
+    id: "analisis",
+    icon: "IconFlask",
+    title: "Equipos de Análisis",
     description:
-      "Asesoría y gestión de registros sanitarios, permisos DIGEMID y certificaciones de calidad.",
+      "Espectrofotómetros, cromatógrafos y analizadores para control de calidad e investigación.",
     features: [
-      "Registro DIGEMID",
-      "Certificados de calidad",
-      "Documentación técnica",
-      "Validación de equipos",
+      "Espectrofotómetros UV-Vis",
+      "Cromatógrafos HPLC",
+      "Analizadores químicos",
+      "Equipos de PCR",
     ],
   },
   {
-    id: "consultoria",
-    icon: "IconBulb",
-    title: "Consultoría Especializada",
+    id: "refrigeracion",
+    icon: "IconSnowflake",
+    title: "Refrigeración Científica",
     description:
-      "Asesoramiento experto en selección de equipos, optimización logística y cumplimiento normativo.",
+      "Ultracongeladores, refrigeradores de laboratorio y sistemas de criopreservación.",
     features: [
-      "Selección de equipos",
-      "Análisis de costos",
-      "Optimización de procesos",
-      "Capacitación técnica",
+      "Ultracongeladores -80°C",
+      "Refrigeradores de laboratorio",
+      "Tanques de nitrógeno",
+      "Cámaras climáticas",
     ],
   },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
-    id: "contacto",
+    id: "consulta",
     step: 1,
-    title: "Contacto Inicial",
+    title: "Consulta tu Equipo",
     description:
-      "Nos cuentas tus necesidades y te asesoramos sobre las mejores opciones disponibles.",
+      "Cuéntanos qué equipo necesitas y te asesoramos sobre las mejores opciones del mercado.",
     icon: "IconPhone",
   },
   {
     id: "cotizacion",
     step: 2,
-    title: "Cotización Detallada",
+    title: "Cotización Personalizada",
     description:
-      "Elaboramos una propuesta completa con costos, tiempos y alternativas de financiamiento.",
+      "Recibe una propuesta detallada con precios, especificaciones técnicas y opciones de pago.",
     icon: "IconFileText",
   },
   {
-    id: "importacion",
+    id: "compra",
     step: 3,
-    title: "Importación y Trámites",
+    title: "Compra Segura",
     description:
-      "Gestionamos toda la logística internacional y trámites aduaneros necesarios.",
-    icon: "IconWorld",
+      "Procesa tu pedido con total seguridad. Nos encargamos de la importación y trámites.",
+    icon: "IconShoppingCart",
   },
   {
     id: "entrega",
     step: 4,
     title: "Entrega e Instalación",
     description:
-      "Entregamos el equipo en tu ubicación e incluimos instalación y capacitación inicial.",
+      "Recibe tu equipo con instalación profesional, garantía completa y capacitación incluida.",
     icon: "IconCheck",
   },
 ];
@@ -262,44 +262,44 @@ export const partners: Partner[] = [
 
 export const socialProof: SocialProof[] = [
   { label: "Años de experiencia", value: "15+" },
-  { label: "Importaciones exitosas", value: "500+" },
+  { label: "Equipos vendidos", value: "500+" },
   { label: "Clientes satisfechos", value: "200+" },
-  { label: "Países de origen", value: "25+" },
+  { label: "Marcas disponibles", value: "50+" },
 ];
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "slide-1",
-    title: "Importación de",
+    title: "Venta de",
     highlight: "Equipos Científicos",
     description:
-      "Somos especialistas en logística e importación de equipamiento científico para laboratorios, universidades e instituciones de investigación en Perú.",
+      "Vendemos equipamiento científico de las mejores marcas internacionales para laboratorios, universidades e instituciones de investigación en Perú.",
     image:
       "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&h=800&fit=crop&auto=format&q=80",
     imageAlt: "Laboratorio científico moderno con equipos de última generación",
     layout: "left",
     ctaPrimary: { text: "Solicitar Cotización", href: "#contacto" },
-    ctaSecondary: { text: "Ver Servicios", href: "#servicios" },
+    ctaSecondary: { text: "Ver Productos", href: "#productos" },
   },
   {
     id: "slide-2",
     title: "Tecnología de",
     highlight: "Vanguardia",
     description:
-      "Equipos de laboratorio certificados con estándares internacionales FDA y CE. Garantía completa y soporte técnico en todo el Perú.",
+      "Microscopios, centrífugas, espectrofotómetros y más. Equipos certificados FDA y CE con garantía completa y soporte técnico.",
     image:
       "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200&h=800&fit=crop&auto=format&q=80",
     imageAlt: "Microscopio de alta precisión en laboratorio",
     layout: "center",
-    ctaPrimary: { text: "Explorar Equipos", href: "#servicios" },
+    ctaPrimary: { text: "Explorar Equipos", href: "#productos" },
     ctaSecondary: { text: "Conocer Proceso", href: "#proceso" },
   },
   {
     id: "slide-3",
-    title: "Distribución",
-    highlight: "Nacional",
+    title: "Entrega en Todo",
+    highlight: "el Perú",
     description:
-      "Cobertura en todo el territorio peruano. Transporte especializado con rastreo GPS y entrega en 24-48 horas para equipos sensibles.",
+      "Compra segura con envío a nivel nacional. Transporte especializado, instalación profesional y capacitación incluida.",
     image:
       "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200&h=800&fit=crop&auto=format&q=80",
     imageAlt: "Equipo de distribución y logística especializada",
@@ -311,9 +311,9 @@ export const heroSlides: HeroSlide[] = [
 
 export const companyInfo = {
   name: "Biologistics",
-  tagline: "Logística e Importaciones Científicas",
+  tagline: "Venta de Equipos Científicos",
   description:
-    "Especialistas en importación y distribución de equipos científicos en Perú",
+    "Venta e importación de equipos científicos para laboratorios en Perú",
   email: "contacto@biologistics.pe",
   phone: "+51 999 999 999",
   address: "Lima, Perú",

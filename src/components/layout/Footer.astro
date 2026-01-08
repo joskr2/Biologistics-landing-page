@@ -5,26 +5,26 @@ import { companyInfo } from "../../data/mockData";
 const currentYear = new Date().getFullYear();
 
 const footerLinks = {
-  servicios: [
+  productos: [
     {
-      label: "Importación",
-      href: "servicios",
-      title: "Servicio de importación de equipos",
+      label: "Microscopios",
+      href: "productos",
+      title: "Microscopios y equipos ópticos",
     },
     {
-      label: "Distribución",
-      href: "servicios",
-      title: "Servicio de distribución nacional",
+      label: "Centrífugas",
+      href: "productos",
+      title: "Centrífugas y rotores",
     },
     {
-      label: "Certificaciones",
-      href: "servicios",
-      title: "Certificaciones y registros sanitarios",
+      label: "Equipos de Análisis",
+      href: "productos",
+      title: "Espectrofotómetros y cromatógrafos",
     },
     {
-      label: "Consultoría",
-      href: "servicios",
-      title: "Consultoría especializada",
+      label: "Refrigeración",
+      href: "productos",
+      title: "Ultracongeladores y refrigeradores",
     },
   ],
   empresa: [
@@ -118,12 +118,12 @@ const socialLinks = [
         </div>
       </div>
 
-      <!-- Servicios -->
+      <!-- Productos -->
       <div>
-        <h3 class="font-heading font-bold text-lg mb-4">Servicios</h3>
+        <h3 class="font-heading font-bold text-lg mb-4">Productos</h3>
         <ul class="space-y-2">
           {
-            footerLinks.servicios.map((link) => (
+            footerLinks.productos.map((link) => (
               <li>
                 <a href={link.href} class="footer-link" title={link.title}>
                   {link.label}
