@@ -4,7 +4,7 @@ import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://biosuport.pe",
+  site: "https://biologistics.pe",
   integrations: [icon()],
   image: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
@@ -20,6 +20,14 @@ export default defineConfig({
           },
         },
       },
+    },
+    server: {
+      host: true,
+      allowedHosts: true,
+    },
+    preview: {
+      host: true,
+      allowedHosts: true,
     },
   },
   compressHTML: true,
