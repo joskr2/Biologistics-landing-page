@@ -1,7 +1,10 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
 import { featuredBrands } from "../../data/mockData";
+
+// Placeholder SVG en base64
+const placeholderImage =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOWNhM2FmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+SW1hZ2VuIG5vIGRpc3BvbmlibGU8L3RleHQ+PC9zdmc+";
 
 // Imágenes optimizadas para cada marca
 const brandImages = [
@@ -31,13 +34,14 @@ const brandImages = [
               <div class="brand-slide">
                 <div class="brand-card-mobile">
                   <div class="brand-image-mobile">
-                    <Image
+                    <img
                       src={brandImages[index] || brandImages[0]}
                       alt={brand.title}
-                      width={600}
-                      height={400}
+                      width="600"
+                      height="400"
                       loading="lazy"
                       class="brand-img"
+                      onerror={`this.onerror=null;this.src='${placeholderImage}'`}
                     />
                   </div>
                   <div class="brand-content-mobile">
@@ -97,17 +101,16 @@ const brandImages = [
         featuredBrands.map((brand, index) => (
           <div class="brand-card-desktop">
             <div class="brand-image">
-              <Image
+              <img
                 src={brandImages[index] || brandImages[0]}
                 alt={brand.title}
                 title={brand.title}
                 loading="lazy"
                 decoding="async"
-                width={600}
-                height={400}
-                quality={75}
-                format="webp"
+                width="600"
+                height="400"
                 style="aspect-ratio: 3/2;"
+                onerror={`this.onerror=null;this.src='${placeholderImage}'`}
               />
             </div>
             <div class="brand-content">

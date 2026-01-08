@@ -1,8 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
 import Card from "../ui/Card.astro";
 import { services } from "../../data/mockData";
+
+// Placeholder SVG en base64
+const placeholderImage =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOWNhM2FmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+SW1hZ2VuIG5vIGRpc3BvbmlibGU8L3RleHQ+PC9zdmc+";
 
 // Imágenes optimizadas para cada servicio
 const serviceImages = [
@@ -34,13 +37,14 @@ const serviceImages = [
               <div class="service-slide">
                 <div class="service-card-mobile">
                   <div class="service-image-mobile">
-                    <Image
+                    <img
                       src={serviceImages[index] || serviceImages[0]}
                       alt={service.title}
-                      width={600}
-                      height={400}
+                      width="600"
+                      height="400"
                       loading="lazy"
                       class="service-img"
+                      onerror={`this.onerror=null;this.src='${placeholderImage}'`}
                     />
                   </div>
                   <div class="service-content-mobile">
@@ -102,17 +106,16 @@ const serviceImages = [
         services.map((service, index) => (
           <div class="service-card-desktop">
             <div class="service-image">
-              <Image
+              <img
                 src={serviceImages[index] || serviceImages[0]}
                 alt={service.title}
                 title={service.title}
                 loading="lazy"
                 decoding="async"
-                width={600}
-                height={400}
-                quality={75}
-                format="webp"
+                width="600"
+                height="400"
                 style="aspect-ratio: 3/2;"
+                onerror={`this.onerror=null;this.src='${placeholderImage}'`}
               />
             </div>
             <div class="service-content">
