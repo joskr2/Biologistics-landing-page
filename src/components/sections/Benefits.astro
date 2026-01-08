@@ -79,11 +79,18 @@ const benefits = [
   }
 
   .section-subtitle {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .section-subtitle {
+      font-size: 1.125rem;
+    }
   }
 
   /* Grid */
@@ -270,14 +277,14 @@ const benefits = [
   .benefit-title {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     color: var(--color-text);
     margin-bottom: 0.5rem;
   }
 
   .benefit-description {
     color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 </style>

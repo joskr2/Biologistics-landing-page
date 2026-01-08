@@ -226,11 +226,18 @@ const contactMethods = [
   }
 
   .section-subtitle {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .section-subtitle {
+      font-size: 1.125rem;
+    }
   }
 
   /* Layout principal */
@@ -288,7 +295,7 @@ const contactMethods = [
   }
 
   .form-label {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--color-text);
   }

@@ -197,11 +197,18 @@ import { teamMembers } from "../../data/mockData";
   }
 
   .section-subtitle {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .section-subtitle {
+      font-size: 1.125rem;
+    }
   }
 
   /* Carousel - mobile/tablet */
@@ -359,14 +366,14 @@ import { teamMembers } from "../../data/mockData";
 
   .team-role {
     color: var(--color-brand-primary);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
   }
 
   .team-bio {
     color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 </style>

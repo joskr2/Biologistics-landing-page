@@ -53,11 +53,18 @@ import { testimonials } from "../../data/mockData";
   }
 
   .section-subtitle {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .section-subtitle {
+      font-size: 1.125rem;
+    }
   }
 
   .testimonials-grid {
@@ -105,6 +112,8 @@ import { testimonials } from "../../data/mockData";
     color: var(--color-text-secondary);
     margin-bottom: 1.5rem;
     font-style: italic;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .testimonial-author {
@@ -137,12 +146,12 @@ import { testimonials } from "../../data/mockData";
   }
 
   .author-role {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--color-text-secondary);
   }
 
   .author-company {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--color-brand-primary);
     font-weight: 600;
   }
