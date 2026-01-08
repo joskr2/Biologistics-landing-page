@@ -35,10 +35,10 @@ const benefits = [
 ];
 ---
 
-<section class="section-padding bg-white">
+<section class="section-padding benefits-section">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 text-gray-900 mb-4">¿Por qué elegir BioSupport?</h2>
+      <h2 class="heading-2 section-title mb-4">¿Por qué elegir BioSupport?</h2>
       <p class="section-subtitle">
         Más que logística, somos tu socio estratégico en equipamiento científico
       </p>
@@ -63,9 +63,17 @@ const benefits = [
 </section>
 
 <style>
+  .benefits-section {
+    background-color: var(--color-bg);
+  }
+
+  .section-title {
+    color: var(--color-text);
+  }
+
   .section-subtitle {
     font-size: 1.25rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
@@ -113,12 +121,12 @@ const benefits = [
   .benefit-title {
     font-weight: 700;
     font-size: 1.125rem;
-    color: var(--color-gray-900);
+    color: var(--color-text);
     margin-bottom: 0.5rem;
   }
 
   .benefit-description {
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     font-size: 0.875rem;
   }
 </style>

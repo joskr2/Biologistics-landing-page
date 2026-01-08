@@ -2,10 +2,10 @@
 import { faqItems } from "../../data/mockData";
 ---
 
-<section id="faq" class="section-padding bg-white">
+<section id="faq" class="section-padding faq-section">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 text-gray-900 mb-4">Preguntas Frecuentes</h2>
+      <h2 class="heading-2 section-title mb-4">Preguntas Frecuentes</h2>
       <p class="section-subtitle">
         Respuestas a las dudas más comunes sobre importación de equipos
       </p>
@@ -28,9 +28,17 @@ import { faqItems } from "../../data/mockData";
 </section>
 
 <style>
+  .faq-section {
+    background-color: var(--color-bg);
+  }
+
+  .section-title {
+    color: var(--color-text);
+  }
+
   .section-subtitle {
     font-size: 1.25rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
@@ -46,9 +54,9 @@ import { faqItems } from "../../data/mockData";
   }
 
   .faq-item {
-    background-color: var(--color-gray-50);
+    background-color: var(--color-bg-secondary);
     border-radius: 0.75rem;
-    border: 1px solid var(--color-gray-200);
+    border: 1px solid var(--color-border);
     transition: border-color var(--transition-normal);
   }
 
@@ -63,7 +71,7 @@ import { faqItems } from "../../data/mockData";
     justify-content: space-between;
     align-items: center;
     font-weight: 600;
-    color: var(--color-gray-900);
+    color: var(--color-text);
     list-style: none;
   }
 
@@ -83,7 +91,7 @@ import { faqItems } from "../../data/mockData";
 
   .faq-answer {
     padding: 0 1.5rem 1.5rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     line-height: 1.625;
   }
 </style>

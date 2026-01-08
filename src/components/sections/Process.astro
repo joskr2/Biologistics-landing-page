@@ -2,10 +2,10 @@
 import { processSteps } from "../../data/mockData";
 ---
 
-<section id="proceso" class="section-padding bg-gray-50">
+<section id="proceso" class="section-padding process-section">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 text-gray-900 mb-4">
+      <h2 class="heading-2 section-title mb-4">
         Proceso Simple y Transparente
       </h2>
       <p class="section-subtitle">
@@ -32,9 +32,17 @@ import { processSteps } from "../../data/mockData";
 </section>
 
 <style>
+  .process-section {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .section-title {
+    color: var(--color-text);
+  }
+
   .section-subtitle {
     font-size: 1.25rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
@@ -65,10 +73,10 @@ import { processSteps } from "../../data/mockData";
   .step-card {
     position: relative;
     z-index: 10;
-    background-color: var(--color-white);
+    background-color: var(--color-bg);
     padding: 1.5rem;
     border-radius: 0.75rem;
-    border: 2px solid var(--color-gray-200);
+    border: 2px solid var(--color-border);
     transition: all var(--transition-slow);
   }
 
@@ -99,11 +107,12 @@ import { processSteps } from "../../data/mockData";
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 1.125rem;
+    color: var(--color-text);
     margin-bottom: 0.5rem;
   }
 
   .step-description {
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     font-size: 0.875rem;
   }
 </style>

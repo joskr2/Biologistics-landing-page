@@ -6,7 +6,7 @@ import { testimonials } from "../../data/mockData";
 <section id="testimonios" class="section-padding testimonials-bg">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 text-gray-900 mb-4">
+      <h2 class="heading-2 section-title mb-4">
         Lo Que Dicen Nuestros Clientes
       </h2>
       <p class="section-subtitle">
@@ -48,9 +48,13 @@ import { testimonials } from "../../data/mockData";
     );
   }
 
+  .section-title {
+    color: var(--color-text);
+  }
+
   .section-subtitle {
     font-size: 1.25rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
@@ -74,10 +78,10 @@ import { testimonials } from "../../data/mockData";
   }
 
   .testimonial-card {
-    background-color: var(--color-white);
+    background-color: var(--color-bg);
     padding: 1.5rem;
     border-radius: 0.75rem;
-    border: 1px solid var(--color-gray-200);
+    border: 1px solid var(--color-border);
     transition: box-shadow var(--transition-slow);
   }
 
@@ -98,7 +102,7 @@ import { testimonials } from "../../data/mockData";
   }
 
   .testimonial-content {
-    color: var(--color-gray-700);
+    color: var(--color-text-secondary);
     margin-bottom: 1.5rem;
     font-style: italic;
   }
@@ -108,7 +112,7 @@ import { testimonials } from "../../data/mockData";
     align-items: center;
     gap: 0.75rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--color-gray-200);
+    border-top: 1px solid var(--color-border);
   }
 
   .author-avatar {
@@ -129,12 +133,12 @@ import { testimonials } from "../../data/mockData";
 
   .author-name {
     font-weight: 700;
-    color: var(--color-gray-900);
+    color: var(--color-text);
   }
 
   .author-role {
     font-size: 0.875rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
   }
 
   .author-company {

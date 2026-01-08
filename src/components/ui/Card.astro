@@ -29,7 +29,22 @@ const baseClass = featured ? "card card-featured" : "card";
     )
   }
   {icon && <div class="mb-4 text-brand-primary text-2xl">{icon}</div>}
-  {title && <h3 class="text-xl font-bold text-gray-900 mb-2">{title}</h3>}
-  {description && <p class="text-gray-600 text-sm mb-4">{description}</p>}
+  {title && <h3 class="card-title">{title}</h3>}
+  {description && <p class="card-description">{description}</p>}
   <slot />
 </div>
+
+<style>
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-description {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+</style>

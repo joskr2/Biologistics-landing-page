@@ -3,13 +3,13 @@ import { Icon } from "astro-icon/components";
 import { partners } from "../../data/mockData";
 ---
 
-<section class="section-padding bg-gray-50">
+<section class="section-padding partners-section">
   <div class="max-container">
     <div class="text-center mb-12">
-      <h2 class="heading-2 text-gray-900 mb-4">
+      <h2 class="heading-2 section-title mb-4">
         Nuestros Partners y Certificaciones
       </h2>
-      <p class="text-gray-600">
+      <p class="section-subtitle">
         Trabajamos con las mejores marcas y contamos con certificaciones
         internacionales
       </p>
@@ -33,6 +33,18 @@ import { partners } from "../../data/mockData";
 </section>
 
 <style>
+  .partners-section {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .section-title {
+    color: var(--color-text);
+  }
+
+  .section-subtitle {
+    color: var(--color-text-secondary);
+  }
+
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -50,9 +62,9 @@ import { partners } from "../../data/mockData";
     align-items: center;
     justify-content: center;
     padding: 1.5rem;
-    background-color: var(--color-white);
+    background-color: var(--color-bg);
     border-radius: 0.5rem;
-    border: 1px solid var(--color-gray-200);
+    border: 1px solid var(--color-border);
     transition: all var(--transition-slow);
   }
 
@@ -89,6 +101,6 @@ import { partners } from "../../data/mockData";
   .partner-name {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-gray-700);
+    color: var(--color-text-secondary);
   }
 </style>

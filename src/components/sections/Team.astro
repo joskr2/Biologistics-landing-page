@@ -3,10 +3,10 @@ import { Icon } from "astro-icon/components";
 import { teamMembers } from "../../data/mockData";
 ---
 
-<section id="equipo" class="section-padding bg-white">
+<section id="equipo" class="section-padding team-section">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 text-gray-900 mb-4">Nuestro Equipo</h2>
+      <h2 class="heading-2 section-title mb-4">Nuestro Equipo</h2>
       <p class="section-subtitle">
         Profesionales experimentados dedicados a tu éxito
       </p>
@@ -32,9 +32,17 @@ import { teamMembers } from "../../data/mockData";
 </section>
 
 <style>
+  .team-section {
+    background-color: var(--color-bg);
+  }
+
+  .section-title {
+    color: var(--color-text);
+  }
+
   .section-subtitle {
     font-size: 1.25rem;
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
@@ -58,9 +66,9 @@ import { teamMembers } from "../../data/mockData";
   }
 
   .team-card {
-    background-color: var(--color-white);
+    background-color: var(--color-bg);
     border-radius: 0.75rem;
-    border: 1px solid var(--color-gray-200);
+    border: 1px solid var(--color-border);
     overflow: hidden;
     transition: box-shadow var(--transition-slow);
   }
@@ -94,7 +102,7 @@ import { teamMembers } from "../../data/mockData";
   .team-name {
     font-weight: 700;
     font-size: 1.125rem;
-    color: var(--color-gray-900);
+    color: var(--color-text);
     margin-bottom: 0.25rem;
   }
 
@@ -106,7 +114,7 @@ import { teamMembers } from "../../data/mockData";
   }
 
   .team-bio {
-    color: var(--color-gray-600);
+    color: var(--color-text-secondary);
     font-size: 0.875rem;
   }
 </style>

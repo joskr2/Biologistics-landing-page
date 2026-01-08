@@ -23,7 +23,7 @@ const {
 <div class={`flex flex-col gap-2 ${customClass}`}>
   {
     label && (
-      <label for={name} class="text-sm font-semibold text-gray-700">
+      <label for={name} class="input-label">
         {label}
         {required && <span class="text-red-500">*</span>}
       </label>
@@ -51,3 +51,11 @@ const {
     )
   }
 </div>
+
+<style>
+  .input-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+</style>

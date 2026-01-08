@@ -1,11 +1,23 @@
 /* ===== CSS Variables ===== */
 :root {
+  /* Brand Colors (same for both themes) */
   --color-brand-primary: #4D59FA;
   --color-brand-secondary: #4573DE;
   --color-brand-light: #58ACF5;
   --color-brand-accent: #43BCE0;
   --color-brand-cyan: #4DFAFA;
 
+  /* Light Theme (default) */
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-tertiary: #f3f4f6;
+  --color-text: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-border-light: #f3f4f6;
+
+  /* Static colors */
   --color-white: #ffffff;
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
@@ -34,6 +46,23 @@
   --transition-slow: 300ms ease;
 }
 
+/* Dark Theme */
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --color-border-light: #1e293b;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
 /* ===== Reset & Base ===== */
 *,
 *::before,
@@ -50,11 +79,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-white);
-  color: var(--color-gray-900);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
 img,
@@ -214,8 +244,8 @@ ol {
 .card {
   padding: 1.5rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--color-gray-200);
-  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
   transition: all var(--transition-slow);
 }
 
@@ -234,9 +264,11 @@ ol {
 .input {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--color-gray-300);
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   font-size: 1rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition: all var(--transition-normal);
   outline: none;
 }
@@ -957,9 +989,15 @@ ol {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(4px);
-  border-bottom: 1px solid var(--color-gray-200);
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+[data-theme="dark"] .header {
+  background-color: rgba(15, 23, 42, 0.9);
 }
 
 /* ===== Hero Decorative ===== */
@@ -1035,7 +1073,66 @@ details[open] .faq-icon {
   top: 100%;
   left: 0;
   right: 0;
-  background-color: var(--color-white);
-  border-top: 1px solid var(--color-gray-200);
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
   box-shadow: var(--shadow-lg);
+}
+
+/* ===== Theme Toggle ===== */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-brand-primary);
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ===== Section backgrounds for dark mode ===== */
+.bg-section-alt {
+  background-color: var(--color-bg-secondary);
+}
+
+/* ===== Text colors for theme ===== */
+.text-theme {
+  color: var(--color-text);
+}
+
+.text-theme-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-theme-muted {
+  color: var(--color-text-muted);
 }
