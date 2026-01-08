@@ -3,12 +3,12 @@ import { Icon } from "astro-icon/components";
 import Card from "../ui/Card.astro";
 import { services } from "../../data/mockData";
 
-// Imágenes de prueba para cada servicio
+// Imágenes optimizadas para cada servicio
 const serviceImages = [
-  "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&h=400&fit=crop",
-  "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&h=400&fit=crop",
-  "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop",
-  "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&h=400&fit=crop&auto=format&q=75",
+  "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&h=400&fit=crop&auto=format&q=75",
+  "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop&auto=format&q=75",
+  "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop&auto=format&q=75",
 ];
 ---
 
@@ -92,6 +92,10 @@ const serviceImages = [
                 alt={service.title}
                 title={service.title}
                 loading="lazy"
+                decoding="async"
+                width="600"
+                height="400"
+                style="aspect-ratio: 3/2;"
               />
             </div>
             <div class="service-content">
@@ -118,108 +122,121 @@ const serviceImages = [
 </section>
 
 <script>
-  const carousel = document.getElementById("services-carousel");
-  const track = document.getElementById("services-track");
-  const slides = track?.querySelectorAll(".service-slide");
-  const prevBtn = document.getElementById("services-prev");
-  const nextBtn = document.getElementById("services-next");
-  const dotsContainer = document.getElementById("services-dots");
+  // Defer carousel initialization until DOM is ready and idle
+  function initCarousel() {
+    const carousel = document.getElementById("services-carousel");
+    const track = document.getElementById("services-track");
+    const slides = track?.querySelectorAll(".service-slide");
+    const prevBtn = document.getElementById("services-prev");
+    const nextBtn = document.getElementById("services-next");
+    const dotsContainer = document.getElementById("services-dots");
 
-  let currentIndex = 0;
-  let autoPlayInterval: ReturnType<typeof setInterval>;
-  let isPaused = false;
+    let currentIndex = 0;
+    let autoPlayInterval: ReturnType<typeof setInterval>;
+    let isPaused = false;
 
-  const totalSlides = slides?.length || 0;
+    const totalSlides = slides?.length || 0;
+    if (!totalSlides) return;
 
-  // Create dots
-  if (dotsContainer && totalSlides > 0) {
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement("button");
-      dot.classList.add("carousel-dot");
-      if (i === 0) dot.classList.add("active");
-      dot.setAttribute("aria-label", `Ir a slide ${i + 1}`);
-      dot.addEventListener("click", () => goToSlide(i));
-      dotsContainer.appendChild(dot);
+    // Create dots
+    if (dotsContainer) {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.classList.add("carousel-dot");
+        if (i === 0) dot.classList.add("active");
+        dot.setAttribute("aria-label", `Ir a slide ${i + 1}`);
+        dot.addEventListener("click", () => goToSlide(i));
+        fragment.appendChild(dot);
+      }
+      dotsContainer.appendChild(fragment);
     }
+
+    const updateDots = () => {
+      const dots = dotsContainer?.querySelectorAll(".carousel-dot");
+      dots?.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentIndex);
+      });
+    };
+
+    const goToSlide = (index: number) => {
+      if (!track) return;
+      currentIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      updateDots();
+    };
+
+    const nextSlide = () => goToSlide(currentIndex + 1);
+    const prevSlide = () => goToSlide(currentIndex - 1);
+
+    const startAutoPlay = () => {
+      if (!isPaused) {
+        autoPlayInterval = setInterval(nextSlide, 4000);
+      }
+    };
+
+    const stopAutoPlay = () => {
+      clearInterval(autoPlayInterval);
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      prevSlide();
+      stopAutoPlay();
+      startAutoPlay();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      nextSlide();
+      stopAutoPlay();
+      startAutoPlay();
+    });
+
+    // Pause on hover
+    carousel?.addEventListener("mouseenter", () => {
+      isPaused = true;
+      stopAutoPlay();
+    });
+
+    carousel?.addEventListener("mouseleave", () => {
+      isPaused = false;
+      startAutoPlay();
+    });
+
+    // Touch support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carousel?.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+
+    carousel?.addEventListener(
+      "touchend",
+      (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+      },
+      { passive: true }
+    );
+
+    // Start autoplay
+    startAutoPlay();
   }
 
-  const updateDots = () => {
-    const dots = dotsContainer?.querySelectorAll(".carousel-dot");
-    dots?.forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentIndex);
-    });
-  };
-
-  const goToSlide = (index: number) => {
-    if (!track || totalSlides === 0) return;
-    currentIndex = (index + totalSlides) % totalSlides;
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    updateDots();
-  };
-
-  const nextSlide = () => goToSlide(currentIndex + 1);
-  const prevSlide = () => goToSlide(currentIndex - 1);
-
-  const startAutoPlay = () => {
-    if (!isPaused) {
-      autoPlayInterval = setInterval(nextSlide, 4000);
-    }
-  };
-
-  const stopAutoPlay = () => {
-    clearInterval(autoPlayInterval);
-  };
-
-  prevBtn?.addEventListener("click", () => {
-    prevSlide();
-    stopAutoPlay();
-    startAutoPlay();
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    nextSlide();
-    stopAutoPlay();
-    startAutoPlay();
-  });
-
-  // Pause on hover
-  carousel?.addEventListener("mouseenter", () => {
-    isPaused = true;
-    stopAutoPlay();
-  });
-
-  carousel?.addEventListener("mouseleave", () => {
-    isPaused = false;
-    startAutoPlay();
-  });
-
-  // Touch support
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  carousel?.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    },
-    { passive: true }
-  );
-
-  carousel?.addEventListener(
-    "touchend",
-    (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 50) {
-        if (diff > 0) nextSlide();
-        else prevSlide();
-      }
-    },
-    { passive: true }
-  );
-
-  // Start autoplay
-  startAutoPlay();
+  // Initialize carousel when browser is idle
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(initCarousel, { timeout: 2000 });
+  } else {
+    setTimeout(initCarousel, 1);
+  }
 </script>
 
 <style>
