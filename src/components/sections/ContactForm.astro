@@ -3,33 +3,33 @@ import { Icon } from "astro-icon/components";
 import { companyInfo } from "../../data/mockData";
 
 const contactMethods = [
-  {
-    type: "whatsapp",
-    title: "WhatsApp",
-    description: "Dudas rápidas y respuesta inmediata",
-    value: "Respuesta en minutos",
-    href: `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent("Hola, me interesa información sobre importación de equipos científicos.")}`,
-    external: true,
-    iconColor: "#25d366",
-  },
-  {
-    type: "email",
-    title: "Email",
-    description: "Consultas detalladas y documentación",
-    value: companyInfo.email,
-    href: `mailto:${companyInfo.email}`,
-    external: false,
-    iconColor: "var(--color-brand-primary)",
-  },
-  {
-    type: "phone",
-    title: "Teléfono",
-    description: "Atención directa inmediata",
-    value: companyInfo.phone,
-    href: `tel:${companyInfo.phone}`,
-    external: false,
-    iconColor: "var(--color-brand-secondary)",
-  },
+	{
+		type: "whatsapp",
+		title: "WhatsApp",
+		description: "Dudas rápidas y respuesta inmediata",
+		value: "Respuesta en minutos",
+		href: `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent("Hola, me interesa información sobre importación de equipos científicos.")}`,
+		external: true,
+		iconColor: "#25d366",
+	},
+	{
+		type: "email",
+		title: "Email",
+		description: "Consultas detalladas y documentación",
+		value: companyInfo.email,
+		href: `mailto:${companyInfo.email}`,
+		external: false,
+		iconColor: "var(--color-brand-primary)",
+	},
+	{
+		type: "phone",
+		title: "Teléfono",
+		description: "Atención directa inmediata",
+		value: companyInfo.phone,
+		href: `tel:${companyInfo.phone}`,
+		external: false,
+		iconColor: "var(--color-brand-secondary)",
+	},
 ];
 ---
 

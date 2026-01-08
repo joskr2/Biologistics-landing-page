@@ -2,43 +2,43 @@
 import { Icon } from "astro-icon/components";
 
 const benefits = [
-  {
-    icon: "tabler:rocket",
-    title: "Proceso Ágil",
-    description: "Importaciones en 45-60 días con seguimiento en tiempo real",
-  },
-  {
-    icon: "tabler:shield",
-    title: "Seguridad Total",
-    description: "Seguro internacional y manejo especializado de equipos",
-  },
-  {
-    icon: "tabler:clipboard-check",
-    title: "Todo Incluido",
-    description: "Trámites aduaneros, certificaciones y permisos sanitarios",
-  },
-  {
-    icon: "tabler:coin",
-    title: "Financiamiento",
-    description:
-      "Planes de pago flexibles para instituciones académicas y de investigación",
-  },
-  {
-    icon: "tabler:tool",
-    title: "Soporte Técnico",
-    description: "Instalación, capacitación y servicio post-venta garantizado",
-  },
-  {
-    icon: "tabler:world",
-    title: "Red Global",
-    description: "Conexión con proveedores líderes en más de 25 países",
-  },
+	{
+		icon: "tabler:rocket",
+		title: "Proceso Ágil",
+		description: "Importaciones en 45-60 días con seguimiento en tiempo real",
+	},
+	{
+		icon: "tabler:shield",
+		title: "Seguridad Total",
+		description: "Seguro internacional y manejo especializado de equipos",
+	},
+	{
+		icon: "tabler:clipboard-check",
+		title: "Todo Incluido",
+		description: "Trámites aduaneros, certificaciones y permisos sanitarios",
+	},
+	{
+		icon: "tabler:coin",
+		title: "Financiamiento",
+		description:
+			"Planes de pago flexibles para instituciones académicas y de investigación",
+	},
+	{
+		icon: "tabler:tool",
+		title: "Soporte Técnico",
+		description: "Instalación, capacitación y servicio post-venta garantizado",
+	},
+	{
+		icon: "tabler:world",
+		title: "Red Global",
+		description: "Conexión con proveedores líderes en más de 25 países",
+	},
 ];
 
 // Group benefits in sets of 2 for mobile carousel
 const benefitGroups = [];
 for (let i = 0; i < benefits.length; i += 2) {
-  benefitGroups.push(benefits.slice(i, i + 2));
+	benefitGroups.push(benefits.slice(i, i + 2));
 }
 ---
 

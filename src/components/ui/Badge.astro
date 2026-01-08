@@ -1,15 +1,15 @@
 ---
 interface Props {
-  variant?: "primary" | "secondary" | "accent";
-  class?: string;
+	variant?: "primary" | "secondary" | "accent";
+	class?: string;
 }
 
 const { variant = "primary", class: customClass = "" } = Astro.props;
 
 const variantClasses = {
-  primary: "badge badge-primary",
-  secondary: "badge badge-secondary",
-  accent: "badge badge-accent",
+	primary: "badge badge-primary",
+	secondary: "badge badge-secondary",
+	accent: "badge badge-accent",
 };
 ---
 

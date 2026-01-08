@@ -1,20 +1,20 @@
 ---
 interface Props {
-  title?: string;
-  description?: string;
-  icon?: string;
-  image?: string;
-  featured?: boolean;
-  class?: string;
+	title?: string;
+	description?: string;
+	icon?: string;
+	image?: string;
+	featured?: boolean;
+	class?: string;
 }
 
 const {
-  title,
-  description,
-  icon,
-  image,
-  featured = false,
-  class: customClass = "",
+	title,
+	description,
+	icon,
+	image,
+	featured = false,
+	class: customClass = "",
 } = Astro.props;
 
 const baseClass = featured ? "card card-featured" : "card";

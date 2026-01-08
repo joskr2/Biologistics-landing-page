@@ -44,6 +44,19 @@ import { socialProof, companyInfo } from "../../data/mockData";
           >
             Conocer Servicios
           </Button>
+
+          <!-- Mobile-only call button -->
+          <a
+            href={`tel:${companyInfo.phone}`}
+            class="hero-call-button"
+            aria-label="Llamar a BioSupport"
+          >
+            <Icon name="tabler:phone" class="call-icon" aria-hidden="true" />
+            <span class="call-text">
+              <span class="call-label">Llamar ahora</span>
+              <span class="call-number">{companyInfo.phone}</span>
+            </span>
+          </a>
         </div>
 
         <!-- Social Proof Stats -->
@@ -173,6 +186,66 @@ import { socialProof, companyInfo } from "../../data/mockData";
     font-weight: 500;
   }
 
+  /* Mobile Call Button */
+  .hero-call-button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    transition: all 0.3s ease;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-call-button:hover {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .hero-call-button:focus-visible {
+    outline: 3px solid rgba(34, 197, 94, 0.5);
+    outline-offset: 2px;
+  }
+
+  .call-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .call-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
+
+  .call-label {
+    font-size: 0.875rem;
+    line-height: 1;
+    opacity: 0.95;
+  }
+
+  .call-number {
+    font-size: 1rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  /* Hide call button on tablet+ */
+  @media (min-width: 768px) {
+    .hero-call-button {
+      display: none;
+    }
+  }
+
   @media (min-width: 640px) {
     .hero-buttons {
       flex-direction: row;
@@ -185,6 +258,12 @@ import { socialProof, companyInfo } from "../../data/mockData";
       width: auto;
       padding: 0.875rem 2rem;
       font-size: 1rem;
+    }
+
+    /* Keep call button full width on small tablets */
+    .hero-call-button {
+      width: 100%;
+      order: 3;
     }
   }
 
