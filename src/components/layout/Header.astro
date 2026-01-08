@@ -174,19 +174,28 @@ import { companyInfo } from "../../data/mockData";
 
     const getTheme = () => {
       try {
-        return localStorage.getItem("theme") || 
-          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      } catch { return "light"; }
+        return (
+          localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light")
+        );
+      } catch {
+        return "light";
+      }
     };
 
     const setTheme = (theme: string) => {
       html.toggleAttribute("data-theme", theme === "dark");
-      try { localStorage.setItem("theme", theme); } catch {}
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {}
     };
 
     setTheme(getTheme());
-    toggle?.addEventListener("click", () => 
-      setTheme(html.hasAttribute("data-theme") ? "light" : "dark"), 
+    toggle?.addEventListener(
+      "click",
+      () => setTheme(html.hasAttribute("data-theme") ? "light" : "dark"),
       { passive: true }
     );
   }
@@ -201,10 +210,13 @@ import { companyInfo } from "../../data/mockData";
       menu.classList.toggle("open", open);
       toggle.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+      toggle.setAttribute(
+        "aria-label",
+        open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+      );
       menu.setAttribute("aria-hidden", String(!open));
       document.body.style.overflow = open ? "hidden" : "";
-      
+
       if (open) {
         setTimeout(() => {
           (menu.querySelector("a, button") as HTMLElement)?.focus();
@@ -214,30 +226,35 @@ import { companyInfo } from "../../data/mockData";
       }
     };
 
-    toggle.addEventListener("click", () => 
-      updateMenu(!menu.classList.contains("open")), 
+    toggle.addEventListener(
+      "click",
+      () => updateMenu(!menu.classList.contains("open")),
       { passive: true }
     );
 
     // Close on link click
-    menu.addEventListener("click", (e) => {
-      if ((e.target as HTMLElement).tagName === "A") updateMenu(false);
-    }, { passive: true });
+    menu.addEventListener(
+      "click",
+      (e) => {
+        if ((e.target as HTMLElement).tagName === "A") updateMenu(false);
+      },
+      { passive: true }
+    );
 
     // Keyboard handling
     menu.addEventListener("keydown", (e: KeyboardEvent) => {
       if (!menu.classList.contains("open")) return;
-      
+
       if (e.key === "Escape") {
         e.preventDefault();
         updateMenu(false);
       } else if (e.key === "Tab") {
         const focusable = Array.from(
-          menu.querySelectorAll('a[href], button:not([disabled])')
+          menu.querySelectorAll("a[href], button:not([disabled])")
         ) as HTMLElement[];
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        
+
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last?.focus();
@@ -250,7 +267,7 @@ import { companyInfo } from "../../data/mockData";
   }
 
   // Initialize with requestIdleCallback
-  if ('requestIdleCallback' in window) {
+  if ("requestIdleCallback" in window) {
     requestIdleCallback(() => {
       initTheme();
       initMenu();

@@ -6,6 +6,9 @@ import icon from "astro-icon";
 export default defineConfig({
   site: "https://biosuport.pe",
   integrations: [icon()],
+  image: {
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
   vite: {
     build: {
       cssMinify: true,
