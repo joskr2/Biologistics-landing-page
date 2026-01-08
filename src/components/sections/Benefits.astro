@@ -33,6 +33,12 @@ const benefits = [
     description: "Conexión con proveedores líderes en más de 25 países",
   },
 ];
+
+// Group benefits in sets of 2 for mobile carousel
+const benefitGroups = [];
+for (let i = 0; i < benefits.length; i += 2) {
+  benefitGroups.push(benefits.slice(i, i + 2));
+}
 ---
 
 <section class="section-padding benefits-section">
@@ -44,11 +50,54 @@ const benefits = [
       </p>
     </div>
 
+    <!-- Mobile Carousel (2 benefits at a time) -->
+    <div class="benefits-carousel-wrapper">
+      <div class="benefits-carousel" id="benefits-carousel">
+        <div class="benefits-track" id="benefits-track">
+          {
+            benefitGroups.map((group, groupIndex) => (
+              <div class="benefits-slide">
+                {group.map((benefit, index) => (
+                  <div class="benefit-card" data-index={groupIndex * 2 + index}>
+                    <div class="benefit-pattern">
+                      <div class="pattern-grid" />
+                    </div>
+                    <div class="benefit-content">
+                      <div class="benefit-icon">
+                        <Icon name={benefit.icon} class="icon-lg" />
+                      </div>
+                      <div class="benefit-text">
+                        <h3 class="benefit-title">{benefit.title}</h3>
+                        <p class="benefit-description">{benefit.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="benefits-indicators" id="benefits-indicators">
+        {
+          benefitGroups.map((_, index) => (
+            <button
+              class={`benefits-indicator ${index === 0 ? "active" : ""}`}
+              data-index={index}
+              aria-label={`Grupo ${index + 1}`}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Desktop Grid -->
     <div class="benefits-grid">
       {
         benefits.map((benefit, index) => (
-          <div class="benefit-card">
-            <!-- CSS Pattern Background -->
+          <div class="benefit-card" data-index={index}>
             <div class="benefit-pattern">
               <div class="pattern-grid" />
             </div>
@@ -68,6 +117,94 @@ const benefits = [
     </div>
   </div>
 </section>
+
+<script>
+  const carousel = document.getElementById("benefits-carousel");
+  const track = document.getElementById("benefits-track");
+  const indicators = document.querySelectorAll(".benefits-indicator");
+
+  let currentIndex = 0;
+  let autoPlayInterval: ReturnType<typeof setInterval>;
+  let isPaused = false;
+
+  const totalGroups = indicators.length;
+
+  const updateIndicators = () => {
+    indicators.forEach((ind, i) => {
+      ind.classList.toggle("active", i === currentIndex);
+    });
+  };
+
+  const goToSlide = (index: number) => {
+    if (!track || totalGroups === 0) return;
+    currentIndex = (index + totalGroups) % totalGroups;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateIndicators();
+  };
+
+  const nextSlide = () => goToSlide(currentIndex + 1);
+
+  const startAutoPlay = () => {
+    if (!isPaused && totalGroups > 1) {
+      autoPlayInterval = setInterval(nextSlide, 5000);
+    }
+  };
+
+  const stopAutoPlay = () => {
+    clearInterval(autoPlayInterval);
+  };
+
+  // Click on indicators
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener("click", () => {
+      goToSlide(index);
+      stopAutoPlay();
+      startAutoPlay();
+    });
+  });
+
+  // Pause on interaction
+  carousel?.addEventListener("mouseenter", () => {
+    isPaused = true;
+    stopAutoPlay();
+  });
+
+  carousel?.addEventListener("mouseleave", () => {
+    isPaused = false;
+    startAutoPlay();
+  });
+
+  // Touch support
+  let touchStartX = 0;
+
+  carousel?.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      isPaused = true;
+      stopAutoPlay();
+    },
+    { passive: true }
+  );
+
+  carousel?.addEventListener(
+    "touchend",
+    (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else goToSlide(currentIndex - 1);
+      }
+      isPaused = false;
+      startAutoPlay();
+    },
+    { passive: true }
+  );
+
+  // Start autoplay
+  startAutoPlay();
+</script>
 
 <style>
   .benefits-section {
@@ -93,35 +230,85 @@ const benefits = [
     }
   }
 
-  /* Grid */
-  .benefits-grid {
-    display: grid;
+  /* Mobile Carousel */
+  .benefits-carousel-wrapper {
+    display: block;
+  }
+
+  @media (min-width: 640px) {
+    .benefits-carousel-wrapper {
+      display: none;
+    }
+  }
+
+  .benefits-carousel {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .benefits-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .benefits-slide {
+    min-width: 100%;
+    padding: 0 0.25rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
-    grid-template-columns: 1fr;
+  }
+
+  .benefits-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .benefits-indicator {
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: 0.125rem;
+    background-color: var(--color-border);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .benefits-indicator.active {
+    background-color: var(--color-brand-primary);
+  }
+
+  /* Desktop Grid */
+  .benefits-grid {
+    display: none;
   }
 
   @media (min-width: 640px) {
     .benefits-grid {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
     }
 
     /* Si hay un número impar, el último se expande */
-    .benefit-card:last-child:nth-child(odd) {
+    .benefits-grid .benefit-card:last-child:nth-child(odd) {
       grid-column: span 2;
     }
 
-    .benefit-card:last-child:nth-child(odd) .benefit-content {
+    .benefits-grid .benefit-card:last-child:nth-child(odd) .benefit-content {
       flex-direction: row;
       align-items: center;
       gap: 1.5rem;
     }
 
-    .benefit-card:last-child:nth-child(odd) .benefit-icon {
+    .benefits-grid .benefit-card:last-child:nth-child(odd) .benefit-icon {
       margin-bottom: 0;
     }
 
-    .benefit-card:last-child:nth-child(odd) .benefit-text {
+    .benefits-grid .benefit-card:last-child:nth-child(odd) .benefit-text {
       flex: 1;
     }
   }
@@ -133,25 +320,25 @@ const benefits = [
     }
 
     /* En desktop con 3 columnas, ajustar expansión */
-    .benefit-card:last-child:nth-child(3n+1) {
+    .benefits-grid .benefit-card:last-child:nth-child(3n+1) {
       grid-column: span 3;
     }
 
-    .benefit-card:last-child:nth-child(3n+2) {
+    .benefits-grid .benefit-card:last-child:nth-child(3n+2) {
       grid-column: span 2;
     }
 
     /* Reset para elementos que no son últimos */
-    .benefit-card:not(:last-child) {
+    .benefits-grid .benefit-card:not(:last-child) {
       grid-column: span 1;
     }
 
-    .benefit-card:not(:last-child) .benefit-content {
+    .benefits-grid .benefit-card:not(:last-child) .benefit-content {
       flex-direction: column;
       align-items: flex-start;
     }
 
-    .benefit-card:not(:last-child) .benefit-icon {
+    .benefits-grid .benefit-card:not(:last-child) .benefit-icon {
       margin-bottom: 1rem;
     }
   }
@@ -188,8 +375,8 @@ const benefits = [
     opacity: 0.5;
   }
 
-  /* Different patterns for visual variety */
-  .benefit-card:nth-child(1) .pattern-grid {
+  /* Different patterns for visual variety using data-index */
+  .benefit-card[data-index="0"] .pattern-grid {
     background: 
       linear-gradient(135deg, var(--color-brand-primary) 25%, transparent 25%),
       linear-gradient(225deg, var(--color-brand-primary) 25%, transparent 25%),
@@ -199,14 +386,14 @@ const benefits = [
     background-color: rgba(77, 89, 250, 0.1);
   }
 
-  .benefit-card:nth-child(2) .pattern-grid {
+  .benefit-card[data-index="1"] .pattern-grid {
     background-image: 
       radial-gradient(circle at 2px 2px, var(--color-brand-secondary) 1px, transparent 0);
     background-size: 16px 16px;
     background-color: rgba(69, 115, 222, 0.1);
   }
 
-  .benefit-card:nth-child(3) .pattern-grid {
+  .benefit-card[data-index="2"] .pattern-grid {
     background: repeating-linear-gradient(
       45deg,
       transparent,
@@ -217,7 +404,7 @@ const benefits = [
     background-color: rgba(88, 172, 245, 0.1);
   }
 
-  .benefit-card:nth-child(4) .pattern-grid {
+  .benefit-card[data-index="3"] .pattern-grid {
     background-image: 
       linear-gradient(var(--color-brand-accent) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-brand-accent) 1px, transparent 1px);
@@ -225,7 +412,7 @@ const benefits = [
     background-color: rgba(67, 188, 224, 0.1);
   }
 
-  .benefit-card:nth-child(5) .pattern-grid {
+  .benefit-card[data-index="4"] .pattern-grid {
     background: 
       radial-gradient(circle, transparent 20%, rgba(77, 250, 250, 0.1) 20%, rgba(77, 250, 250, 0.1) 80%, transparent 80%),
       radial-gradient(circle, transparent 20%, rgba(77, 250, 250, 0.1) 20%, rgba(77, 250, 250, 0.1) 80%, transparent 80%);
@@ -234,7 +421,7 @@ const benefits = [
     background-color: rgba(77, 250, 250, 0.05);
   }
 
-  .benefit-card:nth-child(6) .pattern-grid {
+  .benefit-card[data-index="5"] .pattern-grid {
     background: 
       linear-gradient(60deg, rgba(77, 89, 250, 0.1) 25%, transparent 25.5%, transparent 75%, rgba(77, 89, 250, 0.1) 75.5%),
       linear-gradient(-60deg, rgba(77, 89, 250, 0.1) 25%, transparent 25.5%, transparent 75%, rgba(77, 89, 250, 0.1) 75.5%);
