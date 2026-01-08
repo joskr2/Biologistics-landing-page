@@ -51,11 +51,6 @@ for (let i = 0; i < faqItems.length; i += 3) {
           ))
         }
       </div>
-
-      <!-- Progress Bar -->
-      <div class="faq-progress">
-        <div class="faq-progress-bar" id="faq-progress-bar"></div>
-      </div>
     </div>
 
     <!-- Desktop Accordion (all visible) -->
@@ -79,7 +74,6 @@ for (let i = 0; i < faqItems.length; i += 3) {
   const carousel = document.getElementById("faq-carousel");
   const track = document.getElementById("faq-track");
   const indicators = document.querySelectorAll(".faq-indicator");
-  const progressBar = document.getElementById("faq-progress-bar");
 
   let currentIndex = 0;
   let autoPlayInterval: ReturnType<typeof setInterval>;
@@ -93,19 +87,11 @@ for (let i = 0; i < faqItems.length; i += 3) {
     });
   };
 
-  const updateProgress = () => {
-    if (progressBar) {
-      const progress = ((currentIndex + 1) / totalGroups) * 100;
-      progressBar.style.width = `${progress}%`;
-    }
-  };
-
   const goToSlide = (index: number) => {
     if (!track || totalGroups === 0) return;
     currentIndex = (index + totalGroups) % totalGroups;
     track.style.transform = `translateX(-${currentIndex * 100}%)`;
     updateIndicators();
-    updateProgress();
   };
 
   const nextSlide = () => goToSlide(currentIndex + 1);
@@ -169,7 +155,6 @@ for (let i = 0; i < faqItems.length; i += 3) {
   );
 
   // Initialize
-  updateProgress();
   startAutoPlay();
 </script>
 
@@ -239,20 +224,6 @@ for (let i = 0; i < faqItems.length; i += 3) {
 
   .faq-indicator.active {
     background-color: var(--color-brand-primary);
-  }
-
-  .faq-progress {
-    margin-top: 1rem;
-    height: 2px;
-    background-color: var(--color-border);
-    border-radius: 1px;
-    overflow: hidden;
-  }
-
-  .faq-progress-bar {
-    height: 100%;
-    background-color: var(--color-brand-primary);
-    transition: width 0.3s ease;
   }
 
   /* Desktop Accordion */
