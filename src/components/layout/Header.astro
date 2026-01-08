@@ -6,24 +6,22 @@ import { companyInfo } from "../../data/mockData";
 
 <header class="header">
   <div class="max-container">
-    <div class="flex items-center justify-between py-4">
+    <div class="header-inner">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-4">
+      <a href="/" class="header-logo">
         <div class="logo-icon">
-          <span class="text-white font-bold text-xl">B</span>
+          <span>B</span>
         </div>
-        <div class="flex flex-col">
-          <span class="font-heading font-bold text-xl logo-text"
-            >{companyInfo.name}</span
-          >
+        <div class="logo-text">
+          <span class="logo-name">{companyInfo.name}</span>
           <span class="logo-tagline">{companyInfo.tagline}</span>
         </div>
       </a>
 
-      <!-- Navigation -->
+      <!-- Navigation Desktop -->
       <Navigation />
 
-      <!-- Theme Toggle & CTA Button -->
+      <!-- Actions: Theme Toggle + Menu (mobile) + CTA (desktop) -->
       <div class="header-actions">
         <button
           class="theme-toggle"
@@ -57,6 +55,34 @@ import { companyInfo } from "../../data/mockData";
             ></path>
           </svg>
         </button>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menú">
+          <svg
+            class="menu-icon-open"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg
+            class="menu-icon-close"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+
         <div class="header-cta">
           <Button href="#contacto" variant="primary" size="sm">
             Solicitar Cotización
@@ -67,12 +93,28 @@ import { companyInfo } from "../../data/mockData";
   </div>
 </header>
 
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu">
+  <nav class="mobile-nav">
+    <a href="#servicios" class="mobile-nav-link">Servicios</a>
+    <a href="#proceso" class="mobile-nav-link">Proceso</a>
+    <a href="#equipo" class="mobile-nav-link">Equipo</a>
+    <a href="#testimonios" class="mobile-nav-link">Testimonios</a>
+    <a href="#faq" class="mobile-nav-link">FAQ</a>
+    <a href="#contacto" class="mobile-nav-link">Contacto</a>
+  </nav>
+  <div class="mobile-menu-cta">
+    <Button href="#contacto" variant="primary" size="md">
+      Solicitar Cotización
+    </Button>
+  </div>
+</div>
+
 <script>
-  // Theme toggle functionality
+  // Theme toggle
   const themeToggle = document.getElementById("theme-toggle");
   const html = document.documentElement;
 
-  // Check for saved theme preference or system preference
   const getPreferredTheme = () => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme) return savedTheme;
@@ -81,7 +123,6 @@ import { companyInfo } from "../../data/mockData";
       : "light";
   };
 
-  // Apply theme
   const setTheme = (theme: string) => {
     if (theme === "dark") {
       html.setAttribute("data-theme", "dark");
@@ -91,27 +132,55 @@ import { companyInfo } from "../../data/mockData";
     localStorage.setItem("theme", theme);
   };
 
-  // Initialize theme
   setTheme(getPreferredTheme());
 
-  // Toggle theme on button click
   themeToggle?.addEventListener("click", () => {
     const currentTheme = html.getAttribute("data-theme");
     const newTheme = currentTheme === "dark" ? "light" : "dark";
     setTheme(newTheme);
   });
 
-  // Listen for system theme changes
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", (e) => {
-      if (!localStorage.getItem("theme")) {
-        setTheme(e.matches ? "dark" : "light");
-      }
+  // Mobile menu toggle
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = mobileMenu?.classList.contains("open");
+    if (isOpen) {
+      mobileMenu?.classList.remove("open");
+      menuToggle?.classList.remove("open");
+      document.body.style.overflow = "";
+    } else {
+      mobileMenu?.classList.add("open");
+      menuToggle?.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+  });
+
+  // Close menu on link click
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu?.classList.remove("open");
+      menuToggle?.classList.remove("open");
+      document.body.style.overflow = "";
     });
+  });
 </script>
 
 <style>
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
   .logo-icon {
     width: 2.5rem;
     height: 2.5rem;
@@ -124,14 +193,25 @@ import { companyInfo } from "../../data/mockData";
     display: flex;
     align-items: center;
     justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.25rem;
   }
 
   .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
     color: var(--color-text);
   }
 
   .logo-tagline {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--color-text-muted);
     display: none;
   }
@@ -145,7 +225,49 @@ import { companyInfo } from "../../data/mockData";
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .menu-toggle:hover {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-brand-primary);
+  }
+
+  .menu-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .menu-icon-close {
+    display: none;
+  }
+
+  .menu-toggle.open .menu-icon-open {
+    display: none;
+  }
+
+  .menu-toggle.open .menu-icon-close {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .menu-toggle {
+      display: none;
+    }
   }
 
   .header-cta {
@@ -156,5 +278,55 @@ import { companyInfo } from "../../data/mockData";
     .header-cta {
       display: block;
     }
+  }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    position: fixed;
+    top: 73px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-bg);
+    z-index: 40;
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+    overflow-y: auto;
+  }
+
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+
+  @media (min-width: 768px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav-link {
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text);
+    border-radius: 0.75rem;
+    transition: all var(--transition-normal);
+  }
+
+  .mobile-nav-link:hover {
+    background-color: rgba(77, 89, 250, 0.1);
+    color: var(--color-brand-primary);
+  }
+
+  .mobile-menu-cta {
+    padding: 1.5rem;
+    border-top: 1px solid var(--color-border);
   }
 </style>

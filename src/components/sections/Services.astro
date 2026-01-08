@@ -1,7 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
 import Card from "../ui/Card.astro";
-import Badge from "../ui/Badge.astro";
 import { services } from "../../data/mockData";
 ---
 
@@ -15,6 +14,66 @@ import { services } from "../../data/mockData";
       </p>
     </div>
 
+    <!-- Carousel Container -->
+    <div class="services-carousel-wrapper">
+      <div class="services-carousel" id="services-carousel">
+        <div class="services-track" id="services-track">
+          {
+            services.map((service, index) => (
+              <div class="service-slide">
+                <Card
+                  title={service.title}
+                  description={service.description}
+                  featured={index === 0}
+                >
+                  <div class="features-list">
+                    {service.features.map((feature) => (
+                      <div class="feature-item">
+                        <Icon name="tabler:check" class="feature-icon" />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="carousel-controls">
+        <button
+          class="carousel-btn prev"
+          id="services-prev"
+          aria-label="Anterior"
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <div class="carousel-dots" id="services-dots"></div>
+        <button
+          class="carousel-btn next"
+          id="services-next"
+          aria-label="Siguiente"
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Grid (visible on large screens) -->
     <div class="services-grid">
       {
         services.map((service, index) => (
@@ -23,7 +82,7 @@ import { services } from "../../data/mockData";
             description={service.description}
             featured={index === 0}
           >
-            <div class="space-y-2">
+            <div class="features-list">
               {service.features.map((feature) => (
                 <div class="feature-item">
                   <Icon name="tabler:check" class="feature-icon" />
@@ -38,6 +97,111 @@ import { services } from "../../data/mockData";
   </div>
 </section>
 
+<script>
+  const carousel = document.getElementById("services-carousel");
+  const track = document.getElementById("services-track");
+  const slides = track?.querySelectorAll(".service-slide");
+  const prevBtn = document.getElementById("services-prev");
+  const nextBtn = document.getElementById("services-next");
+  const dotsContainer = document.getElementById("services-dots");
+
+  let currentIndex = 0;
+  let autoPlayInterval: ReturnType<typeof setInterval>;
+  let isPaused = false;
+
+  const totalSlides = slides?.length || 0;
+
+  // Create dots
+  if (dotsContainer && totalSlides > 0) {
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("button");
+      dot.classList.add("carousel-dot");
+      if (i === 0) dot.classList.add("active");
+      dot.setAttribute("aria-label", `Ir a slide ${i + 1}`);
+      dot.addEventListener("click", () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  const updateDots = () => {
+    const dots = dotsContainer?.querySelectorAll(".carousel-dot");
+    dots?.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  };
+
+  const goToSlide = (index: number) => {
+    if (!track || totalSlides === 0) return;
+    currentIndex = (index + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateDots();
+  };
+
+  const nextSlide = () => goToSlide(currentIndex + 1);
+  const prevSlide = () => goToSlide(currentIndex - 1);
+
+  const startAutoPlay = () => {
+    if (!isPaused) {
+      autoPlayInterval = setInterval(nextSlide, 4000);
+    }
+  };
+
+  const stopAutoPlay = () => {
+    clearInterval(autoPlayInterval);
+  };
+
+  prevBtn?.addEventListener("click", () => {
+    prevSlide();
+    stopAutoPlay();
+    startAutoPlay();
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    nextSlide();
+    stopAutoPlay();
+    startAutoPlay();
+  });
+
+  // Pause on hover
+  carousel?.addEventListener("mouseenter", () => {
+    isPaused = true;
+    stopAutoPlay();
+  });
+
+  carousel?.addEventListener("mouseleave", () => {
+    isPaused = false;
+    startAutoPlay();
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  carousel?.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    },
+    { passive: true }
+  );
+
+  carousel?.addEventListener(
+    "touchend",
+    (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    },
+    { passive: true }
+  );
+
+  // Start autoplay
+  startAutoPlay();
+</script>
+
 <style>
   .services-section {
     background-color: var(--color-bg);
@@ -48,28 +212,111 @@ import { services } from "../../data/mockData";
   }
 
   .section-subtitle {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
   }
 
-  .services-grid {
-    display: grid;
-    gap: 1.5rem;
+  /* Carousel - visible on mobile/tablet */
+  .services-carousel-wrapper {
+    display: block;
   }
 
-  @media (min-width: 768px) {
-    .services-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 1024px) {
+    .services-carousel-wrapper {
+      display: none;
     }
+  }
+
+  .services-carousel {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .services-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .service-slide {
+    min-width: 100%;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .carousel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .carousel-btn:hover {
+    background-color: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: white;
+  }
+
+  .carousel-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .carousel-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-border);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .carousel-dot.active {
+    background-color: var(--color-brand-primary);
+    width: 1.5rem;
+    border-radius: 0.25rem;
+  }
+
+  /* Desktop Grid - hidden on mobile */
+  .services-grid {
+    display: none;
+    gap: 1.5rem;
   }
 
   @media (min-width: 1024px) {
     .services-grid {
+      display: grid;
       grid-template-columns: repeat(4, 1fr);
     }
+  }
+
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .feature-item {

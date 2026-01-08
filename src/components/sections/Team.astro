@@ -12,6 +12,54 @@ import { teamMembers } from "../../data/mockData";
       </p>
     </div>
 
+    <!-- Mobile/Tablet Carousel -->
+    <div class="team-carousel-wrapper">
+      <div class="team-carousel" id="team-carousel">
+        <div class="team-track" id="team-track">
+          {
+            teamMembers.map((member) => (
+              <div class="team-slide">
+                <div class="team-card">
+                  <div class="team-avatar">
+                    <Icon name="tabler:user" class="avatar-icon" />
+                  </div>
+                  <div class="team-info">
+                    <h3 class="team-name">{member.name}</h3>
+                    <p class="team-role">{member.role}</p>
+                    <p class="team-bio">{member.bio}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="carousel-controls">
+        <button class="carousel-btn prev" id="team-prev" aria-label="Anterior">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <div class="carousel-dots" id="team-dots"></div>
+        <button class="carousel-btn next" id="team-next" aria-label="Siguiente">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Grid -->
     <div class="team-grid">
       {
         teamMembers.map((member) => (
@@ -31,6 +79,114 @@ import { teamMembers } from "../../data/mockData";
   </div>
 </section>
 
+<script>
+  const carousel = document.getElementById("team-carousel");
+  const track = document.getElementById("team-track");
+  const slides = track?.querySelectorAll(".team-slide");
+  const prevBtn = document.getElementById("team-prev");
+  const nextBtn = document.getElementById("team-next");
+  const dotsContainer = document.getElementById("team-dots");
+
+  let currentIndex = 0;
+  let autoPlayInterval: ReturnType<typeof setInterval>;
+  let isPaused = false;
+
+  const totalSlides = slides?.length || 0;
+
+  // Create dots
+  if (dotsContainer && totalSlides > 0) {
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("button");
+      dot.classList.add("carousel-dot");
+      if (i === 0) dot.classList.add("active");
+      dot.setAttribute("aria-label", `Ir a slide ${i + 1}`);
+      dot.addEventListener("click", () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  const updateDots = () => {
+    const dots = dotsContainer?.querySelectorAll(".carousel-dot");
+    dots?.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  };
+
+  const goToSlide = (index: number) => {
+    if (!track || totalSlides === 0) return;
+    currentIndex = (index + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateDots();
+  };
+
+  const nextSlide = () => goToSlide(currentIndex + 1);
+  const prevSlide = () => goToSlide(currentIndex - 1);
+
+  const startAutoPlay = () => {
+    if (!isPaused) {
+      autoPlayInterval = setInterval(nextSlide, 5000);
+    }
+  };
+
+  const stopAutoPlay = () => {
+    clearInterval(autoPlayInterval);
+  };
+
+  prevBtn?.addEventListener("click", () => {
+    prevSlide();
+    stopAutoPlay();
+    startAutoPlay();
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    nextSlide();
+    stopAutoPlay();
+    startAutoPlay();
+  });
+
+  // Pause on hover
+  carousel?.addEventListener("mouseenter", () => {
+    isPaused = true;
+    stopAutoPlay();
+  });
+
+  carousel?.addEventListener("mouseleave", () => {
+    isPaused = false;
+    startAutoPlay();
+  });
+
+  // Touch support
+  let touchStartX = 0;
+
+  carousel?.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      isPaused = true;
+      stopAutoPlay();
+    },
+    { passive: true }
+  );
+
+  carousel?.addEventListener(
+    "touchend",
+    (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+      isPaused = false;
+      startAutoPlay();
+    },
+    { passive: true }
+  );
+
+  // Start autoplay
+  startAutoPlay();
+</script>
+
 <style>
   .team-section {
     background-color: var(--color-bg);
@@ -41,30 +197,108 @@ import { teamMembers } from "../../data/mockData";
   }
 
   .section-subtitle {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
   }
 
-  .team-grid {
-    display: grid;
-    gap: 1.5rem;
+  /* Carousel - mobile/tablet */
+  .team-carousel-wrapper {
+    display: block;
   }
 
-  @media (min-width: 768px) {
-    .team-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 1024px) {
+    .team-carousel-wrapper {
+      display: none;
     }
+  }
+
+  .team-carousel {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .team-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .team-slide {
+    min-width: 100%;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .carousel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .carousel-btn:hover {
+    background-color: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: white;
+  }
+
+  .carousel-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .carousel-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-border);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .carousel-dot.active {
+    background-color: var(--color-brand-primary);
+    width: 1.5rem;
+    border-radius: 0.25rem;
+  }
+
+  /* Desktop Grid */
+  .team-grid {
+    display: none;
+    gap: 1.5rem;
   }
 
   @media (min-width: 1024px) {
     .team-grid {
+      display: grid;
       grid-template-columns: repeat(4, 1fr);
     }
   }
 
+  /* Card Styles */
   .team-card {
     background-color: var(--color-bg);
     border-radius: 0.75rem;
@@ -73,12 +307,16 @@ import { teamMembers } from "../../data/mockData";
     transition: box-shadow var(--transition-slow);
   }
 
+  .team-carousel-wrapper .team-card {
+    background-color: var(--color-bg-secondary);
+  }
+
   .team-card:hover {
     box-shadow: var(--shadow-lg);
   }
 
   .team-avatar {
-    aspect-ratio: 1;
+    aspect-ratio: 4/3;
     background: linear-gradient(
       to bottom right,
       rgba(88, 172, 245, 0.3),
@@ -91,12 +329,25 @@ import { teamMembers } from "../../data/mockData";
   }
 
   .avatar-icon {
-    width: 5rem;
-    height: 5rem;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  @media (min-width: 640px) {
+    .avatar-icon {
+      width: 5rem;
+      height: 5rem;
+    }
   }
 
   .team-info {
-    padding: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .team-info {
+      padding: 1.5rem;
+    }
   }
 
   .team-name {
@@ -116,5 +367,6 @@ import { teamMembers } from "../../data/mockData";
   .team-bio {
     color: var(--color-text-secondary);
     font-size: 0.875rem;
+    line-height: 1.5;
   }
 </style>

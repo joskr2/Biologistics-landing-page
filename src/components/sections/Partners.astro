@@ -1,6 +1,17 @@
 ---
-import { Icon } from "astro-icon/components";
 import { partners } from "../../data/mockData";
+
+// Generic icons for partners (CSS-based)
+const partnerIcons = [
+  "microscope",
+  "flask",
+  "atom",
+  "dna",
+  "clipboard",
+  "building",
+  "certificate",
+  "globe",
+];
 ---
 
 <section class="section-padding partners-section">
@@ -15,26 +26,148 @@ import { partners } from "../../data/mockData";
       </p>
     </div>
 
-    <div class="partners-grid">
-      {
-        partners.map((partner) => (
-          <div class="partner-card">
-            <div class="partner-content">
-              <div class="partner-icon">
-                <Icon name="tabler:building" class="icon-partner" />
+    <!-- Auto-scroll Carousel -->
+    <div class="partners-carousel-wrapper">
+      <div class="partners-carousel" id="partners-carousel">
+        <div class="partners-track" id="partners-track">
+          {/* Duplicate for infinite scroll effect */}
+          {
+            [...partners, ...partners].map((partner, index) => (
+              <div class="partner-slide">
+                <div class="partner-card">
+                  <div class={`partner-icon icon-style-${(index % 8) + 1}`}>
+                    <svg
+                      class="partner-svg"
+                      viewBox="0 0 40 40"
+                      fill="currentColor"
+                    >
+                      {index % 8 === 0 && (
+                        <path d="M20 4c-1.1 0-2 .9-2 2v2h-4v-2c0-1.1-.9-2-2-2s-2 .9-2 2v4c0 1.1.9 2 2 2h2v18h-2c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2s2-.9 2-2v-2h4v2c0 1.1.9 2 2 2s2-.9 2-2v-2h4v2c0 1.1.9 2 2 2s2-.9 2-2v-4c0-1.1-.9-2-2-2h-2V12h2c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2s-2 .9-2 2v2h-4V6c0-1.1-.9-2-2-2z" />
+                      )}
+                      {index % 8 === 1 && (
+                        <path d="M26 8h-3V6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v2h-3c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2zm-2 22l2-12H14l2 12h8zm-2-6h-4v-2h4v2z" />
+                      )}
+                      {index % 8 === 2 && <circle cx="20" cy="20" r="4" />}
+                      {index % 8 === 2 && (
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        />
+                      )}
+                      {index % 8 === 2 && (
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-dasharray="4 4"
+                        />
+                      )}
+                      {index % 8 === 3 && (
+                        <path d="M20 4c-1.5 0-2.7.8-3.4 2H16c-1.7 0-3 1.3-3 3v.6c-1.2.7-2 2-2 3.4v18c0 2.2 1.8 4 4 4h10c2.2 0 4-1.8 4-4V13c0-1.4-.8-2.7-2-3.4V9c0-1.7-1.3-3-3-3h-.6c-.7-1.2-1.9-2-3.4-2zm-2 14h4v2h-4v-2zm-4 4h12v2H14v-2z" />
+                      )}
+                      {index % 8 === 4 && (
+                        <path d="M30 6H10c-2.2 0-4 1.8-4 4v20c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V10c0-2.2-1.8-4-4-4zm-16 8h12v2H14v-2zm0 4h12v2H14v-2zm0 4h8v2h-8v-2z" />
+                      )}
+                      {index % 8 === 5 && (
+                        <path d="M32 14h-4v-4c0-2.2-1.8-4-4-4H16c-2.2 0-4 1.8-4 4v4H8c-2.2 0-4 1.8-4 4v12c0 2.2 1.8 4 4 4h24c2.2 0 4-1.8 4-4V18c0-2.2-1.8-4-4-4zM14 10c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v4H14v-4z" />
+                      )}
+                      {index % 8 === 6 && (
+                        <path d="M20 4l-2 4-4 .6 2.9 2.8-.7 4.1L20 13.2l3.8 2.3-.7-4.1 2.9-2.8-4-.6L20 4zm-10 12v18h20V16H10zm4 4h12v2H14v-2zm0 4h8v2h-8v-2z" />
+                      )}
+                      {index % 8 === 7 && (
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="14"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        />
+                      )}
+                      {index % 8 === 7 && (
+                        <path
+                          d="M12 20h16M20 12v16"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          fill="none"
+                        />
+                      )}
+                    </svg>
+                  </div>
+                  <p class="partner-name">{partner.name}</p>
+                </div>
               </div>
-              <p class="partner-name">{partner.name}</p>
-            </div>
-          </div>
-        ))
-      }
+            ))
+          }
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<script>
+  const carousel = document.getElementById("partners-carousel");
+  const track = document.getElementById("partners-track");
+
+  if (track && carousel) {
+    let scrollPosition = 0;
+    let isPaused = false;
+    const slideWidth = 200; // Approximate slide width
+    const totalWidth = slideWidth * 8; // Original items width
+
+    const scroll = () => {
+      if (!isPaused) {
+        scrollPosition += 1;
+        if (scrollPosition >= totalWidth) {
+          scrollPosition = 0;
+        }
+        track.style.transform = `translateX(-${scrollPosition}px)`;
+      }
+      requestAnimationFrame(scroll);
+    };
+
+    // Start scrolling
+    requestAnimationFrame(scroll);
+
+    // Pause on hover
+    carousel.addEventListener("mouseenter", () => {
+      isPaused = true;
+    });
+
+    carousel.addEventListener("mouseleave", () => {
+      isPaused = false;
+    });
+
+    // Touch support
+    carousel.addEventListener(
+      "touchstart",
+      () => {
+        isPaused = true;
+      },
+      { passive: true }
+    );
+
+    carousel.addEventListener(
+      "touchend",
+      () => {
+        isPaused = false;
+      },
+      { passive: true }
+    );
+  }
+</script>
+
 <style>
   .partners-section {
     background-color: var(--color-bg-secondary);
+    overflow: hidden;
   }
 
   .section-title {
@@ -42,30 +175,49 @@ import { partners } from "../../data/mockData";
   }
 
   .section-subtitle {
+    font-size: 1.125rem;
     color: var(--color-text-secondary);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .partners-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+  /* Carousel */
+  .partners-carousel-wrapper {
+    margin: 0 -1rem;
+    overflow: hidden;
   }
 
-  @media (min-width: 768px) {
-    .partners-grid {
-      grid-template-columns: repeat(4, 1fr);
+  .partners-carousel {
+    overflow: hidden;
+    padding: 1rem 0;
+  }
+
+  .partners-track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .partner-slide {
+    flex-shrink: 0;
+    width: 160px;
+  }
+
+  @media (min-width: 640px) {
+    .partner-slide {
+      width: 180px;
     }
   }
 
   .partner-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
     background-color: var(--color-bg);
-    border-radius: 0.5rem;
     border: 1px solid var(--color-border);
-    transition: all var(--transition-slow);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all var(--transition-normal);
   }
 
   .partner-card:hover {
@@ -73,34 +225,78 @@ import { partners } from "../../data/mockData";
     box-shadow: var(--shadow-md);
   }
 
-  .partner-content {
-    text-align: center;
-  }
-
   .partner-icon {
-    width: 5rem;
-    height: 5rem;
-    background: linear-gradient(
-      to bottom right,
-      rgba(88, 172, 245, 0.2),
-      rgba(77, 89, 250, 0.2)
-    );
-    border-radius: 9999px;
-    margin: 0 auto 0.75rem;
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-brand-primary);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-muted);
+    filter: grayscale(100%);
+    transition: all var(--transition-normal);
   }
 
-  .icon-partner {
-    width: 2.25rem;
-    height: 2.25rem;
+  .partner-card:hover .partner-icon {
+    filter: grayscale(0%);
+    color: var(--color-brand-primary);
+    background-color: rgba(77, 89, 250, 0.1);
+  }
+
+  /* Different subtle tints for variety */
+  .icon-style-1 {
+    background-color: #f0f0f0;
+  }
+  .icon-style-2 {
+    background-color: #e8e8e8;
+  }
+  .icon-style-3 {
+    background-color: #f5f5f5;
+  }
+  .icon-style-4 {
+    background-color: #ececec;
+  }
+  .icon-style-5 {
+    background-color: #f2f2f2;
+  }
+  .icon-style-6 {
+    background-color: #eaeaea;
+  }
+  .icon-style-7 {
+    background-color: #f4f4f4;
+  }
+  .icon-style-8 {
+    background-color: #e9e9e9;
+  }
+
+  [data-theme="dark"] .icon-style-1,
+  [data-theme="dark"] .icon-style-2,
+  [data-theme="dark"] .icon-style-3,
+  [data-theme="dark"] .icon-style-4,
+  [data-theme="dark"] .icon-style-5,
+  [data-theme="dark"] .icon-style-6,
+  [data-theme="dark"] .icon-style-7,
+  [data-theme="dark"] .icon-style-8 {
+    background-color: var(--color-bg-tertiary);
+  }
+
+  .partner-svg {
+    width: 2rem;
+    height: 2rem;
   }
 
   .partner-name {
-    font-size: 0.875rem;
+    font-size: 0.8rem;
     font-weight: 600;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .partner-card:hover .partner-name {
     color: var(--color-text-secondary);
   }
 </style>

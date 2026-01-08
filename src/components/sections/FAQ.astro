@@ -1,5 +1,11 @@
 ---
 import { faqItems } from "../../data/mockData";
+
+// Group FAQs in sets of 3
+const faqGroups = [];
+for (let i = 0; i < faqItems.length; i += 3) {
+  faqGroups.push(faqItems.slice(i, i + 3));
+}
 ---
 
 <section id="faq" class="section-padding faq-section">
@@ -11,6 +17,48 @@ import { faqItems } from "../../data/mockData";
       </p>
     </div>
 
+    <!-- Mobile Carousel (3 FAQs at a time) -->
+    <div class="faq-carousel-wrapper">
+      <div class="faq-carousel" id="faq-carousel">
+        <div class="faq-track" id="faq-track">
+          {
+            faqGroups.map((group, groupIndex) => (
+              <div class="faq-slide">
+                {group.map((item) => (
+                  <details class="faq-item">
+                    <summary class="faq-question">
+                      <span>{item.question}</span>
+                      <span class="faq-icon">+</span>
+                    </summary>
+                    <div class="faq-answer">{item.answer}</div>
+                  </details>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="faq-indicators" id="faq-indicators">
+        {
+          faqGroups.map((_, index) => (
+            <button
+              class={`faq-indicator ${index === 0 ? "active" : ""}`}
+              data-index={index}
+              aria-label={`Grupo ${index + 1}`}
+            />
+          ))
+        }
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="faq-progress">
+        <div class="faq-progress-bar" id="faq-progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Desktop Accordion (all visible) -->
     <div class="faq-container">
       {
         faqItems.map((item) => (
@@ -27,6 +75,104 @@ import { faqItems } from "../../data/mockData";
   </div>
 </section>
 
+<script>
+  const carousel = document.getElementById("faq-carousel");
+  const track = document.getElementById("faq-track");
+  const indicators = document.querySelectorAll(".faq-indicator");
+  const progressBar = document.getElementById("faq-progress-bar");
+
+  let currentIndex = 0;
+  let autoPlayInterval: ReturnType<typeof setInterval>;
+  let isPaused = false;
+
+  const totalGroups = indicators.length;
+
+  const updateIndicators = () => {
+    indicators.forEach((ind, i) => {
+      ind.classList.toggle("active", i === currentIndex);
+    });
+  };
+
+  const updateProgress = () => {
+    if (progressBar) {
+      const progress = ((currentIndex + 1) / totalGroups) * 100;
+      progressBar.style.width = `${progress}%`;
+    }
+  };
+
+  const goToSlide = (index: number) => {
+    if (!track || totalGroups === 0) return;
+    currentIndex = (index + totalGroups) % totalGroups;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateIndicators();
+    updateProgress();
+  };
+
+  const nextSlide = () => goToSlide(currentIndex + 1);
+
+  const startAutoPlay = () => {
+    if (!isPaused && totalGroups > 1) {
+      autoPlayInterval = setInterval(nextSlide, 8000);
+    }
+  };
+
+  const stopAutoPlay = () => {
+    clearInterval(autoPlayInterval);
+  };
+
+  // Click on indicators
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener("click", () => {
+      goToSlide(index);
+      stopAutoPlay();
+      startAutoPlay();
+    });
+  });
+
+  // Pause on interaction
+  carousel?.addEventListener("mouseenter", () => {
+    isPaused = true;
+    stopAutoPlay();
+  });
+
+  carousel?.addEventListener("mouseleave", () => {
+    isPaused = false;
+    startAutoPlay();
+  });
+
+  // Touch support
+  let touchStartX = 0;
+
+  carousel?.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      isPaused = true;
+      stopAutoPlay();
+    },
+    { passive: true }
+  );
+
+  carousel?.addEventListener(
+    "touchend",
+    (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+      isPaused = false;
+      startAutoPlay();
+    },
+    { passive: true }
+  );
+
+  // Initialize
+  updateProgress();
+  startAutoPlay();
+</script>
+
 <style>
   .faq-section {
     background-color: var(--color-bg);
@@ -37,22 +183,95 @@ import { faqItems } from "../../data/mockData";
   }
 
   .section-subtitle {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     color: var(--color-text-secondary);
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
   }
 
+  /* Mobile Carousel */
+  .faq-carousel-wrapper {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .faq-carousel-wrapper {
+      display: none;
+    }
+  }
+
+  .faq-carousel {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .faq-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .faq-slide {
+    min-width: 100%;
+    padding: 0 0.25rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .faq-indicator {
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: 0.125rem;
+    background-color: var(--color-border);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .faq-indicator.active {
+    background-color: var(--color-brand-primary);
+  }
+
+  .faq-progress {
+    margin-top: 1rem;
+    height: 2px;
+    background-color: var(--color-border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .faq-progress-bar {
+    height: 100%;
+    background-color: var(--color-brand-primary);
+    transition: width 0.3s ease;
+  }
+
+  /* Desktop Accordion */
   .faq-container {
+    display: none;
     max-width: 48rem;
     margin-left: auto;
     margin-right: auto;
-    display: flex;
     flex-direction: column;
     gap: 1rem;
   }
 
+  @media (min-width: 768px) {
+    .faq-container {
+      display: flex;
+    }
+  }
+
+  /* FAQ Item Styles (shared) */
   .faq-item {
     background-color: var(--color-bg-secondary);
     border-radius: 0.75rem;
@@ -65,24 +284,45 @@ import { faqItems } from "../../data/mockData";
   }
 
   .faq-question {
-    padding: 1.5rem;
+    padding: 1rem 1.25rem;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 1rem;
     font-weight: 600;
+    font-size: 0.9rem;
     color: var(--color-text);
     list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .faq-question {
+      padding: 1.5rem;
+      font-size: 1rem;
+    }
   }
 
   .faq-question::-webkit-details-marker {
     display: none;
   }
 
+  .faq-question span:first-child {
+    flex: 1;
+  }
+
   .faq-icon {
     color: var(--color-brand-primary);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1;
     transition: transform var(--transition-normal);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 768px) {
+    .faq-icon {
+      font-size: 1.5rem;
+    }
   }
 
   details[open] .faq-icon {
@@ -90,8 +330,15 @@ import { faqItems } from "../../data/mockData";
   }
 
   .faq-answer {
-    padding: 0 1.5rem 1.5rem;
+    padding: 0 1.25rem 1rem;
     color: var(--color-text-secondary);
+    font-size: 0.875rem;
     line-height: 1.625;
+  }
+
+  @media (min-width: 768px) {
+    .faq-answer {
+      padding: 0 1.5rem 1.5rem;
+    }
   }
 </style>
