@@ -6,6 +6,7 @@ import type {
   FAQItem,
   Partner,
   SocialProof,
+  HeroSlide,
 } from "../utils/types";
 
 export const services: Service[] = [
@@ -264,6 +265,48 @@ export const socialProof: SocialProof[] = [
   { label: "Importaciones exitosas", value: "500+" },
   { label: "Clientes satisfechos", value: "200+" },
   { label: "Países de origen", value: "25+" },
+];
+
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "slide-1",
+    title: "Importación de",
+    highlight: "Equipos Científicos",
+    description:
+      "Somos especialistas en logística e importación de equipamiento científico para laboratorios, universidades e instituciones de investigación en Perú.",
+    image:
+      "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1200&h=800&fit=crop&auto=format&q=80",
+    imageAlt: "Laboratorio científico moderno con equipos de última generación",
+    layout: "left",
+    ctaPrimary: { text: "Solicitar Cotización", href: "#contacto" },
+    ctaSecondary: { text: "Ver Servicios", href: "#servicios" },
+  },
+  {
+    id: "slide-2",
+    title: "Tecnología de",
+    highlight: "Vanguardia",
+    description:
+      "Equipos de laboratorio certificados con estándares internacionales FDA y CE. Garantía completa y soporte técnico en todo el Perú.",
+    image:
+      "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1200&h=800&fit=crop&auto=format&q=80",
+    imageAlt: "Microscopio de alta precisión en laboratorio",
+    layout: "center",
+    ctaPrimary: { text: "Explorar Equipos", href: "#servicios" },
+    ctaSecondary: { text: "Conocer Proceso", href: "#proceso" },
+  },
+  {
+    id: "slide-3",
+    title: "Distribución",
+    highlight: "Nacional",
+    description:
+      "Cobertura en todo el territorio peruano. Transporte especializado con rastreo GPS y entrega en 24-48 horas para equipos sensibles.",
+    image:
+      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=1200&h=800&fit=crop&auto=format&q=80",
+    imageAlt: "Equipo de distribución y logística especializada",
+    layout: "right",
+    ctaPrimary: { text: "Contactar Ahora", href: "#contacto" },
+    ctaSecondary: { text: "Ver Testimonios", href: "#testimonios" },
+  },
 ];
 
 export const companyInfo = {

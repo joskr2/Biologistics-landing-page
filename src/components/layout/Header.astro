@@ -186,7 +186,11 @@ import { companyInfo } from "../../data/mockData";
     };
 
     const setTheme = (theme: string) => {
-      html.toggleAttribute("data-theme", theme === "dark");
+      if (theme === "dark") {
+        html.setAttribute("data-theme", "dark");
+      } else {
+        html.removeAttribute("data-theme");
+      }
       try {
         localStorage.setItem("theme", theme);
       } catch {}
@@ -195,7 +199,8 @@ import { companyInfo } from "../../data/mockData";
     setTheme(getTheme());
     toggle?.addEventListener(
       "click",
-      () => setTheme(html.hasAttribute("data-theme") ? "light" : "dark"),
+      () =>
+        setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark"),
       { passive: true }
     );
   }

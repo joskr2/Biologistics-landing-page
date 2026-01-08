@@ -1,182 +1,366 @@
 ---
 import Button from "../ui/Button.astro";
-import { Icon } from "astro-icon/components";
-import { socialProof, companyInfo } from "../../data/mockData";
+import { heroSlides, socialProof } from "../../data/mockData";
 ---
 
 <section id="hero" class="hero">
-  <!-- Decorative Elements -->
-  <div class="hero-decorations">
-    <div class="hero-decoration hero-decoration-1"></div>
-    <div class="hero-decoration hero-decoration-2"></div>
+  <div class="hero-carousel" id="hero-carousel">
+    <div class="hero-track" id="hero-track">
+      {
+        heroSlides.map((slide, index) => (
+          <div
+            class={`hero-slide hero-slide--${slide.layout}`}
+            data-slide={index}
+          >
+            <div class="hero-slide-bg">
+              <img
+                src={slide.image}
+                alt={slide.imageAlt}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding={index === 0 ? "sync" : "async"}
+                fetchpriority={index === 0 ? "high" : "low"}
+                class="hero-slide-image"
+              />
+              <div
+                class={`hero-slide-overlay hero-slide-overlay--${slide.layout}`}
+              />
+            </div>
+
+            <div class="max-container hero-slide-content">
+              <div class={`hero-text hero-text--${slide.layout}`}>
+                <h1 class="heading-1 hero-title">
+                  {slide.title}{" "}
+                  <span class="text-brand-primary">{slide.highlight}</span>
+                </h1>
+                <p class="hero-description">{slide.description}</p>
+                <div class={`hero-buttons hero-buttons--${slide.layout}`}>
+                  <Button
+                    href={slide.ctaPrimary.href}
+                    variant="primary"
+                    size="lg"
+                    class="hero-cta-primary"
+                  >
+                    {slide.ctaPrimary.text}
+                  </Button>
+                  {slide.ctaSecondary && (
+                    <Button
+                      href={slide.ctaSecondary.href}
+                      variant="outline"
+                      size="lg"
+                      class="hero-cta-secondary"
+                    >
+                      {slide.ctaSecondary.text}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Dots Indicators -->
+    <div
+      class="hero-indicators"
+      role="tablist"
+      aria-label="Slides del carrusel"
+    >
+      {
+        heroSlides.map((_, index) => (
+          <button
+            type="button"
+            class={`hero-dot ${index === 0 ? "active" : ""}`}
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-label={`Ir al slide ${index + 1}`}
+            tabindex={index === 0 ? 0 : -1}
+          />
+        ))
+      }
+    </div>
   </div>
 
-  <div class="max-container section-padding hero-content">
-    <div class="hero-grid">
-      <!-- Content -->
-      <div class="hero-text">
-        <h1 class="heading-1 hero-title">
-          Importación de <span class="text-brand-primary"
-            >Equipos Científicos</span
-          > en Perú
-        </h1>
-
-        <p class="hero-description">
-          Somos especialistas en logística e importación de equipamiento
-          científico. Simplificamos el proceso de adquisición internacional para
-          laboratorios, universidades e instituciones de investigación.
-        </p>
-
-        <div class="hero-buttons">
-          <Button
-            href="#contacto"
-            variant="primary"
-            size="lg"
-            class="hero-cta-primary"
-            title="Solicitar cotización para importación de equipos"
-          >
-            Solicitar Cotización
-          </Button>
-          <Button
-            href="#servicios"
-            variant="outline"
-            size="lg"
-            class="hero-cta-secondary"
-            title="Ver todos nuestros servicios de importación"
-          >
-            Conocer Servicios
-          </Button>
-
-          <!-- Mobile-only call button -->
-          <a
-            href={`tel:${companyInfo.phone}`}
-            class="hero-call-button"
-            aria-label="Llamar a BioSupport"
-            title="Llamar ahora para atención inmediata"
-          >
-            <Icon name="tabler:phone" class="call-icon" aria-hidden="true" />
-            <span class="call-text">
-              <span class="call-label">Llamar ahora</span>
-              <span class="call-number">{companyInfo.phone}</span>
-            </span>
-          </a>
-        </div>
-
-        <!-- Social Proof Stats -->
-        <div class="hero-stats">
-          {
-            socialProof.map((item) => (
-              <div>
-                <div class="stat-value">{item.value}</div>
-                <div class="stat-label">{item.label}</div>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-
-      <!-- Hero Image / Illustration -->
-      <div class="hero-image-wrapper">
-        <div class="hero-image">
-          <div class="hero-image-content">
-            <Icon name="tabler:microscope" class="hero-icon" />
-            <p class="hero-image-text">Equipos Científicos de Clase Mundial</p>
-          </div>
-        </div>
+  <!-- Social Proof Stats -->
+  <div class="hero-stats-wrapper">
+    <div class="max-container">
+      <div class="hero-stats">
+        {
+          socialProof.map((item) => (
+            <div class="stat-item">
+              <div class="stat-value">{item.value}</div>
+              <div class="stat-label">{item.label}</div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </div>
 </section>
 
+<script>
+  import { initCarousel } from "../../utils/carousel";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initCarousel({
+      carouselId: "hero-carousel",
+      trackId: "hero-track",
+      indicatorSelector: ".hero-dot",
+      autoplayInterval: 6000,
+      pauseOnTouch: true,
+    });
+  });
+</script>
+
 <style>
   .hero {
     position: relative;
-    background: linear-gradient(
-      to bottom right,
-      rgba(77, 89, 250, 0.05),
-      var(--color-bg),
-      rgba(88, 172, 245, 0.1)
-    );
-    overflow: hidden;
+    background: var(--color-bg);
   }
 
-  .hero-decorations {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  .hero-content {
+  .hero-carousel {
     position: relative;
-    z-index: 10;
+    overflow: hidden;
+    height: 85vh;
+    min-height: 500px;
+    max-height: 800px;
   }
 
-  .hero-grid {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  @media (min-width: 1024px) {
-    .hero-grid {
-      grid-template-columns: 1fr 1fr;
+  @media (min-width: 768px) {
+    .hero-carousel {
+      height: 80vh;
+      min-height: 600px;
     }
   }
 
-  .hero-text {
+  .hero-track {
     display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: center;
-    text-align: center;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  @media (min-width: 1024px) {
-    .hero-text {
-      align-items: flex-start;
+  .hero-slide {
+    flex: 0 0 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-slide-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .hero-slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Overlay variants based on layout */
+  .hero-slide-overlay--left {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+  }
+
+  .hero-slide-overlay--center {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0.7) 50%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+
+  .hero-slide-overlay--right {
+    background: linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .hero-slide-overlay--left {
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.5) 40%,
+        rgba(0, 0, 0, 0.15) 100%
+      );
+    }
+
+    .hero-slide-overlay--center {
+      background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.75) 0%,
+        rgba(0, 0, 0, 0.4) 70%,
+        rgba(0, 0, 0, 0.3) 100%
+      );
+    }
+
+    .hero-slide-overlay--right {
+      background: linear-gradient(
+        to left,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.5) 40%,
+        rgba(0, 0, 0, 0.15) 100%
+      );
+    }
+  }
+
+  .hero-slide-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  .hero-text {
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: white;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Layout variants for hero-text */
+  @media (min-width: 768px) {
+    .hero-text--left {
       text-align: left;
-      gap: 2rem;
+      margin: 0;
+      margin-left: 0;
+      gap: 1.5rem;
+    }
+
+    .hero-text--center {
+      text-align: center;
+      margin: 0 auto;
+      gap: 1.5rem;
+      max-width: 750px;
+    }
+
+    .hero-text--right {
+      text-align: right;
+      margin: 0;
+      margin-left: auto;
+      gap: 1.5rem;
     }
   }
 
   .hero-title {
-    color: var(--color-text);
+    color: white;
+    font-size: 2rem;
+    line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  @media (min-width: 640px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: 3.5rem;
+    }
+  }
+
+  .hero-title .text-brand-primary {
+    color: var(--color-brand-light);
+    display: block;
+  }
+
+  @media (min-width: 640px) {
+    .hero-title .text-brand-primary {
+      display: inline;
+    }
   }
 
   .hero-description {
-    font-size: 1.125rem;
-    color: var(--color-text-secondary);
+    font-size: 1rem;
     line-height: 1.7;
-    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (min-width: 768px) {
+    .hero-description {
+      font-size: 1.125rem;
+    }
   }
 
   @media (min-width: 1024px) {
     .hero-description {
       font-size: 1.25rem;
-      text-align: left;
     }
   }
 
   .hero-buttons {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    width: 100%;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-buttons {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  /* Button layout variants */
+  @media (min-width: 768px) {
+    .hero-buttons--left {
+      justify-content: flex-start;
+    }
+
+    .hero-buttons--center {
+      justify-content: center;
+    }
+
+    .hero-buttons--right {
+      justify-content: flex-end;
+    }
   }
 
   .hero-buttons :global(.btn) {
-    width: 100%;
-    justify-content: center;
-    padding: 1rem 2rem;
-    font-size: 1.125rem;
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
   }
 
-  /* Primary CTA prominence */
+  @media (min-width: 768px) {
+    .hero-buttons :global(.btn) {
+      padding: 1rem 2rem;
+      font-size: 1.0625rem;
+    }
+  }
+
   .hero-buttons :global(.hero-cta-primary) {
-    font-weight: 700;
     box-shadow: 0 4px 14px rgba(77, 89, 250, 0.4);
-    position: relative;
-    overflow: hidden;
   }
 
   .hero-buttons :global(.hero-cta-primary:hover) {
@@ -184,95 +368,72 @@ import { socialProof, companyInfo } from "../../data/mockData";
     transform: translateY(-2px);
   }
 
-  /* Secondary CTA - less prominent */
   .hero-buttons :global(.hero-cta-secondary) {
-    font-weight: 500;
-  }
-
-  /* Mobile Call Button */
-  .hero-call-button {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1.5rem;
-    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-color: rgba(255, 255, 255, 0.5);
     color: white;
-    border-radius: 0.75rem;
-    text-decoration: none;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .hero-buttons :global(.hero-cta-secondary:hover) {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+  }
+
+  /* Dots Indicators */
+  .hero-indicators {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.75rem;
+    z-index: 20;
+  }
+
+  @media (min-width: 768px) {
+    .hero-indicators {
+      bottom: 2rem;
+      gap: 1rem;
+    }
+  }
+
+  .hero-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    background: transparent;
+    cursor: pointer;
     transition: all 0.3s ease;
-    width: 100%;
-    justify-content: center;
+    padding: 0;
   }
 
-  .hero-call-button:hover {
-    background: linear-gradient(135deg, #16a34a, #15803d);
-    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
-    transform: translateY(-2px);
+  .hero-dot:hover {
+    border-color: white;
+    background: rgba(255, 255, 255, 0.3);
   }
 
-  .hero-call-button:focus-visible {
-    outline: 3px solid rgba(34, 197, 94, 0.5);
+  .hero-dot:focus-visible {
+    outline: 2px solid white;
     outline-offset: 2px;
   }
 
-  .call-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    flex-shrink: 0;
+  .hero-dot.active {
+    background: white;
+    border-color: white;
+    transform: scale(1.15);
   }
 
-  .call-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.125rem;
-  }
-
-  .call-label {
-    font-size: 0.875rem;
-    line-height: 1;
-    opacity: 0.95;
-  }
-
-  .call-number {
-    font-size: 1rem;
-    line-height: 1;
-    font-weight: 700;
-  }
-
-  /* Hide call button on tablet+ */
-  @media (min-width: 768px) {
-    .hero-call-button {
-      display: none;
-    }
-  }
-
-  @media (min-width: 640px) {
-    .hero-buttons {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: auto;
-    }
-
-    .hero-buttons :global(.btn) {
-      width: auto;
-      padding: 0.875rem 2rem;
-      font-size: 1rem;
-    }
-
-    /* Keep call button full width on small tablets */
-    .hero-call-button {
-      width: 100%;
-      order: 3;
-    }
+  /* Social Proof Stats */
+  .hero-stats-wrapper {
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 0;
   }
 
   @media (min-width: 768px) {
-    .hero-buttons {
-      justify-content: flex-start;
+    .hero-stats-wrapper {
+      padding: 2rem 0;
     }
   }
 
@@ -280,29 +441,26 @@ import { socialProof, companyInfo } from "../../data/mockData";
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-border);
   }
 
   @media (min-width: 768px) {
     .hero-stats {
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+      gap: 2rem;
     }
   }
 
-  .hero-stats > div {
+  .stat-item {
     text-align: center;
     padding: 0.75rem;
     border-radius: 0.75rem;
-    background-color: var(--color-bg-secondary);
+    background: var(--color-bg-secondary);
   }
 
   @media (min-width: 768px) {
-    .hero-stats > div {
-      text-align: left;
+    .stat-item {
+      background: transparent;
       padding: 0;
-      background-color: transparent;
     }
   }
 
@@ -315,7 +473,7 @@ import { socialProof, companyInfo } from "../../data/mockData";
 
   @media (min-width: 768px) {
     .stat-value {
-      font-size: 1.875rem;
+      font-size: 2rem;
     }
   }
 
@@ -328,40 +486,5 @@ import { socialProof, companyInfo } from "../../data/mockData";
     .stat-label {
       font-size: 0.9375rem;
     }
-  }
-
-  .hero-image-wrapper {
-    position: relative;
-  }
-
-  .hero-image {
-    aspect-ratio: 1;
-    border-radius: 1rem;
-    background: linear-gradient(
-      to bottom right,
-      var(--color-brand-primary),
-      var(--color-brand-light)
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: var(--shadow-2xl);
-  }
-
-  .hero-image-content {
-    color: var(--color-white);
-    text-align: center;
-    padding: 2rem;
-  }
-
-  .hero-icon {
-    width: 7.5rem;
-    height: 7.5rem;
-    margin: 0 auto 1rem;
-  }
-
-  .hero-image-text {
-    font-size: 1.25rem;
-    font-weight: 600;
   }
 </style>
