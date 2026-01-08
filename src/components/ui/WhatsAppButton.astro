@@ -86,9 +86,26 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(d
     border-color: transparent transparent transparent var(--color-bg);
   }
 
-  .whatsapp-float:hover .whatsapp-tooltip {
+  .whatsapp-float:hover .whatsapp-tooltip,
+  .whatsapp-float:focus .whatsapp-tooltip {
     opacity: 1;
     visibility: visible;
+  }
+
+  /* Focus visible for keyboard users */
+  .whatsapp-float:focus {
+    outline: 3px solid #25d366;
+    outline-offset: 3px;
+  }
+
+  .whatsapp-float:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .whatsapp-float:focus-visible {
+    outline: 3px solid #25d366;
+    outline-offset: 3px;
+    animation: none;
   }
 
   /* Animación de pulso sutil */

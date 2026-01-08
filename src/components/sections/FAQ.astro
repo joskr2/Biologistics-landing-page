@@ -71,91 +71,16 @@ for (let i = 0; i < faqItems.length; i += 3) {
 </section>
 
 <script>
-  const carousel = document.getElementById("faq-carousel");
-  const track = document.getElementById("faq-track");
-  const indicators = document.querySelectorAll(".faq-indicator");
+  import { initCarousel } from "../../utils/carousel";
 
-  let currentIndex = 0;
-  let autoPlayInterval: ReturnType<typeof setInterval>;
-  let isPaused = false;
-
-  const totalGroups = indicators.length;
-
-  const updateIndicators = () => {
-    indicators.forEach((ind, i) => {
-      ind.classList.toggle("active", i === currentIndex);
-    });
-  };
-
-  const goToSlide = (index: number) => {
-    if (!track || totalGroups === 0) return;
-    currentIndex = (index + totalGroups) % totalGroups;
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    updateIndicators();
-  };
-
-  const nextSlide = () => goToSlide(currentIndex + 1);
-
-  const startAutoPlay = () => {
-    if (!isPaused && totalGroups > 1) {
-      autoPlayInterval = setInterval(nextSlide, 8000);
-    }
-  };
-
-  const stopAutoPlay = () => {
-    clearInterval(autoPlayInterval);
-  };
-
-  // Click on indicators
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener("click", () => {
-      goToSlide(index);
-      stopAutoPlay();
-      startAutoPlay();
-    });
+  // Initialize FAQ carousel with shared utility
+  initCarousel({
+    carouselId: "faq-carousel",
+    trackId: "faq-track",
+    indicatorSelector: ".faq-indicator",
+    autoplayInterval: 8000,
+    pauseOnTouch: true,
   });
-
-  // Pause on interaction
-  carousel?.addEventListener("mouseenter", () => {
-    isPaused = true;
-    stopAutoPlay();
-  });
-
-  carousel?.addEventListener("mouseleave", () => {
-    isPaused = false;
-    startAutoPlay();
-  });
-
-  // Touch support
-  let touchStartX = 0;
-
-  carousel?.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      isPaused = true;
-      stopAutoPlay();
-    },
-    { passive: true }
-  );
-
-  carousel?.addEventListener(
-    "touchend",
-    (e) => {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 50) {
-        if (diff > 0) goToSlide(currentIndex + 1);
-        else goToSlide(currentIndex - 1);
-      }
-      isPaused = false;
-      startAutoPlay();
-    },
-    { passive: true }
-  );
-
-  // Initialize
-  startAutoPlay();
 </script>
 
 <style>

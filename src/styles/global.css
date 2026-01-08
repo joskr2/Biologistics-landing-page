@@ -7,6 +7,10 @@
   --color-brand-accent: #43BCE0;
   --color-brand-cyan: #4DFAFA;
 
+  /* Accessible text color (WCAG AA compliant on white background) */
+  /* #58ACF5 fails 4.5:1 ratio, #2B7DC2 passes */
+  --color-brand-text-accessible: #2563eb;
+
   /* Light Theme (default) */
   --color-bg: #ffffff;
   --color-bg-secondary: #f9fafb;
@@ -684,6 +688,11 @@ ol {
 
 .text-brand-light {
   color: var(--color-brand-light);
+}
+
+/* Accessible brand color for text on light backgrounds - WCAG AA compliant */
+.text-brand-accessible {
+  color: var(--color-brand-text-accessible);
 }
 
 .text-yellow-400 {

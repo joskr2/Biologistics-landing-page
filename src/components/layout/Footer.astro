@@ -58,7 +58,7 @@ const socialLinks = [
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon name={social.icon} class="w-5 h-5" />
+                <Icon name={social.icon} class="w-5 h-5" aria-hidden="true" />
               </a>
             ))
           }
@@ -102,19 +102,23 @@ const socialLinks = [
         <h3 class="font-heading font-bold text-lg mb-4">Contacto</h3>
         <ul class="space-y-3 text-gray-400 text-sm">
           <li class="flex items-start gap-2">
-            <Icon name="tabler:mail" class="contact-icon" />
+            <Icon name="tabler:mail" class="contact-icon" aria-hidden="true" />
             <a href={`mailto:${companyInfo.email}`} class="footer-link">
               {companyInfo.email}
             </a>
           </li>
           <li class="flex items-start gap-2">
-            <Icon name="tabler:phone" class="contact-icon" />
+            <Icon name="tabler:phone" class="contact-icon" aria-hidden="true" />
             <a href={`tel:${companyInfo.phone}`} class="footer-link">
               {companyInfo.phone}
             </a>
           </li>
           <li class="flex items-start gap-2">
-            <Icon name="tabler:map-pin" class="contact-icon" />
+            <Icon
+              name="tabler:map-pin"
+              class="contact-icon"
+              aria-hidden="true"
+            />
             <span>{companyInfo.address}</span>
           </li>
         </ul>

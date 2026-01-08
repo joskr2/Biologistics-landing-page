@@ -28,10 +28,20 @@ import { socialProof, companyInfo } from "../../data/mockData";
         </p>
 
         <div class="hero-buttons">
-          <Button href="#contacto" variant="primary" size="lg">
+          <Button
+            href="#contacto"
+            variant="primary"
+            size="lg"
+            class="hero-cta-primary"
+          >
             Solicitar Cotización
           </Button>
-          <Button href="#servicios" variant="outline" size="lg">
+          <Button
+            href="#servicios"
+            variant="outline"
+            size="lg"
+            class="hero-cta-secondary"
+          >
             Conocer Servicios
           </Button>
         </div>
@@ -145,6 +155,24 @@ import { socialProof, companyInfo } from "../../data/mockData";
     font-size: 1.125rem;
   }
 
+  /* Primary CTA prominence */
+  .hero-buttons :global(.hero-cta-primary) {
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(77, 89, 250, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-buttons :global(.hero-cta-primary:hover) {
+    box-shadow: 0 6px 20px rgba(77, 89, 250, 0.5);
+    transform: translateY(-2px);
+  }
+
+  /* Secondary CTA - less prominent */
+  .hero-buttons :global(.hero-cta-secondary) {
+    font-weight: 500;
+  }
+
   @media (min-width: 640px) {
     .hero-buttons {
       flex-direction: row;
@@ -160,7 +188,7 @@ import { socialProof, companyInfo } from "../../data/mockData";
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .hero-buttons {
       justify-content: flex-start;
     }

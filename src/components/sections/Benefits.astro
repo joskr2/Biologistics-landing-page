@@ -20,7 +20,8 @@ const benefits = [
   {
     icon: "tabler:coin",
     title: "Financiamiento",
-    description: "Planes de pago flexibles para instituciones académicas y de investigación",
+    description:
+      "Planes de pago flexibles para instituciones académicas y de investigación",
   },
   {
     icon: "tabler:tool",
@@ -101,7 +102,7 @@ for (let i = 0; i < benefits.length; i += 2) {
             <div class="benefit-pattern">
               <div class="pattern-grid" />
             </div>
-            
+
             <div class="benefit-content">
               <div class="benefit-icon">
                 <Icon name={benefit.icon} class="icon-lg" />
@@ -119,91 +120,16 @@ for (let i = 0; i < benefits.length; i += 2) {
 </section>
 
 <script>
-  const carousel = document.getElementById("benefits-carousel");
-  const track = document.getElementById("benefits-track");
-  const indicators = document.querySelectorAll(".benefits-indicator");
+  import { initCarousel } from "../../utils/carousel";
 
-  let currentIndex = 0;
-  let autoPlayInterval: ReturnType<typeof setInterval>;
-  let isPaused = false;
-
-  const totalGroups = indicators.length;
-
-  const updateIndicators = () => {
-    indicators.forEach((ind, i) => {
-      ind.classList.toggle("active", i === currentIndex);
-    });
-  };
-
-  const goToSlide = (index: number) => {
-    if (!track || totalGroups === 0) return;
-    currentIndex = (index + totalGroups) % totalGroups;
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    updateIndicators();
-  };
-
-  const nextSlide = () => goToSlide(currentIndex + 1);
-
-  const startAutoPlay = () => {
-    if (!isPaused && totalGroups > 1) {
-      autoPlayInterval = setInterval(nextSlide, 5000);
-    }
-  };
-
-  const stopAutoPlay = () => {
-    clearInterval(autoPlayInterval);
-  };
-
-  // Click on indicators
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener("click", () => {
-      goToSlide(index);
-      stopAutoPlay();
-      startAutoPlay();
-    });
+  // Initialize benefits carousel with shared utility
+  initCarousel({
+    carouselId: "benefits-carousel",
+    trackId: "benefits-track",
+    indicatorSelector: ".benefits-indicator",
+    autoplayInterval: 5000,
+    pauseOnTouch: true,
   });
-
-  // Pause on interaction
-  carousel?.addEventListener("mouseenter", () => {
-    isPaused = true;
-    stopAutoPlay();
-  });
-
-  carousel?.addEventListener("mouseleave", () => {
-    isPaused = false;
-    startAutoPlay();
-  });
-
-  // Touch support
-  let touchStartX = 0;
-
-  carousel?.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      isPaused = true;
-      stopAutoPlay();
-    },
-    { passive: true }
-  );
-
-  carousel?.addEventListener(
-    "touchend",
-    (e) => {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 50) {
-        if (diff > 0) nextSlide();
-        else goToSlide(currentIndex - 1);
-      }
-      isPaused = false;
-      startAutoPlay();
-    },
-    { passive: true }
-  );
-
-  // Start autoplay
-  startAutoPlay();
 </script>
 
 <style>
@@ -320,11 +246,11 @@ for (let i = 0; i < benefits.length; i += 2) {
     }
 
     /* En desktop con 3 columnas, ajustar expansión */
-    .benefits-grid .benefit-card:last-child:nth-child(3n+1) {
+    .benefits-grid .benefit-card:last-child:nth-child(3n + 1) {
       grid-column: span 3;
     }
 
-    .benefits-grid .benefit-card:last-child:nth-child(3n+2) {
+    .benefits-grid .benefit-card:last-child:nth-child(3n + 2) {
       grid-column: span 2;
     }
 
@@ -377,7 +303,7 @@ for (let i = 0; i < benefits.length; i += 2) {
 
   /* Different patterns for visual variety using data-index */
   .benefit-card[data-index="0"] .pattern-grid {
-    background: 
+    background:
       linear-gradient(135deg, var(--color-brand-primary) 25%, transparent 25%),
       linear-gradient(225deg, var(--color-brand-primary) 25%, transparent 25%),
       linear-gradient(45deg, var(--color-brand-primary) 25%, transparent 25%),
@@ -387,8 +313,11 @@ for (let i = 0; i < benefits.length; i += 2) {
   }
 
   .benefit-card[data-index="1"] .pattern-grid {
-    background-image: 
-      radial-gradient(circle at 2px 2px, var(--color-brand-secondary) 1px, transparent 0);
+    background-image: radial-gradient(
+      circle at 2px 2px,
+      var(--color-brand-secondary) 1px,
+      transparent 0
+    );
     background-size: 16px 16px;
     background-color: rgba(69, 115, 222, 0.1);
   }
@@ -405,7 +334,7 @@ for (let i = 0; i < benefits.length; i += 2) {
   }
 
   .benefit-card[data-index="3"] .pattern-grid {
-    background-image: 
+    background-image:
       linear-gradient(var(--color-brand-accent) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-brand-accent) 1px, transparent 1px);
     background-size: 24px 24px;
@@ -413,18 +342,44 @@ for (let i = 0; i < benefits.length; i += 2) {
   }
 
   .benefit-card[data-index="4"] .pattern-grid {
-    background: 
-      radial-gradient(circle, transparent 20%, rgba(77, 250, 250, 0.1) 20%, rgba(77, 250, 250, 0.1) 80%, transparent 80%),
-      radial-gradient(circle, transparent 20%, rgba(77, 250, 250, 0.1) 20%, rgba(77, 250, 250, 0.1) 80%, transparent 80%);
+    background:
+      radial-gradient(
+        circle,
+        transparent 20%,
+        rgba(77, 250, 250, 0.1) 20%,
+        rgba(77, 250, 250, 0.1) 80%,
+        transparent 80%
+      ),
+      radial-gradient(
+        circle,
+        transparent 20%,
+        rgba(77, 250, 250, 0.1) 20%,
+        rgba(77, 250, 250, 0.1) 80%,
+        transparent 80%
+      );
     background-size: 30px 30px;
-    background-position: 0 0, 15px 15px;
+    background-position:
+      0 0,
+      15px 15px;
     background-color: rgba(77, 250, 250, 0.05);
   }
 
   .benefit-card[data-index="5"] .pattern-grid {
-    background: 
-      linear-gradient(60deg, rgba(77, 89, 250, 0.1) 25%, transparent 25.5%, transparent 75%, rgba(77, 89, 250, 0.1) 75.5%),
-      linear-gradient(-60deg, rgba(77, 89, 250, 0.1) 25%, transparent 25.5%, transparent 75%, rgba(77, 89, 250, 0.1) 75.5%);
+    background:
+      linear-gradient(
+        60deg,
+        rgba(77, 89, 250, 0.1) 25%,
+        transparent 25.5%,
+        transparent 75%,
+        rgba(77, 89, 250, 0.1) 75.5%
+      ),
+      linear-gradient(
+        -60deg,
+        rgba(77, 89, 250, 0.1) 25%,
+        transparent 25.5%,
+        transparent 75%,
+        rgba(77, 89, 250, 0.1) 75.5%
+      );
     background-size: 40px 70px;
     background-color: rgba(77, 89, 250, 0.05);
   }
