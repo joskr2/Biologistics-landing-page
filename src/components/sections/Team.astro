@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
 import { teamMembers } from "../../data/mockData";
 ---
 
@@ -21,7 +22,14 @@ import { teamMembers } from "../../data/mockData";
               <div class="team-slide">
                 <div class="team-card">
                   <div class="team-avatar">
-                    <Icon name="tabler:user" class="avatar-icon" />
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      width={200}
+                      height={200}
+                      class="avatar-image"
+                      loading="lazy"
+                    />
                   </div>
                   <div class="team-info">
                     <h3 class="team-name">{member.name}</h3>
@@ -65,7 +73,14 @@ import { teamMembers } from "../../data/mockData";
         teamMembers.map((member) => (
           <div class="team-card">
             <div class="team-avatar">
-              <Icon name="tabler:user" class="avatar-icon" />
+              <Image
+                src={member.image}
+                alt={member.name}
+                width={200}
+                height={200}
+                class="avatar-image"
+                loading="lazy"
+              />
             </div>
             <div class="team-info">
               <h3 class="team-name">{member.name}</h3>
@@ -323,7 +338,7 @@ import { teamMembers } from "../../data/mockData";
   }
 
   .team-avatar {
-    aspect-ratio: 4/3;
+    aspect-ratio: 1;
     background: linear-gradient(
       to bottom right,
       rgba(88, 172, 245, 0.3),
@@ -332,12 +347,24 @@ import { teamMembers } from "../../data/mockData";
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .team-card:hover .avatar-image {
+    transform: scale(1.05);
   }
 
   .avatar-icon {
     width: 4rem;
     height: 4rem;
+    color: var(--color-white);
   }
 
   @media (min-width: 640px) {

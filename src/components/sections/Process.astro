@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { processSteps } from "../../data/mockData";
 ---
 
@@ -9,44 +10,36 @@ import { processSteps } from "../../data/mockData";
         Proceso Simple y Transparente
       </h2>
       <p class="section-subtitle">
-        Te acompañamos en cada etapa del proceso de importación
+        Te acompañamos en cada etapa de tu compra
       </p>
     </div>
 
-    <!-- Desktop Roadmap with SVG -->
-    <div class="roadmap-desktop">
-      <!-- SVG Connection Path -->
-      <div class="roadmap-line-container">
-        <svg
-          class="roadmap-svg"
-          viewBox="0 0 100 20"
-          preserveAspectRatio="none"
-        >
-          <line
-            class="roadmap-path"
-            x1="0"
-            y1="10"
-            x2="100"
-            y2="10"
-            stroke-width="2"
-            stroke-dasharray="4 3"></line>
-        </svg>
-      </div>
-
-      <div class="roadmap-steps">
-        {
-          processSteps.map((step) => (
-            <div class="roadmap-step">
-              <div class="step-dot">{step.step}</div>
+    <!-- Desktop Grid with Images -->
+    <div class="process-grid-desktop">
+      {
+        processSteps.map((step) => (
+          <div class="process-card">
+            <div class="process-image">
+              <Image
+                src={step.image}
+                alt={step.title}
+                width={600}
+                height={400}
+                class="process-img"
+                loading="lazy"
+              />
+              <div class="process-step-badge">{step.step}</div>
+            </div>
+            <div class="process-content">
               <h3 class="step-title">{step.title}</h3>
               <p class="step-description">{step.description}</p>
             </div>
-          ))
-        }
-      </div>
+          </div>
+        ))
+      }
     </div>
 
-    <!-- Mobile Vertical Timeline -->
+    <!-- Mobile Vertical Timeline with Images -->
     <div class="timeline-mobile">
       {
         processSteps.map((step, index) => (
@@ -60,6 +53,16 @@ import { processSteps } from "../../data/mockData";
               )}
             </div>
             <div class="timeline-content">
+              <div class="timeline-image">
+                <Image
+                  src={step.image}
+                  alt={step.title}
+                  width={400}
+                  height={250}
+                  class="timeline-img"
+                  loading="lazy"
+                />
+              </div>
               <h3 class="step-title">{step.title}</h3>
               <p class="step-description">{step.description}</p>
             </div>
@@ -87,51 +90,60 @@ import { processSteps } from "../../data/mockData";
     margin-right: auto;
   }
 
-  /* Desktop Roadmap */
-  .roadmap-desktop {
+  /* Desktop Grid */
+  .process-grid-desktop {
     display: none;
-    position: relative;
   }
 
   @media (min-width: 768px) {
-    .roadmap-desktop {
-      display: block;
+    .process-grid-desktop {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
     }
   }
 
-  .roadmap-line-container {
-    position: absolute;
-    top: 1.25rem;
-    left: 0;
-    right: 0;
-    z-index: 0;
-    padding: 0 calc(12.5% - 0.75rem);
+  @media (min-width: 1024px) {
+    .process-grid-desktop {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
   }
 
-  .roadmap-svg {
-    width: 100%;
-    height: 4px;
+  .process-card {
+    background: var(--color-bg);
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-slow);
   }
 
-  .roadmap-path {
-    stroke: var(--color-brand-primary);
-    opacity: 0.4;
+  .process-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
   }
 
-  .roadmap-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+  .process-image {
     position: relative;
-    z-index: 1;
+    aspect-ratio: 16/10;
+    overflow: hidden;
   }
 
-  .roadmap-step {
-    text-align: center;
-    padding: 0 1rem 1.5rem;
+  .process-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
   }
 
-  .step-dot {
+  .process-card:hover .process-img {
+    transform: scale(1.05);
+  }
+
+  .process-step-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
@@ -143,21 +155,26 @@ import { processSteps } from "../../data/mockData";
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1rem;
+    box-shadow: var(--shadow-md);
   }
 
-  .roadmap-step .step-title {
+  .process-content {
+    padding: 1.25rem;
+  }
+
+  .process-content .step-title {
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 1.125rem;
     color: var(--color-text);
-    margin: 0 0 0.75rem 0;
+    margin: 0 0 0.5rem 0;
   }
 
-  .roadmap-step .step-description {
+  .process-content .step-description {
     color: var(--color-text-secondary);
     font-size: 0.875rem;
-    line-height: 1.5;
+    line-height: 1.6;
+    margin: 0;
   }
 
   /* Mobile Timeline */
@@ -225,6 +242,18 @@ import { processSteps } from "../../data/mockData";
   .timeline-content {
     flex: 1;
     padding-top: 0.25rem;
+  }
+
+  .timeline-image {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   .timeline-content .step-title {
