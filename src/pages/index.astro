@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
 import Services from "../components/sections/Services.astro";
+import FeaturedBrands from "../components/sections/FeaturedBrands.astro";
 import Process from "../components/sections/Process.astro";
 import Benefits from "../components/sections/Benefits.astro";
 import Partners from "../components/sections/Partners.astro";
@@ -12,12 +13,13 @@ import ContactForm from "../components/sections/ContactForm.astro";
 
 const pageTitle = "BioSupport - Importación de Equipos Científicos en Perú";
 const pageDescription =
-	"Especialistas en importación y distribución de equipos científicos. Simplificamos la adquisición internacional para laboratorios, universidades e instituciones de investigación en Perú.";
+  "Especialistas en importación y distribución de equipos científicos. Simplificamos la adquisición internacional para laboratorios, universidades e instituciones de investigación en Perú.";
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
   <Hero />
   <Services />
+  <FeaturedBrands />
   <Process />
   <Benefits />
   <Partners />

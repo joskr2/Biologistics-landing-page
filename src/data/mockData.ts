@@ -7,6 +7,7 @@ import type {
   Partner,
   SocialProof,
   HeroSlide,
+  FeaturedBrand,
 } from "../utils/types";
 
 export const services: Service[] = [
@@ -60,6 +61,61 @@ export const services: Service[] = [
       "Capacidad 728 litros",
       "Alarmas visuales y sonoras",
       "Sistema de respaldo de CO2",
+    ],
+  },
+];
+
+export const featuredBrands: FeaturedBrand[] = [
+  {
+    id: "olympus",
+    icon: "IconMicroscope",
+    title: "Olympus",
+    description:
+      "Líder mundial en microscopía óptica y soluciones de imagen para ciencias de la vida e industria.",
+    features: [
+      "Microscopios de investigación",
+      "Sistemas de imagen digital",
+      "Equipos de inspección industrial",
+      "Soporte técnico global",
+    ],
+  },
+  {
+    id: "eppendorf",
+    icon: "IconRotate",
+    title: "Eppendorf",
+    description:
+      "Fabricante premium de equipos de laboratorio para manipulación de líquidos, cultivo celular y procesamiento de muestras.",
+    features: [
+      "Pipetas de precisión",
+      "Centrífugas de alta velocidad",
+      "Equipos de PCR",
+      "Consumibles certificados",
+    ],
+  },
+  {
+    id: "thermo-fisher",
+    icon: "IconFlask",
+    title: "Thermo Fisher Scientific",
+    description:
+      "La empresa más grande del mundo en el sector de ciencias de la vida, ofreciendo instrumentos analíticos y reactivos.",
+    features: [
+      "Espectrofotómetros",
+      "Equipos de cromatografía",
+      "Reactivos y kits",
+      "Software de análisis",
+    ],
+  },
+  {
+    id: "haier-biomedical",
+    icon: "IconSnowflake",
+    title: "Haier Biomedical",
+    description:
+      "Especialistas en soluciones de cadena de frío y almacenamiento para laboratorios y bancos de sangre.",
+    features: [
+      "Ultracongeladores -86°C",
+      "Refrigeradores de banco de sangre",
+      "Congeladores de plasma",
+      "Sistemas IoT integrados",
     ],
   },
 ];

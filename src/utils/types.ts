@@ -69,3 +69,11 @@ export interface HeroSlide {
   ctaPrimary: { text: string; href: string };
   ctaSecondary?: { text: string; href: string };
 }
+
+export interface FeaturedBrand {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  features: string[];
+}
