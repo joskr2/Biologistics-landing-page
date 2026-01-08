@@ -174,11 +174,13 @@ const brandImages = [
     }
 
     function nextSlide() {
+      if (!slides) return;
       currentIndex = (currentIndex + 1) % slides.length;
       updateCarousel();
     }
 
     function prevSlide() {
+      if (!slides) return;
       currentIndex = (currentIndex - 1 + slides.length) % slides.length;
       updateCarousel();
     }
