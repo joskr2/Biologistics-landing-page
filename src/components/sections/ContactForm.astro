@@ -1,247 +1,287 @@
 ---
 import { Icon } from "astro-icon/components";
 import { companyInfo } from "../../data/mockData";
+
+const contactMethods = [
+  {
+    type: "whatsapp",
+    title: "WhatsApp",
+    description: "Chatea con nosotros ahora mismo y obtén respuesta inmediata",
+    value: "Respuesta en minutos",
+    href: `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent("Hola, me interesa información sobre importación de equipos científicos.")}`,
+    external: true,
+    iconColor: "#25d366",
+  },
+  {
+    type: "email",
+    title: "Email",
+    description: "Escríbenos para consultas detalladas",
+    value: companyInfo.email,
+    href: `mailto:${companyInfo.email}`,
+    external: false,
+    iconColor: "var(--color-brand-primary)",
+  },
+  {
+    type: "phone",
+    title: "Teléfono",
+    description: "Llámanos para atención directa",
+    value: companyInfo.phone,
+    href: `tel:${companyInfo.phone}`,
+    external: false,
+    iconColor: "var(--color-brand-secondary)",
+  },
+];
 ---
 
 <section id="contacto" class="section-padding contact-section">
   <div class="max-container">
-    <div class="contact-wrapper">
-      <!-- Header -->
-      <div class="contact-header">
-        <h2 class="heading-2 section-title">¿Listo para comenzar?</h2>
-        <p class="contact-subtitle">
-          Contáctanos y te ayudaremos a importar el equipamiento científico que
-          necesitas
-        </p>
-      </div>
+    <div class="text-center mb-16">
+      <h2 class="heading-2 section-title mb-4">¿Listo para comenzar?</h2>
+      <p class="section-subtitle">
+        Contáctanos y te ayudaremos a importar el equipamiento científico que necesitas
+      </p>
+    </div>
 
-      <!-- Contact Cards -->
-      <div class="contact-cards">
-        <!-- Email Card -->
-        <a href={`mailto:${companyInfo.email}`} class="contact-card">
-          <div class="card-icon email">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              ></path>
-            </svg>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title">Email</h3>
-            <p class="card-description">Escríbenos para consultas generales</p>
-            <span class="card-value">{companyInfo.email}</span>
-          </div>
-          <div class="card-arrow">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Phone Card -->
-        <a href={`tel:${companyInfo.phone}`} class="contact-card">
-          <div class="card-icon phone">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-              ></path>
-            </svg>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title">Teléfono</h3>
-            <p class="card-description">Llámanos para atención inmediata</p>
-            <span class="card-value">{companyInfo.phone}</span>
-          </div>
-          <div class="card-arrow">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </div>
-        </a>
-
-        <!-- WhatsApp Card -->
-        <a
-          href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent("Hola, me interesa información sobre importación de equipos científicos.")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-card whatsapp-card"
+    <div class="contact-grid">
+      {contactMethods.map((method) => (
+        <a 
+          href={method.href}
+          class={`contact-card contact-${method.type}`}
+          target={method.external ? "_blank" : undefined}
+          rel={method.external ? "noopener noreferrer" : undefined}
         >
-          <div class="card-icon whatsapp">
-            <svg fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-              ></path>
-            </svg>
+          <!-- Pattern Background -->
+          <div class="contact-pattern">
+            <div class="pattern-element"></div>
           </div>
-          <div class="card-content">
-            <h3 class="card-title">WhatsApp</h3>
-            <p class="card-description">Chatea con nosotros ahora mismo</p>
-            <span class="card-value">Respuesta rápida</span>
-          </div>
-          <div class="card-arrow">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
+          
+          <div class="contact-content">
+            <div class="contact-icon">
+              {method.type === "whatsapp" && (
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                </svg>
+              )}
+              {method.type === "email" && (
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              )}
+              {method.type === "phone" && (
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              )}
+            </div>
+            <div class="contact-text">
+              <h3 class="contact-title">{method.title}</h3>
+              <p class="contact-description">{method.description}</p>
+              <span class="contact-value">{method.value}</span>
+            </div>
+            
+            <div class="contact-cta">
+              <span>Contactar</span>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </div>
           </div>
         </a>
-      </div>
-
-      <!-- Additional Info -->
-      <div class="contact-footer">
-        <div class="footer-icon">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-        </div>
-        <p>Horario de atención: Lunes a Viernes de 9:00 a 18:00</p>
-      </div>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
   .contact-section {
-    background-color: var(--color-bg-secondary);
-  }
-
-  .contact-wrapper {
-    max-width: 56rem;
-    margin: 0 auto;
-  }
-
-  .contact-header {
-    text-align: center;
-    margin-bottom: 3rem;
+    background-color: var(--color-bg);
   }
 
   .section-title {
     color: var(--color-text);
-    margin-bottom: 1rem;
   }
 
-  .contact-subtitle {
+  .section-subtitle {
     font-size: 1.125rem;
     color: var(--color-text-secondary);
-    max-width: 36rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Masonry Grid */
+  .contact-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    max-width: 64rem;
     margin: 0 auto;
   }
 
-  .contact-cards {
-    display: grid;
-    gap: 1rem;
+  @media (min-width: 640px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Si hay 3 elementos, el último ocupa todo el ancho */
+    .contact-card:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
   }
 
-  @media (min-width: 768px) {
-    .contact-cards {
-      grid-template-columns: repeat(3, 1fr);
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
+    }
+
+    /* Estilos especiales para la card expandida */
+    .contact-card:last-child:nth-child(odd) .contact-content {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .contact-card:last-child:nth-child(odd) .contact-icon {
+      margin-bottom: 0;
+      width: 4rem;
+      height: 4rem;
+    }
+
+    .contact-card:last-child:nth-child(odd) .contact-icon svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .contact-card:last-child:nth-child(odd) .contact-text {
+      flex: 1;
+    }
+
+    .contact-card:last-child:nth-child(odd) .contact-cta {
+      margin-top: 0;
+      flex-shrink: 0;
     }
   }
 
   .contact-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 2rem 1.5rem;
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    transition: all var(--transition-slow);
     position: relative;
+    border-radius: 1rem;
     overflow: hidden;
-  }
-
-  @media (min-width: 768px) {
-    .contact-card {
-      padding: 2.5rem 1.5rem;
-    }
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-slow);
+    display: block;
   }
 
   .contact-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-xl);
-    border-color: var(--color-brand-primary);
   }
 
-  .contact-card::before {
-    content: "";
+  /* Pattern backgrounds */
+  .contact-pattern {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
-    background: linear-gradient(
-      to right,
-      var(--color-brand-primary),
-      var(--color-brand-light)
+    height: 35%;
+    min-height: 70px;
+    overflow: hidden;
+  }
+
+  .pattern-element {
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+  }
+
+  /* WhatsApp Pattern - Dots */
+  .contact-whatsapp .pattern-element {
+    background-image: radial-gradient(circle, rgba(37, 211, 102, 0.3) 2px, transparent 2px);
+    background-size: 20px 20px;
+    background-color: rgba(37, 211, 102, 0.05);
+  }
+
+  .contact-whatsapp:hover {
+    border-color: #25d366;
+  }
+
+  /* Email Pattern - Lines */
+  .contact-email .pattern-element {
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(77, 89, 250, 0.1) 10px,
+      rgba(77, 89, 250, 0.1) 20px
     );
-    opacity: 0;
-    transition: opacity var(--transition-normal);
+    background-color: rgba(77, 89, 250, 0.03);
   }
 
-  .contact-card:hover::before {
-    opacity: 1;
+  .contact-email:hover {
+    border-color: var(--color-brand-primary);
   }
 
-  .card-icon {
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
+  /* Phone Pattern - Grid */
+  .contact-phone .pattern-element {
+    background-image: 
+      linear-gradient(rgba(69, 115, 222, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(69, 115, 222, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-color: rgba(69, 115, 222, 0.02);
+  }
+
+  .contact-phone:hover {
+    border-color: var(--color-brand-secondary);
+  }
+
+  /* Content */
+  .contact-content {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-text {
+    flex: 1;
+  }
+
+  .contact-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
   }
 
-  .card-icon svg {
-    width: 2rem;
-    height: 2rem;
+  .contact-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
   }
 
-  .card-icon.email {
+  /* Icon colors */
+  .contact-whatsapp .contact-icon {
+    background-color: rgba(37, 211, 102, 0.15);
+    color: #25d366;
+  }
+
+  .contact-email .contact-icon {
     background-color: rgba(77, 89, 250, 0.1);
     color: var(--color-brand-primary);
   }
 
-  .card-icon.phone {
+  .contact-phone .contact-icon {
     background-color: rgba(69, 115, 222, 0.1);
     color: var(--color-brand-secondary);
   }
 
-  .card-icon.whatsapp {
-    background-color: rgba(37, 211, 102, 0.1);
-    color: #25d366;
-  }
-
-  .card-content {
-    flex: 1;
-    margin-bottom: 1rem;
-  }
-
-  .card-title {
+  .contact-title {
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 1.25rem;
@@ -249,48 +289,81 @@ import { companyInfo } from "../../data/mockData";
     margin-bottom: 0.5rem;
   }
 
-  .card-description {
-    font-size: 0.875rem;
+  .contact-description {
+    font-size: 0.9rem;
     color: var(--color-text-muted);
     margin-bottom: 0.75rem;
   }
 
-  .card-value {
+  .contact-value {
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--color-brand-primary);
+    display: block;
+    margin-bottom: 1rem;
   }
 
-  .whatsapp-card .card-value {
+  .contact-whatsapp .contact-value {
     color: #25d366;
   }
 
-  .card-arrow {
-    color: var(--color-text-muted);
-    transition: all var(--transition-normal);
-  }
-
-  .card-arrow svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .contact-card:hover .card-arrow {
+  .contact-email .contact-value {
     color: var(--color-brand-primary);
+  }
+
+  .contact-phone .contact-value {
+    color: var(--color-brand-secondary);
+  }
+
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    transition: all var(--transition-normal);
+    width: fit-content;
+  }
+
+  .contact-cta svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--transition-normal);
+  }
+
+  .contact-card:hover .contact-cta svg {
     transform: translateX(4px);
   }
 
-  .whatsapp-card:hover .card-arrow {
+  .contact-whatsapp .contact-cta {
+    background-color: rgba(37, 211, 102, 0.1);
     color: #25d366;
   }
 
-  /* WhatsApp card special styling */
-  .whatsapp-card:hover {
-    border-color: #25d366;
+  .contact-whatsapp:hover .contact-cta {
+    background-color: #25d366;
+    color: white;
   }
 
-  .whatsapp-card::before {
-    background: linear-gradient(to right, #25d366, #128c7e);
+  .contact-email .contact-cta {
+    background-color: rgba(77, 89, 250, 0.1);
+    color: var(--color-brand-primary);
+  }
+
+  .contact-email:hover .contact-cta {
+    background-color: var(--color-brand-primary);
+    color: white;
+  }
+
+  .contact-phone .contact-cta {
+    background-color: rgba(69, 115, 222, 0.1);
+    color: var(--color-brand-secondary);
+  }
+
+  .contact-phone:hover .contact-cta {
+    background-color: var(--color-brand-secondary);
+    color: white;
   }
 
   .contact-footer {

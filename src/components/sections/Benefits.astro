@@ -6,37 +6,31 @@ const benefits = [
     icon: "tabler:rocket",
     title: "Proceso Ágil",
     description: "Importaciones en 45-60 días con seguimiento en tiempo real",
-    size: "large",
   },
   {
     icon: "tabler:shield",
     title: "Seguridad Total",
     description: "Seguro internacional y manejo especializado de equipos",
-    size: "small",
   },
   {
     icon: "tabler:clipboard-check",
     title: "Todo Incluido",
     description: "Trámites aduaneros, certificaciones y permisos sanitarios",
-    size: "small",
   },
   {
     icon: "tabler:coin",
     title: "Financiamiento",
     description: "Planes de pago flexibles para instituciones académicas y de investigación",
-    size: "medium",
   },
   {
     icon: "tabler:tool",
     title: "Soporte Técnico",
     description: "Instalación, capacitación y servicio post-venta garantizado",
-    size: "medium",
   },
   {
     icon: "tabler:world",
     title: "Red Global",
     description: "Conexión con proveedores líderes en más de 25 países",
-    size: "large",
   },
 ];
 ---
@@ -50,10 +44,10 @@ const benefits = [
       </p>
     </div>
 
-    <div class="benefits-masonry">
+    <div class="benefits-grid">
       {
         benefits.map((benefit, index) => (
-          <div class={`benefit-card benefit-${benefit.size}`}>
+          <div class="benefit-card">
             <!-- CSS Pattern Background -->
             <div class="benefit-pattern">
               <div class="pattern-grid" />
@@ -63,8 +57,10 @@ const benefits = [
               <div class="benefit-icon">
                 <Icon name={benefit.icon} class="icon-lg" />
               </div>
-              <h3 class="benefit-title">{benefit.title}</h3>
-              <p class="benefit-description">{benefit.description}</p>
+              <div class="benefit-text">
+                <h3 class="benefit-title">{benefit.title}</h3>
+                <p class="benefit-description">{benefit.description}</p>
+              </div>
             </div>
           </div>
         ))
@@ -90,29 +86,66 @@ const benefits = [
     margin-right: auto;
   }
 
-  /* Masonry Grid */
-  .benefits-masonry {
+  /* Grid */
+  .benefits-grid {
     display: grid;
     gap: 1rem;
     grid-template-columns: 1fr;
   }
 
   @media (min-width: 640px) {
-    .benefits-masonry {
+    .benefits-grid {
       grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: minmax(180px, auto);
+      gap: 1.25rem;
+    }
+
+    /* Si hay un número impar, el último se expande */
+    .benefit-card:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .benefit-card:last-child:nth-child(odd) .benefit-content {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .benefit-card:last-child:nth-child(odd) .benefit-icon {
+      margin-bottom: 0;
+    }
+
+    .benefit-card:last-child:nth-child(odd) .benefit-text {
+      flex: 1;
     }
   }
 
   @media (min-width: 1024px) {
-    .benefits-masonry {
+    .benefits-grid {
       grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: minmax(200px, auto);
+      gap: 1.5rem;
     }
 
-    /* Masonry effect - large cards span 2 rows */
-    .benefit-large {
-      grid-row: span 2;
+    /* En desktop con 3 columnas, ajustar expansión */
+    .benefit-card:last-child:nth-child(3n+1) {
+      grid-column: span 3;
+    }
+
+    .benefit-card:last-child:nth-child(3n+2) {
+      grid-column: span 2;
+    }
+
+    /* Reset para elementos que no son últimos */
+    .benefit-card:not(:last-child) {
+      grid-column: span 1;
+    }
+
+    .benefit-card:not(:last-child) .benefit-content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .benefit-card:not(:last-child) .benefit-icon {
+      margin-bottom: 1rem;
     }
   }
 
@@ -140,10 +173,6 @@ const benefits = [
     height: 40%;
     min-height: 80px;
     overflow: hidden;
-  }
-
-  .benefit-large .benefit-pattern {
-    height: 50%;
   }
 
   .pattern-grid {
@@ -213,7 +242,10 @@ const benefits = [
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+  }
+
+  .benefit-text {
+    flex: 1;
   }
 
   .benefit-icon {
@@ -227,21 +259,12 @@ const benefits = [
     color: var(--color-brand-primary);
     margin-bottom: 1rem;
     box-shadow: var(--shadow-md);
-  }
-
-  .benefit-large .benefit-icon {
-    width: 3.5rem;
-    height: 3.5rem;
+    flex-shrink: 0;
   }
 
   .icon-lg {
     width: 1.5rem;
     height: 1.5rem;
-  }
-
-  .benefit-large .icon-lg {
-    width: 2rem;
-    height: 2rem;
   }
 
   .benefit-title {
@@ -252,17 +275,9 @@ const benefits = [
     margin-bottom: 0.5rem;
   }
 
-  .benefit-large .benefit-title {
-    font-size: 1.25rem;
-  }
-
   .benefit-description {
     color: var(--color-text-secondary);
     font-size: 0.875rem;
     line-height: 1.5;
-  }
-
-  .benefit-large .benefit-description {
-    font-size: 1rem;
   }
 </style>

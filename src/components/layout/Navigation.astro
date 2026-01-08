@@ -19,30 +19,6 @@ const navItems = [
   }
 </nav>
 
-<!-- Mobile Menu Button -->
-<button class="nav-mobile-btn" aria-label="Menú" id="mobile-menu-button">
-  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="2"
-      d="M4 6h16M4 12h16M4 18h16"></path>
-  </svg>
-</button>
-
-<!-- Mobile Menu -->
-<div id="mobile-menu" class="mobile-menu hidden">
-  <div class="flex flex-col p-4 gap-2">
-    {
-      navItems.map((item) => (
-        <a href={item.href} class="mobile-nav-link">
-          {item.label}
-        </a>
-      ))
-    }
-  </div>
-</div>
-
 <style>
   .nav-desktop {
     display: none;
@@ -65,65 +41,4 @@ const navItems = [
   .nav-link:hover {
     color: var(--color-brand-primary);
   }
-
-  .nav-mobile-btn {
-    padding: 0.5rem;
-    color: var(--color-text-secondary);
-    background: none;
-    border: none;
-  }
-
-  .nav-mobile-btn:hover {
-    color: var(--color-brand-primary);
-  }
-
-  @media (min-width: 768px) {
-    .nav-mobile-btn {
-      display: none;
-    }
-  }
-
-  .mobile-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--color-bg);
-    border-top: 1px solid var(--color-border);
-    box-shadow: var(--shadow-lg);
-  }
-
-  @media (min-width: 768px) {
-    .mobile-menu {
-      display: none !important;
-    }
-  }
-
-  .mobile-nav-link {
-    padding: 0.5rem 1rem;
-    color: var(--color-text-secondary);
-    border-radius: 0.5rem;
-    transition: all var(--transition-normal);
-  }
-
-  .mobile-nav-link:hover {
-    background-color: rgba(77, 89, 250, 0.1);
-    color: var(--color-brand-primary);
-  }
 </style>
-
-<script>
-  const button = document.getElementById("mobile-menu-button");
-  const menu = document.getElementById("mobile-menu");
-
-  button?.addEventListener("click", () => {
-    menu?.classList.toggle("hidden");
-  });
-
-  // Close menu when clicking a link
-  menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu?.classList.add("hidden");
-    });
-  });
-</script>
