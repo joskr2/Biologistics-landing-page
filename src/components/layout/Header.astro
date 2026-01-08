@@ -1,20 +1,22 @@
 ---
-import Navigation from './Navigation.astro';
-import Button from '../ui/Button.astro';
-import { companyInfo } from '../../data/mockData';
+import Navigation from "./Navigation.astro";
+import Button from "../ui/Button.astro";
+import { companyInfo } from "../../data/mockData";
 ---
 
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+<header class="header">
   <div class="max-container">
     <div class="flex items-center justify-between py-4">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2">
-        <div class="w-10 h-10 rounded-lg bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center">
+      <a href="/" class="flex items-center gap-4">
+        <div class="logo-icon">
           <span class="text-white font-bold text-xl">B</span>
         </div>
         <div class="flex flex-col">
-          <span class="font-heading font-bold text-xl text-gray-900">{companyInfo.name}</span>
-          <span class="text-xs text-gray-600 hidden sm:block">{companyInfo.tagline}</span>
+          <span class="font-heading font-bold text-xl text-gray-900"
+            >{companyInfo.name}</span
+          >
+          <span class="logo-tagline">{companyInfo.tagline}</span>
         </div>
       </a>
 
@@ -22,7 +24,7 @@ import { companyInfo } from '../../data/mockData';
       <Navigation />
 
       <!-- CTA Button -->
-      <div class="hidden lg:block">
+      <div class="header-cta">
         <Button href="#contacto" variant="primary" size="sm">
           Solicitar Cotización
         </Button>
@@ -30,3 +32,41 @@ import { companyInfo } from '../../data/mockData';
     </div>
   </div>
 </header>
+
+<style>
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(
+      to bottom right,
+      var(--color-brand-primary),
+      var(--color-brand-light)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-tagline {
+    font-size: 0.75rem;
+    color: var(--color-gray-600);
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .logo-tagline {
+      display: block;
+    }
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .header-cta {
+      display: block;
+    }
+  }
+</style>

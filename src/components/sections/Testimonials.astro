@@ -3,43 +3,33 @@ import { Icon } from "astro-icon/components";
 import { testimonials } from "../../data/mockData";
 ---
 
-<section
-  id="testimonios"
-  class="section-padding bg-linear-to-br from-brand-primary/5 to-brand-light/10"
->
+<section id="testimonios" class="section-padding testimonials-bg">
   <div class="max-container">
     <div class="text-center mb-16">
       <h2 class="heading-2 text-gray-900 mb-4">
         Lo Que Dicen Nuestros Clientes
       </h2>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+      <p class="section-subtitle">
         La confianza de instituciones líderes respalda nuestro trabajo
       </p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="testimonials-grid">
       {
         testimonials.slice(0, 3).map((testimonial) => (
-          <div class="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300">
-            <div class="flex gap-1 mb-4">
+          <div class="testimonial-card">
+            <div class="stars">
               {[...Array(testimonial.rating)].map(() => (
-                <Icon
-                  name="tabler:star-filled"
-                  class="w-5 h-5 text-yellow-400"
-                />
+                <Icon name="tabler:star-filled" class="star-icon" />
               ))}
             </div>
-            <p class="text-gray-700 mb-6 italic">"{testimonial.content}"</p>
-            <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
-              <div class="w-12 h-12 rounded-full bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center text-white font-bold">
-                {testimonial.author.charAt(0)}
-              </div>
+            <p class="testimonial-content">"{testimonial.content}"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">{testimonial.author.charAt(0)}</div>
               <div>
-                <div class="font-bold text-gray-900">{testimonial.author}</div>
-                <div class="text-sm text-gray-600">{testimonial.role}</div>
-                <div class="text-sm text-brand-primary font-semibold">
-                  {testimonial.company}
-                </div>
+                <div class="author-name">{testimonial.author}</div>
+                <div class="author-role">{testimonial.role}</div>
+                <div class="author-company">{testimonial.company}</div>
               </div>
             </div>
           </div>
@@ -48,3 +38,108 @@ import { testimonials } from "../../data/mockData";
     </div>
   </div>
 </section>
+
+<style>
+  .testimonials-bg {
+    background: linear-gradient(
+      to bottom right,
+      rgba(77, 89, 250, 0.05),
+      rgba(88, 172, 245, 0.1)
+    );
+  }
+
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .testimonial-card {
+    background-color: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-gray-200);
+    transition: box-shadow var(--transition-slow);
+  }
+
+  .testimonial-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .stars {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .star-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-yellow-400);
+  }
+
+  .testimonial-content {
+    color: var(--color-gray-700);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-gray-200);
+  }
+
+  .author-avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to bottom right,
+      var(--color-brand-primary),
+      var(--color-brand-light)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .author-name {
+    font-weight: 700;
+    color: var(--color-gray-900);
+  }
+
+  .author-role {
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+  }
+
+  .author-company {
+    font-size: 0.875rem;
+    color: var(--color-brand-primary);
+    font-weight: 600;
+  }
+</style>

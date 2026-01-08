@@ -9,13 +9,10 @@ const navItems = [
 ];
 ---
 
-<nav class="hidden md:flex items-center gap-8">
+<nav class="nav-desktop">
   {
     navItems.map((item) => (
-      <a
-        href={item.href}
-        class="text-gray-700 hover:text-brand-primary transition-colors duration-200 font-medium"
-      >
+      <a href={item.href} class="nav-link">
         {item.label}
       </a>
     ))
@@ -23,11 +20,7 @@ const navItems = [
 </nav>
 
 <!-- Mobile Menu Button -->
-<button
-  class="md:hidden p-2 text-gray-700 hover:text-brand-primary"
-  aria-label="Menú"
-  id="mobile-menu-button"
->
+<button class="nav-mobile-btn" aria-label="Menú" id="mobile-menu-button">
   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path
       stroke-linecap="round"
@@ -38,23 +31,86 @@ const navItems = [
 </button>
 
 <!-- Mobile Menu -->
-<div
-  id="mobile-menu"
-  class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-t border-gray-200 shadow-lg"
->
+<div id="mobile-menu" class="mobile-menu hidden">
   <div class="flex flex-col p-4 gap-2">
     {
       navItems.map((item) => (
-        <a
-          href={item.href}
-          class="py-2 px-4 text-gray-700 hover:bg-brand-primary/5 hover:text-brand-primary rounded-lg transition-colors duration-200"
-        >
+        <a href={item.href} class="mobile-nav-link">
           {item.label}
         </a>
       ))
     }
   </div>
 </div>
+
+<style>
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .nav-desktop {
+      display: flex;
+    }
+  }
+
+  .nav-link {
+    color: var(--color-gray-700);
+    font-weight: 500;
+    transition: color var(--transition-normal);
+  }
+
+  .nav-link:hover {
+    color: var(--color-brand-primary);
+  }
+
+  .nav-mobile-btn {
+    padding: 0.5rem;
+    color: var(--color-gray-700);
+    background: none;
+    border: none;
+  }
+
+  .nav-mobile-btn:hover {
+    color: var(--color-brand-primary);
+  }
+
+  @media (min-width: 768px) {
+    .nav-mobile-btn {
+      display: none;
+    }
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-gray-200);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (min-width: 768px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  .mobile-nav-link {
+    padding: 0.5rem 1rem;
+    color: var(--color-gray-700);
+    border-radius: 0.5rem;
+    transition: all var(--transition-normal);
+  }
+
+  .mobile-nav-link:hover {
+    background-color: rgba(77, 89, 250, 0.05);
+    color: var(--color-brand-primary);
+  }
+</style>
 
 <script>
   const button = document.getElementById("mobile-menu-button");

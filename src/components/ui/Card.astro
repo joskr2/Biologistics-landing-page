@@ -14,31 +14,22 @@ const {
   icon,
   image,
   featured = false,
-  class: customClass = '',
+  class: customClass = "",
 } = Astro.props;
 
-const baseClass = 'p-6 rounded-xl border transition-all duration-300';
-const featuredClass = featured 
-  ? 'border-brand-primary bg-gradient-to-br from-brand-primary/5 to-brand-light/5 shadow-lg' 
-  : 'border-gray-200 bg-white hover:border-brand-light hover:shadow-md';
+const baseClass = featured ? "card card-featured" : "card";
 ---
 
-<div class={`${baseClass} ${featuredClass} ${customClass}`}>
-  {image && (
-    <div class="mb-4 overflow-hidden rounded-lg">
-      <img src={image} alt={title} class="w-full h-48 object-cover" />
-    </div>
-  )}
-  {icon && (
-    <div class="mb-4 text-brand-primary text-4xl">
-      {icon}
-    </div>
-  )}
-  {title && (
-    <h3 class="text-xl font-bold text-gray-900 mb-2">{title}</h3>
-  )}
-  {description && (
-    <p class="text-gray-600 text-sm mb-4">{description}</p>
-  )}
+<div class={`${baseClass} ${customClass}`}>
+  {
+    image && (
+      <div class="mb-4 overflow-hidden rounded-lg">
+        <img src={image} alt={title} class="w-full h-48 object-cover" />
+      </div>
+    )
+  }
+  {icon && <div class="mb-4 text-brand-primary text-2xl">{icon}</div>}
+  {title && <h3 class="text-xl font-bold text-gray-900 mb-2">{title}</h3>}
+  {description && <p class="text-gray-600 text-sm mb-4">{description}</p>}
   <slot />
 </div>

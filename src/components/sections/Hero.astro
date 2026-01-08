@@ -4,39 +4,30 @@ import { Icon } from "astro-icon/components";
 import { socialProof, companyInfo } from "../../data/mockData";
 ---
 
-<section
-  id="hero"
-  class="relative bg-linear-to-br from-brand-primary/5 via-white to-brand-light/10 overflow-hidden"
->
+<section id="hero" class="hero">
   <!-- Decorative Elements -->
-  <div class="absolute inset-0 overflow-hidden">
-    <div
-      class="absolute -top-1/2 -right-1/2 w-full h-full bg-linear-to-br from-brand-light/20 to-transparent rounded-full blur-3xl"
-    >
-    </div>
-    <div
-      class="absolute -bottom-1/2 -left-1/2 w-full h-full bg-linear-to-tr from-brand-primary/10 to-transparent rounded-full blur-3xl"
-    >
-    </div>
+  <div class="hero-decorations">
+    <div class="hero-decoration hero-decoration-1"></div>
+    <div class="hero-decoration hero-decoration-2"></div>
   </div>
 
-  <div class="max-container section-padding relative z-10">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
+  <div class="max-container section-padding hero-content">
+    <div class="hero-grid">
       <!-- Content -->
-      <div class="space-y-8">
+      <div class="hero-text">
         <h1 class="heading-1 text-gray-900">
           Importación de <span class="text-brand-primary"
             >Equipos Científicos</span
           > en Perú
         </h1>
 
-        <p class="text-xl text-gray-600 leading-relaxed">
+        <p class="hero-description">
           Somos especialistas en logística e importación de equipamiento
           científico. Simplificamos el proceso de adquisición internacional para
           laboratorios, universidades e instituciones de investigación.
         </p>
 
-        <div class="flex flex-wrap gap-4">
+        <div class="hero-buttons">
           <Button href="#contacto" variant="primary" size="lg">
             Solicitar Cotización
           </Button>
@@ -46,16 +37,12 @@ import { socialProof, companyInfo } from "../../data/mockData";
         </div>
 
         <!-- Social Proof Stats -->
-        <div
-          class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-200"
-        >
+        <div class="hero-stats">
           {
             socialProof.map((item) => (
               <div>
-                <div class="text-3xl font-bold text-brand-primary mb-1">
-                  {item.value}
-                </div>
-                <div class="text-sm text-gray-600">{item.label}</div>
+                <div class="stat-value">{item.value}</div>
+                <div class="stat-label">{item.label}</div>
               </div>
             ))
           }
@@ -63,18 +50,129 @@ import { socialProof, companyInfo } from "../../data/mockData";
       </div>
 
       <!-- Hero Image / Illustration -->
-      <div class="relative">
-        <div
-          class="aspect-square rounded-2xl bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center shadow-2xl"
-        >
-          <div class="text-white text-center p-8">
-            <Icon name="tabler:microscope" class="w-30 h-30 mx-auto mb-4" />
-            <p class="text-xl font-semibold">
-              Equipos Científicos de Clase Mundial
-            </p>
+      <div class="hero-image-wrapper">
+        <div class="hero-image">
+          <div class="hero-image-content">
+            <Icon name="tabler:microscope" class="hero-icon" />
+            <p class="hero-image-text">Equipos Científicos de Clase Mundial</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    background: linear-gradient(
+      to bottom right,
+      rgba(77, 89, 250, 0.05),
+      var(--color-white),
+      rgba(88, 172, 245, 0.1)
+    );
+    overflow: hidden;
+  }
+
+  .hero-decorations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    line-height: 1.625;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-gray-200);
+  }
+
+  @media (min-width: 768px) {
+    .hero-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-brand-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+  }
+
+  .hero-image {
+    aspect-ratio: 1;
+    border-radius: 1rem;
+    background: linear-gradient(
+      to bottom right,
+      var(--color-brand-primary),
+      var(--color-brand-light)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .hero-image-content {
+    color: var(--color-white);
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-icon {
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0 auto 1rem;
+  }
+
+  .hero-image-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+</style>

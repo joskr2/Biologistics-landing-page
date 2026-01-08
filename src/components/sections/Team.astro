@@ -7,26 +7,22 @@ import { teamMembers } from "../../data/mockData";
   <div class="max-container">
     <div class="text-center mb-16">
       <h2 class="heading-2 text-gray-900 mb-4">Nuestro Equipo</h2>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+      <p class="section-subtitle">
         Profesionales experimentados dedicados a tu éxito
       </p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="team-grid">
       {
         teamMembers.map((member) => (
-          <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
-            <div class="aspect-square bg-linear-to-br from-brand-light/30 to-brand-primary/30 flex items-center justify-center text-white">
-              <Icon name="tabler:user" class="w-20 h-20" />
+          <div class="team-card">
+            <div class="team-avatar">
+              <Icon name="tabler:user" class="avatar-icon" />
             </div>
-            <div class="p-6">
-              <h3 class="font-bold text-lg text-gray-900 mb-1">
-                {member.name}
-              </h3>
-              <p class="text-brand-primary text-sm font-semibold mb-3">
-                {member.role}
-              </p>
-              <p class="text-gray-600 text-sm">{member.bio}</p>
+            <div class="team-info">
+              <h3 class="team-name">{member.name}</h3>
+              <p class="team-role">{member.role}</p>
+              <p class="team-bio">{member.bio}</p>
             </div>
           </div>
         ))
@@ -34,3 +30,83 @@ import { teamMembers } from "../../data/mockData";
     </div>
   </div>
 </section>
+
+<style>
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .team-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .team-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .team-card {
+    background-color: var(--color-white);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-gray-200);
+    overflow: hidden;
+    transition: box-shadow var(--transition-slow);
+  }
+
+  .team-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .team-avatar {
+    aspect-ratio: 1;
+    background: linear-gradient(
+      to bottom right,
+      rgba(88, 172, 245, 0.3),
+      rgba(77, 89, 250, 0.3)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+  }
+
+  .avatar-icon {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .team-info {
+    padding: 1.5rem;
+  }
+
+  .team-name {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--color-gray-900);
+    margin-bottom: 0.25rem;
+  }
+
+  .team-role {
+    color: var(--color-brand-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .team-bio {
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+  }
+</style>

@@ -15,15 +15,15 @@ import { partners } from "../../data/mockData";
       </p>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8">
+    <div class="partners-grid">
       {
         partners.map((partner) => (
-          <div class="flex items-center justify-center p-6 bg-white rounded-lg border border-gray-200 hover:border-brand-primary hover:shadow-md transition-all duration-300">
-            <div class="text-center">
-              <div class="w-20 h-20 bg-linear-to-br from-brand-light/20 to-brand-primary/20 rounded-full mx-auto mb-3 flex items-center justify-center text-brand-primary">
-                <Icon name="tabler:building" class="w-9 h-9" />
+          <div class="partner-card">
+            <div class="partner-content">
+              <div class="partner-icon">
+                <Icon name="tabler:building" class="icon-partner" />
               </div>
-              <p class="text-sm font-semibold text-gray-700">{partner.name}</p>
+              <p class="partner-name">{partner.name}</p>
             </div>
           </div>
         ))
@@ -31,3 +31,64 @@ import { partners } from "../../data/mockData";
     </div>
   </div>
 </section>
+
+<style>
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .partners-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .partner-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: var(--color-white);
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-gray-200);
+    transition: all var(--transition-slow);
+  }
+
+  .partner-card:hover {
+    border-color: var(--color-brand-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .partner-content {
+    text-align: center;
+  }
+
+  .partner-icon {
+    width: 5rem;
+    height: 5rem;
+    background: linear-gradient(
+      to bottom right,
+      rgba(88, 172, 245, 0.2),
+      rgba(77, 89, 250, 0.2)
+    );
+    border-radius: 9999px;
+    margin: 0 auto 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-primary);
+  }
+
+  .icon-partner {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .partner-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-gray-700);
+  }
+</style>

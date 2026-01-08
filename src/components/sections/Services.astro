@@ -9,13 +9,13 @@ import { services } from "../../data/mockData";
   <div class="max-container">
     <div class="text-center mb-16">
       <h2 class="heading-2 text-gray-900 mb-4">Nuestros Servicios</h2>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+      <p class="section-subtitle">
         Ofrecemos servicios especializados para facilitar la importación y
         distribución de equipamiento científico
       </p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="services-grid">
       {
         services.map((service, index) => (
           <Card
@@ -25,11 +25,8 @@ import { services } from "../../data/mockData";
           >
             <div class="space-y-2">
               {service.features.map((feature) => (
-                <div class="flex items-start gap-2 text-sm text-gray-600">
-                  <Icon
-                    name="tabler:check"
-                    class="w-4 h-4 text-brand-primary mt-0.5 shrink-0"
-                  />
+                <div class="feature-item">
+                  <Icon name="tabler:check" class="feature-icon" />
                   <span>{feature}</span>
                 </div>
               ))}
@@ -40,3 +37,46 @@ import { services } from "../../data/mockData";
     </div>
   </div>
 </section>
+
+<style>
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .services-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+  }
+
+  .feature-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-brand-primary);
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+  }
+</style>

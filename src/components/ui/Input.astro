@@ -1,6 +1,6 @@
 ---
 interface Props {
-  type?: 'text' | 'email' | 'tel' | 'textarea';
+  type?: "text" | "email" | "tel" | "textarea";
   name: string;
   label?: string;
   placeholder?: string;
@@ -10,42 +10,44 @@ interface Props {
 }
 
 const {
-  type = 'text',
+  type = "text",
   name,
   label,
   placeholder,
   required = false,
-  class: customClass = '',
+  class: customClass = "",
   rows = 4,
 } = Astro.props;
-
-const inputClass = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-colors duration-200 outline-none';
 ---
 
 <div class={`flex flex-col gap-2 ${customClass}`}>
-  {label && (
-    <label for={name} class="text-sm font-semibold text-gray-700">
-      {label}
-      {required && <span class="text-red-500">*</span>}
-    </label>
-  )}
-  {type === 'textarea' ? (
-    <textarea
-      id={name}
-      name={name}
-      placeholder={placeholder}
-      required={required}
-      rows={rows}
-      class={inputClass}
-    ></textarea>
-  ) : (
-    <input
-      type={type}
-      id={name}
-      name={name}
-      placeholder={placeholder}
-      required={required}
-      class={inputClass}
-    />
-  )}
+  {
+    label && (
+      <label for={name} class="text-sm font-semibold text-gray-700">
+        {label}
+        {required && <span class="text-red-500">*</span>}
+      </label>
+    )
+  }
+  {
+    type === "textarea" ? (
+      <textarea
+        id={name}
+        name={name}
+        placeholder={placeholder}
+        required={required}
+        rows={rows}
+        class="input"
+      />
+    ) : (
+      <input
+        type={type}
+        id={name}
+        name={name}
+        placeholder={placeholder}
+        required={required}
+        class="input"
+      />
+    )
+  }
 </div>

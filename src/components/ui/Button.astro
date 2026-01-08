@@ -1,41 +1,43 @@
 ---
 interface Props {
-  variant?: 'primary' | 'secondary' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "outline";
+  size?: "sm" | "md" | "lg";
   href?: string;
-  type?: 'button' | 'submit' | 'reset';
+  type?: "button" | "submit" | "reset";
   class?: string;
 }
 
 const {
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   href,
-  type = 'button',
-  class: customClass = '',
+  type = "button",
+  class: customClass = "",
 } = Astro.props;
 
 const variantClasses = {
-  primary: 'btn-primary',
-  secondary: 'btn-secondary',
-  outline: 'btn-outline',
+  primary: "btn btn-primary",
+  secondary: "btn btn-secondary",
+  outline: "btn btn-outline",
 };
 
 const sizeClasses = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
+  sm: "btn-sm",
+  md: "btn-md",
+  lg: "btn-lg",
 };
 
 const className = `${variantClasses[variant]} ${sizeClasses[size]} ${customClass}`;
 ---
 
-{href ? (
-  <a href={href} class={className}>
-    <slot />
-  </a>
-) : (
-  <button type={type} class={className}>
-    <slot />
-  </button>
-)}
+{
+  href ? (
+    <a href={href} class={className}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={className}>
+      <slot />
+    </button>
+  )
+}

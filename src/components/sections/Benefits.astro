@@ -39,23 +39,21 @@ const benefits = [
   <div class="max-container">
     <div class="text-center mb-16">
       <h2 class="heading-2 text-gray-900 mb-4">¿Por qué elegir BioSupport?</h2>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+      <p class="section-subtitle">
         Más que logística, somos tu socio estratégico en equipamiento científico
       </p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="benefits-grid">
       {
         benefits.map((benefit) => (
-          <div class="flex gap-4">
-            <div class="shrink-0 w-14 h-14 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
-              <Icon name={benefit.icon} class="w-8 h-8" />
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <Icon name={benefit.icon} class="icon-lg" />
             </div>
             <div>
-              <h3 class="font-bold text-lg text-gray-900 mb-2">
-                {benefit.title}
-              </h3>
-              <p class="text-gray-600 text-sm">{benefit.description}</p>
+              <h3 class="benefit-title">{benefit.title}</h3>
+              <p class="benefit-description">{benefit.description}</p>
             </div>
           </div>
         ))
@@ -63,3 +61,64 @@ const benefits = [
     </div>
   </div>
 </section>
+
+<style>
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .benefits-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .benefits-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .benefit-item {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .benefit-icon {
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: rgba(77, 89, 250, 0.1);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-primary);
+  }
+
+  .icon-lg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .benefit-title {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--color-gray-900);
+    margin-bottom: 0.5rem;
+  }
+
+  .benefit-description {
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+  }
+</style>

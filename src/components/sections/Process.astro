@@ -1,33 +1,109 @@
 ---
-import { processSteps } from '../../data/mockData';
+import { processSteps } from "../../data/mockData";
 ---
 
 <section id="proceso" class="section-padding bg-gray-50">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 text-gray-900 mb-4">Proceso Simple y Transparente</h2>
-      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+      <h2 class="heading-2 text-gray-900 mb-4">
+        Proceso Simple y Transparente
+      </h2>
+      <p class="section-subtitle">
         Te acompañamos en cada etapa del proceso de importación
       </p>
     </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-      {processSteps.map((step, index) => (
-        <div class="relative">
-          {/* Connector Line */}
-          {index < processSteps.length - 1 && (
-            <div class="hidden lg:block absolute top-12 left-full w-full h-0.5 bg-linear-to-r from-brand-primary to-brand-light -translate-y-1/2 z-0"></div>
-          )}
-          
-          <div class="relative z-10 bg-white p-6 rounded-xl border-2 border-gray-200 hover:border-brand-primary transition-all duration-300 hover:shadow-lg">
-            <div class="w-12 h-12 rounded-full bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center text-white font-bold text-xl mb-4">
-              {step.step}
+    <div class="process-grid">
+      {
+        processSteps.map((step, index) => (
+          <div class="process-step">
+            {index < processSteps.length - 1 && <div class="step-connector" />}
+
+            <div class="step-card">
+              <div class="step-number">{step.step}</div>
+              <h3 class="step-title">{step.title}</h3>
+              <p class="step-description">{step.description}</p>
             </div>
-            <h3 class="heading-3 text-lg mb-2">{step.title}</h3>
-            <p class="text-gray-600 text-sm">{step.description}</p>
           </div>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>
+
+<style>
+  .section-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-gray-600);
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .process-grid {
+    display: grid;
+    gap: 2rem;
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .process-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .process-step {
+    position: relative;
+  }
+
+  .step-card {
+    position: relative;
+    z-index: 10;
+    background-color: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 2px solid var(--color-gray-200);
+    transition: all var(--transition-slow);
+  }
+
+  .step-card:hover {
+    border-color: var(--color-brand-primary);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .step-number {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to bottom right,
+      var(--color-brand-primary),
+      var(--color-brand-light)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-description {
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+  }
+</style>
