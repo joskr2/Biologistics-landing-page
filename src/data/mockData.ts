@@ -11,55 +11,55 @@ import type {
 
 export const services: Service[] = [
   {
-    id: "microscopios",
+    id: "microscopio-olympus",
     icon: "IconMicroscope",
-    title: "Microscopios y Óptica",
+    title: "Microscopio Olympus CX43",
     description:
-      "Microscopios ópticos, electrónicos y de fluorescencia de las mejores marcas internacionales.",
+      "Microscopio biológico de alto rendimiento con óptica LED y ergonomía avanzada para laboratorios clínicos.",
     features: [
-      "Microscopios ópticos",
-      "Microscopios electrónicos",
-      "Estereomicroscopios",
-      "Accesorios y lentes",
+      "Iluminación LED de larga duración",
+      "Objetivos plan acromáticos",
+      "Sistema óptico UIS2",
+      "Diseño ergonómico anti-fatiga",
     ],
   },
   {
-    id: "centrifugas",
+    id: "centrifuga-eppendorf",
     icon: "IconRotate",
-    title: "Centrífugas y Rotores",
+    title: "Centrífuga Eppendorf 5425",
     description:
-      "Centrífugas de alta velocidad, ultracentrífugas y microcentrífugas para todo tipo de laboratorio.",
+      "Microcentrífuga de alta velocidad con tecnología de bajo ruido y rotores intercambiables.",
     features: [
-      "Centrífugas clínicas",
-      "Ultracentrífugas",
-      "Microcentrífugas",
-      "Rotores especializados",
+      "Velocidad máxima 21,130 × g",
+      "Capacidad 24 × 1.5/2.0 ml",
+      "Tecnología ECO de ahorro energético",
+      "Operación silenciosa <45 dB",
     ],
   },
   {
-    id: "analisis",
+    id: "espectrofotometro-thermo",
     icon: "IconFlask",
-    title: "Equipos de Análisis",
+    title: "Espectrofotómetro Thermo NanoDrop",
     description:
-      "Espectrofotómetros, cromatógrafos y analizadores para control de calidad e investigación.",
+      "Espectrofotómetro UV-Vis de microvolumen para cuantificación de ácidos nucleicos y proteínas.",
     features: [
-      "Espectrofotómetros UV-Vis",
-      "Cromatógrafos HPLC",
-      "Analizadores químicos",
-      "Equipos de PCR",
+      "Requiere solo 1-2 µL de muestra",
+      "Medición en 3 segundos",
+      "Rango espectral 190-850 nm",
+      "Software intuitivo integrado",
     ],
   },
   {
-    id: "refrigeracion",
+    id: "ultracongelador-haier",
     icon: "IconSnowflake",
-    title: "Refrigeración Científica",
+    title: "Ultracongelador Haier DW-86L728",
     description:
-      "Ultracongeladores, refrigeradores de laboratorio y sistemas de criopreservación.",
+      "Ultracongelador de -86°C con sistema de refrigeración dual y máxima eficiencia energética.",
     features: [
-      "Ultracongeladores -80°C",
-      "Refrigeradores de laboratorio",
-      "Tanques de nitrógeno",
-      "Cámaras climáticas",
+      "Temperatura -40°C a -86°C",
+      "Capacidad 728 litros",
+      "Alarmas visuales y sonoras",
+      "Sistema de respaldo de CO2",
     ],
   },
 ];
