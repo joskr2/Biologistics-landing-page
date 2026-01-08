@@ -72,7 +72,8 @@ export const processSteps: ProcessStep[] = [
     description:
       "Cuéntanos qué equipo necesitas y te asesoramos sobre las mejores opciones del mercado.",
     icon: "IconPhone",
-    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=400&fit=crop&auto=format&q=80",
   },
   {
     id: "cotizacion",
@@ -81,7 +82,8 @@ export const processSteps: ProcessStep[] = [
     description:
       "Recibe una propuesta detallada con precios, especificaciones técnicas y opciones de pago.",
     icon: "IconFileText",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop&auto=format&q=80",
   },
   {
     id: "compra",
@@ -90,7 +92,8 @@ export const processSteps: ProcessStep[] = [
     description:
       "Procesa tu pedido con total seguridad. Nos encargamos de la importación y trámites.",
     icon: "IconShoppingCart",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&auto=format&q=80",
   },
   {
     id: "entrega",
@@ -99,7 +102,8 @@ export const processSteps: ProcessStep[] = [
     description:
       "Recibe tu equipo con instalación profesional, garantía completa y capacitación incluida.",
     icon: "IconCheck",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop&auto=format&q=80",
   },
 ];
 
@@ -109,28 +113,32 @@ export const teamMembers: TeamMember[] = [
     name: "Dr. Carlos Mendoza",
     role: "Director General",
     bio: "15 años de experiencia en comercio exterior de equipos científicos y tecnología médica.",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&auto=format&q=80",
   },
   {
     id: "logistica",
     name: "Ing. María González",
     role: "Especialista en Logística",
     bio: "Experta en cadena de suministro internacional y optimización de rutas de importación.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&auto=format&q=80",
   },
   {
     id: "aduanas",
     name: "Lic. Roberto Silva",
     role: "Coordinador de Aduanas",
     bio: "Especialista en trámites aduaneros y normativa DIGEMID con más de 10 años de experiencia.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&auto=format&q=80",
   },
   {
     id: "atencion",
     name: "Ana Torres",
     role: "Atención al Cliente",
     bio: "Dedicada a brindar soporte personalizado y seguimiento continuo a nuestros clientes.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&auto=format&q=80",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&auto=format&q=80",
   },
 ];
 

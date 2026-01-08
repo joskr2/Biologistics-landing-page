@@ -3,56 +3,64 @@ import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 
 const benefits = [
-	{
-		icon: "tabler:rocket",
-		title: "Proceso Ágil",
-		description: "Importaciones en 45-60 días con seguimiento en tiempo real",
-		image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&auto=format&q=80",
-	},
-	{
-		icon: "tabler:shield",
-		title: "Seguridad Total",
-		description: "Seguro internacional y manejo especializado de equipos",
-		image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop&auto=format&q=80",
-	},
-	{
-		icon: "tabler:clipboard-check",
-		title: "Todo Incluido",
-		description: "Trámites aduaneros, certificaciones y permisos sanitarios",
-		image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=300&fit=crop&auto=format&q=80",
-	},
-	{
-		icon: "tabler:coin",
-		title: "Financiamiento",
-		description:
-			"Planes de pago flexibles para instituciones académicas y de investigación",
-		image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop&auto=format&q=80",
-	},
-	{
-		icon: "tabler:tool",
-		title: "Soporte Técnico",
-		description: "Instalación, capacitación y servicio post-venta garantizado",
-		image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop&auto=format&q=80",
-	},
-	{
-		icon: "tabler:world",
-		title: "Red Global",
-		description: "Conexión con proveedores líderes en más de 50 marcas",
-		image: "https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?w=400&h=300&fit=crop&auto=format&q=80",
-	},
+  {
+    icon: "tabler:rocket",
+    title: "Proceso Ágil",
+    description: "Importaciones en 45-60 días con seguimiento en tiempo real",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&auto=format&q=80",
+  },
+  {
+    icon: "tabler:shield",
+    title: "Seguridad Total",
+    description: "Seguro internacional y manejo especializado de equipos",
+    image:
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop&auto=format&q=80",
+  },
+  {
+    icon: "tabler:clipboard-check",
+    title: "Todo Incluido",
+    description: "Trámites aduaneros, certificaciones y permisos sanitarios",
+    image:
+      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=300&fit=crop&auto=format&q=80",
+  },
+  {
+    icon: "tabler:coin",
+    title: "Financiamiento",
+    description:
+      "Planes de pago flexibles para instituciones académicas y de investigación",
+    image:
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop&auto=format&q=80",
+  },
+  {
+    icon: "tabler:tool",
+    title: "Soporte Técnico",
+    description: "Instalación, capacitación y servicio post-venta garantizado",
+    image:
+      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop&auto=format&q=80",
+  },
+  {
+    icon: "tabler:world",
+    title: "Red Global",
+    description: "Conexión con proveedores líderes en más de 50 marcas",
+    image:
+      "https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?w=400&h=300&fit=crop&auto=format&q=80",
+  },
 ];
 
 // Group benefits in sets of 2 for mobile carousel
 const benefitGroups = [];
 for (let i = 0; i < benefits.length; i += 2) {
-	benefitGroups.push(benefits.slice(i, i + 2));
+  benefitGroups.push(benefits.slice(i, i + 2));
 }
 ---
 
 <section class="section-padding benefits-section">
   <div class="max-container">
     <div class="text-center mb-16">
-      <h2 class="heading-2 section-title mb-4">¿Por qué elegir Biologistics?</h2>
+      <h2 class="heading-2 section-title mb-4">
+        ¿Por qué elegir Biologistics?
+      </h2>
       <p class="section-subtitle">
         Tu socio confiable en equipamiento científico de calidad
       </p>
