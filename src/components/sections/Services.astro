@@ -2,6 +2,14 @@
 import { Icon } from "astro-icon/components";
 import Card from "../ui/Card.astro";
 import { services } from "../../data/mockData";
+
+// Imágenes de prueba para cada servicio
+const serviceImages = [
+  "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop",
+];
 ---
 
 <section id="servicios" class="section-padding services-section">
@@ -77,20 +85,27 @@ import { services } from "../../data/mockData";
     <div class="services-grid">
       {
         services.map((service, index) => (
-          <Card
-            title={service.title}
-            description={service.description}
-            featured={index === 0}
-          >
-            <div class="features-list">
-              {service.features.map((feature) => (
-                <div class="feature-item">
-                  <Icon name="tabler:check" class="feature-icon" />
-                  <span>{feature}</span>
-                </div>
-              ))}
+          <div class="service-card-desktop">
+            <div class="service-image">
+              <img
+                src={serviceImages[index] || serviceImages[0]}
+                alt={service.title}
+                loading="lazy"
+              />
             </div>
-          </Card>
+            <div class="service-content">
+              <h3 class="service-title">{service.title}</h3>
+              <p class="service-description">{service.description}</p>
+              <div class="features-list">
+                {service.features.map((feature) => (
+                  <div class="feature-item">
+                    <Icon name="tabler:check" class="feature-icon" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         ))
       }
     </div>
@@ -309,8 +324,65 @@ import { services } from "../../data/mockData";
   @media (min-width: 1024px) {
     .services-grid {
       display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .services-grid {
       grid-template-columns: repeat(4, 1fr);
     }
+  }
+
+  /* Desktop Service Card with Image */
+  .service-card-desktop {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all var(--transition-slow);
+  }
+
+  .service-card-desktop:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-brand-primary);
+  }
+
+  .service-image {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+  }
+
+  .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .service-card-desktop:hover .service-image img {
+    transform: scale(1.05);
+  }
+
+  .service-content {
+    padding: 1.25rem;
+  }
+
+  .service-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-description {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.5;
   }
 
   .features-list {
