@@ -25,3 +25,4 @@ pnpm-debug.log*
 .vscode/
 .serena
 .codacy/codacy.yaml
+test-production.sh
