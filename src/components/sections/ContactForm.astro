@@ -1,8 +1,8 @@
 ---
-import Input from '../ui/Input.astro';
-import Button from '../ui/Button.astro';
-import { IconMail, IconPhone, IconBrandWhatsapp } from '@tabler/icons-react';
-import { companyInfo } from '../../data/mockData';
+import Input from "../ui/Input.astro";
+import Button from "../ui/Button.astro";
+import { Icon } from "astro-icon/components";
+import { companyInfo } from "../../data/mockData";
 ---
 
 <section id="contacto" class="section-padding bg-gray-50">
@@ -12,37 +12,50 @@ import { companyInfo } from '../../data/mockData';
       <div>
         <h2 class="heading-2 text-gray-900 mb-4">Solicita una Cotización</h2>
         <p class="text-xl text-gray-600 mb-8">
-          Cuéntanos sobre tu proyecto y te enviaremos una propuesta detallada en menos de 48 horas.
+          Cuéntanos sobre tu proyecto y te enviaremos una propuesta detallada en
+          menos de 48 horas.
         </p>
 
         <div class="space-y-6">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary">
-              <IconMail size={24} stroke={2} />
+            <div
+              class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary"
+            >
+              <Icon name="tabler:mail" class="w-6 h-6" />
             </div>
             <div>
               <h3 class="font-semibold text-gray-900 mb-1">Email</h3>
-              <a href={`mailto:${companyInfo.email}`} class="text-brand-primary hover:underline">
+              <a
+                href={`mailto:${companyInfo.email}`}
+                class="text-brand-primary hover:underline"
+              >
                 {companyInfo.email}
               </a>
             </div>
           </div>
 
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary">
-              <IconPhone size={24} stroke={2} />
+            <div
+              class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary"
+            >
+              <Icon name="tabler:phone" class="w-6 h-6" />
             </div>
             <div>
               <h3 class="font-semibold text-gray-900 mb-1">Teléfono</h3>
-              <a href={`tel:${companyInfo.phone}`} class="text-brand-primary hover:underline">
+              <a
+                href={`tel:${companyInfo.phone}`}
+                class="text-brand-primary hover:underline"
+              >
                 {companyInfo.phone}
               </a>
             </div>
           </div>
 
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary">
-              <IconBrandWhatsapp size={24} stroke={2} />
+            <div
+              class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary"
+            >
+              <Icon name="tabler:brand-whatsapp" class="w-6 h-6" />
             </div>
             <div>
               <h3 class="font-semibold text-gray-900 mb-1">WhatsApp</h3>
@@ -110,7 +123,8 @@ import { companyInfo } from '../../data/mockData';
           </Button>
 
           <p class="text-xs text-gray-500 text-center">
-            Al enviar este formulario, aceptas nuestra política de privacidad y el tratamiento de tus datos.
+            Al enviar este formulario, aceptas nuestra política de privacidad y
+            el tratamiento de tus datos.
           </p>
         </form>
       </div>

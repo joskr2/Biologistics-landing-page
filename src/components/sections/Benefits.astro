@@ -1,13 +1,37 @@
 ---
-import { IconRocket, IconShield, IconClipboardCheck, IconCoin, IconTool, IconWorld } from '@tabler/icons-react';
+import { Icon } from "astro-icon/components";
 
 const benefits = [
-  { Icon: IconRocket, title: 'Proceso Ágil', description: 'Importaciones en 45-60 días con seguimiento en tiempo real' },
-  { Icon: IconShield, title: 'Seguridad Total', description: 'Seguro internacional y manejo especializado' },
-  { Icon: IconClipboardCheck, title: 'Todo Incluido', description: 'Trámites aduaneros, certificaciones y permisos' },
-  { Icon: IconCoin, title: 'Financiamiento', description: 'Planes de pago flexibles para instituciones' },
-  { Icon: IconTool, title: 'Soporte Técnico', description: 'Instalación, capacitación y servicio post-venta' },
-  { Icon: IconWorld, title: 'Red Global', description: 'Conexión con proveedores en 25+ países' },
+  {
+    icon: "tabler:rocket",
+    title: "Proceso Ágil",
+    description: "Importaciones en 45-60 días con seguimiento en tiempo real",
+  },
+  {
+    icon: "tabler:shield",
+    title: "Seguridad Total",
+    description: "Seguro internacional y manejo especializado",
+  },
+  {
+    icon: "tabler:clipboard-check",
+    title: "Todo Incluido",
+    description: "Trámites aduaneros, certificaciones y permisos",
+  },
+  {
+    icon: "tabler:coin",
+    title: "Financiamiento",
+    description: "Planes de pago flexibles para instituciones",
+  },
+  {
+    icon: "tabler:tool",
+    title: "Soporte Técnico",
+    description: "Instalación, capacitación y servicio post-venta",
+  },
+  {
+    icon: "tabler:world",
+    title: "Red Global",
+    description: "Conexión con proveedores en 25+ países",
+  },
 ];
 ---
 
@@ -21,17 +45,21 @@ const benefits = [
     </div>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {benefits.map((benefit) => (
-        <div class="flex gap-4">
-          <div class="shrink-0 w-14 h-14 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
-            <benefit.Icon size={32} stroke={2} />
+      {
+        benefits.map((benefit) => (
+          <div class="flex gap-4">
+            <div class="shrink-0 w-14 h-14 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
+              <Icon name={benefit.icon} class="w-8 h-8" />
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 mb-2">
+                {benefit.title}
+              </h3>
+              <p class="text-gray-600 text-sm">{benefit.description}</p>
+            </div>
           </div>
-          <div>
-            <h3 class="font-bold text-lg text-gray-900 mb-2">{benefit.title}</h3>
-            <p class="text-gray-600 text-sm">{benefit.description}</p>
-          </div>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>

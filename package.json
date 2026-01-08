@@ -9,9 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@tabler/icons-react": "^3.36.1",
+    "@iconify-json/tabler": "^1.2.26",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.7",
+    "astro-icon": "^1.1.5",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {

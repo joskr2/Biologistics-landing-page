@@ -32,19 +32,15 @@
     @apply text-2xl md:text-3xl font-semibold font-heading;
   }
 
-  .btn-base {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
-  }
-
   .btn-primary {
-    @apply btn-base bg-brand-primary text-white hover:bg-brand-secondary focus:ring-brand-primary;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-brand-primary text-white hover:bg-brand-secondary focus:ring-brand-primary;
   }
 
   .btn-secondary {
-    @apply btn-base bg-brand-secondary text-white hover:bg-brand-primary focus:ring-brand-secondary;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-brand-secondary text-white hover:bg-brand-primary focus:ring-brand-secondary;
   }
 
   .btn-outline {
-    @apply btn-base border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white focus:ring-brand-primary;
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white focus:ring-brand-primary;
   }
 }

@@ -1,6 +1,6 @@
 ---
-import { IconUser } from '@tabler/icons-react';
-import { teamMembers } from '../../data/mockData';
+import { Icon } from "astro-icon/components";
+import { teamMembers } from "../../data/mockData";
 ---
 
 <section id="equipo" class="section-padding bg-white">
@@ -13,18 +13,24 @@ import { teamMembers } from '../../data/mockData';
     </div>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {teamMembers.map((member) => (
-        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
-          <div class="aspect-square bg-linear-to-br from-brand-light/30 to-brand-primary/30 flex items-center justify-center text-white">
-            <IconUser size={80} stroke={1.5} />
+      {
+        teamMembers.map((member) => (
+          <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <div class="aspect-square bg-linear-to-br from-brand-light/30 to-brand-primary/30 flex items-center justify-center text-white">
+              <Icon name="tabler:user" class="w-20 h-20" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-bold text-lg text-gray-900 mb-1">
+                {member.name}
+              </h3>
+              <p class="text-brand-primary text-sm font-semibold mb-3">
+                {member.role}
+              </p>
+              <p class="text-gray-600 text-sm">{member.bio}</p>
+            </div>
           </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lg text-gray-900 mb-1">{member.name}</h3>
-            <p class="text-brand-primary text-sm font-semibold mb-3">{member.role}</p>
-            <p class="text-gray-600 text-sm">{member.bio}</p>
-          </div>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>

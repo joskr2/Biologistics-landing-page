@@ -1,33 +1,39 @@
 ---
-import Button from '../ui/Button.astro';
-import { IconMicroscope, IconCheck } from '@tabler/icons-react';
-import { socialProof, companyInfo } from '../../data/mockData';
+import Button from "../ui/Button.astro";
+import { Icon } from "astro-icon/components";
+import { socialProof, companyInfo } from "../../data/mockData";
 ---
 
-<section id="hero" class="relative bg-linear-to-br from-brand-primary/5 via-white to-brand-light/10 overflow-hidden">
+<section
+  id="hero"
+  class="relative bg-linear-to-br from-brand-primary/5 via-white to-brand-light/10 overflow-hidden"
+>
   <!-- Decorative Elements -->
   <div class="absolute inset-0 overflow-hidden">
-    <div class="absolute -top-1/2 -right-1/2 w-full h-full bg-linear-to-br from-brand-light/20 to-transparent rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-1/2 -left-1/2 w-full h-full bg-linear-to-tr from-brand-primary/10 to-transparent rounded-full blur-3xl"></div>
+    <div
+      class="absolute -top-1/2 -right-1/2 w-full h-full bg-linear-to-br from-brand-light/20 to-transparent rounded-full blur-3xl"
+    >
+    </div>
+    <div
+      class="absolute -bottom-1/2 -left-1/2 w-full h-full bg-linear-to-tr from-brand-primary/10 to-transparent rounded-full blur-3xl"
+    >
+    </div>
   </div>
 
   <div class="max-container section-padding relative z-10">
     <div class="grid lg:grid-cols-2 gap-12 items-center">
       <!-- Content -->
       <div class="space-y-8">
-        <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary/10 rounded-full text-brand-primary font-semibold text-sm">
-          <span class="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></span>
-          {socialProof[0].value} {socialProof[0].label}
-        </div>
-        
         <h1 class="heading-1 text-gray-900">
-          Importación de <span class="text-brand-primary">Equipos Científicos</span> en Perú
+          Importación de <span class="text-brand-primary"
+            >Equipos Científicos</span
+          > en Perú
         </h1>
-        
+
         <p class="text-xl text-gray-600 leading-relaxed">
-          Somos especialistas en logística e importación de equipamiento científico. 
-          Simplificamos el proceso de adquisición internacional para laboratorios, 
-          universidades e instituciones de investigación.
+          Somos especialistas en logística e importación de equipamiento
+          científico. Simplificamos el proceso de adquisición internacional para
+          laboratorios, universidades e instituciones de investigación.
         </p>
 
         <div class="flex flex-wrap gap-4">
@@ -40,35 +46,32 @@ import { socialProof, companyInfo } from '../../data/mockData';
         </div>
 
         <!-- Social Proof Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-200">
-          {socialProof.map((item) => (
-            <div>
-              <div class="text-3xl font-bold text-brand-primary mb-1">{item.value}</div>
-              <div class="text-sm text-gray-600">{item.label}</div>
-            </div>
-          ))}
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-200"
+        >
+          {
+            socialProof.map((item) => (
+              <div>
+                <div class="text-3xl font-bold text-brand-primary mb-1">
+                  {item.value}
+                </div>
+                <div class="text-sm text-gray-600">{item.label}</div>
+              </div>
+            ))
+          }
         </div>
       </div>
 
       <!-- Hero Image / Illustration -->
       <div class="relative">
-        <div class="aspect-square rounded-2xl bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center shadow-2xl">
+        <div
+          class="aspect-square rounded-2xl bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center shadow-2xl"
+        >
           <div class="text-white text-center p-8">
-            <IconMicroscope size={120} stroke={1.5} className="mx-auto mb-4" />
-            <p class="text-xl font-semibold">Equipos Científicos de Clase Mundial</p>
-          </div>
-        </div>
-
-        <!-- Floating Cards -->
-        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
-              <IconCheck size={24} stroke={2.5} />
-            </div>
-            <div>
-              <div class="font-bold text-gray-900">100% Confiable</div>
-              <div class="text-sm text-gray-600">Certificado DIGEMID</div>
-            </div>
+            <Icon name="tabler:microscope" class="w-30 h-30 mx-auto mb-4" />
+            <p class="text-xl font-semibold">
+              Equipos Científicos de Clase Mundial
+            </p>
           </div>
         </div>
       </div>
