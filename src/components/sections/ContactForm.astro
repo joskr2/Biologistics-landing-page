@@ -1,0 +1,119 @@
+---
+import Input from '../ui/Input.astro';
+import Button from '../ui/Button.astro';
+import { IconMail, IconPhone, IconBrandWhatsapp } from '@tabler/icons-react';
+import { companyInfo } from '../../data/mockData';
+---
+
+<section id="contacto" class="section-padding bg-gray-50">
+  <div class="max-container">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Contact Info -->
+      <div>
+        <h2 class="heading-2 text-gray-900 mb-4">Solicita una Cotización</h2>
+        <p class="text-xl text-gray-600 mb-8">
+          Cuéntanos sobre tu proyecto y te enviaremos una propuesta detallada en menos de 48 horas.
+        </p>
+
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary">
+              <IconMail size={24} stroke={2} />
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-1">Email</h3>
+              <a href={`mailto:${companyInfo.email}`} class="text-brand-primary hover:underline">
+                {companyInfo.email}
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary">
+              <IconPhone size={24} stroke={2} />
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-1">Teléfono</h3>
+              <a href={`tel:${companyInfo.phone}`} class="text-brand-primary hover:underline">
+                {companyInfo.phone}
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0 text-brand-primary">
+              <IconBrandWhatsapp size={24} stroke={2} />
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-1">WhatsApp</h3>
+              <a
+                href={`https://wa.me/${companyInfo.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-brand-primary hover:underline"
+              >
+                Chatear ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-lg">
+        <form class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-4">
+            <Input
+              type="text"
+              name="name"
+              label="Nombre completo"
+              placeholder="Juan Pérez"
+              required
+            />
+            <Input
+              type="email"
+              name="email"
+              label="Email"
+              placeholder="juan@ejemplo.com"
+              required
+            />
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <Input
+              type="tel"
+              name="phone"
+              label="Teléfono"
+              placeholder="+51 999 999 999"
+              required
+            />
+            <Input
+              type="text"
+              name="company"
+              label="Institución"
+              placeholder="Universidad Nacional"
+              required
+            />
+          </div>
+
+          <Input
+            type="textarea"
+            name="message"
+            label="Mensaje"
+            placeholder="Cuéntanos sobre tu proyecto y los equipos que necesitas..."
+            required
+            rows={5}
+          />
+
+          <Button type="submit" variant="primary" size="lg" class="w-full">
+            Enviar Solicitud
+          </Button>
+
+          <p class="text-xs text-gray-500 text-center">
+            Al enviar este formulario, aceptas nuestra política de privacidad y el tratamiento de tus datos.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

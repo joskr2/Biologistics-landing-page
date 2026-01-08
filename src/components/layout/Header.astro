@@ -1,0 +1,32 @@
+---
+import Navigation from './Navigation.astro';
+import Button from '../ui/Button.astro';
+import { companyInfo } from '../../data/mockData';
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+  <div class="max-container">
+    <div class="flex items-center justify-between py-4">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-lg bg-linear-to-br from-brand-primary to-brand-light flex items-center justify-center">
+          <span class="text-white font-bold text-xl">B</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-xl text-gray-900">{companyInfo.name}</span>
+          <span class="text-xs text-gray-600 hidden sm:block">{companyInfo.tagline}</span>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <Navigation />
+
+      <!-- CTA Button -->
+      <div class="hidden lg:block">
+        <Button href="#contacto" variant="primary" size="sm">
+          Solicitar Cotización
+        </Button>
+      </div>
+    </div>
+  </div>
+</header>

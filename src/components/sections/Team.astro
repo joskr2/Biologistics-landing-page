@@ -1,0 +1,30 @@
+---
+import { IconUser } from '@tabler/icons-react';
+import { teamMembers } from '../../data/mockData';
+---
+
+<section id="equipo" class="section-padding bg-white">
+  <div class="max-container">
+    <div class="text-center mb-16">
+      <h2 class="heading-2 text-gray-900 mb-4">Nuestro Equipo</h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Profesionales experimentados dedicados a tu éxito
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {teamMembers.map((member) => (
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+          <div class="aspect-square bg-linear-to-br from-brand-light/30 to-brand-primary/30 flex items-center justify-center text-white">
+            <IconUser size={80} stroke={1.5} />
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-lg text-gray-900 mb-1">{member.name}</h3>
+            <p class="text-brand-primary text-sm font-semibold mb-3">{member.role}</p>
+            <p class="text-gray-600 text-sm">{member.bio}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

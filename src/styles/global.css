@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #4D59FA;
+  --color-brand-secondary: #4573DE;
+  --color-brand-light: #58ACF5;
+  --color-brand-accent: #43BCE0;
+  --color-brand-cyan: #4DFAFA;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 px-4 md:py-20 lg:py-24;
+  }
+
+  .max-container {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold font-heading;
+  }
+
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-bold font-heading;
+  }
+
+  .heading-3 {
+    @apply text-2xl md:text-3xl font-semibold font-heading;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-brand-primary text-white hover:bg-brand-secondary focus:ring-brand-primary;
+  }
+
+  .btn-secondary {
+    @apply btn-base bg-brand-secondary text-white hover:bg-brand-primary focus:ring-brand-secondary;
+  }
+
+  .btn-outline {
+    @apply btn-base border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white focus:ring-brand-primary;
+  }
+}

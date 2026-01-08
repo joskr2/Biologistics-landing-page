@@ -1,0 +1,28 @@
+---
+import { faqItems } from '../../data/mockData';
+---
+
+<section id="faq" class="section-padding bg-white">
+  <div class="max-container">
+    <div class="text-center mb-16">
+      <h2 class="heading-2 text-gray-900 mb-4">Preguntas Frecuentes</h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Respuestas a las dudas más comunes sobre importación de equipos
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-4">
+      {faqItems.map((item) => (
+        <details class="group bg-gray-50 rounded-xl border border-gray-200 hover:border-brand-primary transition-colors duration-200">
+          <summary class="p-6 cursor-pointer flex justify-between items-center font-semibold text-gray-900 list-none">
+            <span>{item.question}</span>
+            <span class="text-brand-primary text-2xl group-open:rotate-45 transition-transform duration-200">+</span>
+          </summary>
+          <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+            {item.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
