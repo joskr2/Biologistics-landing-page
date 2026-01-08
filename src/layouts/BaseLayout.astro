@@ -5,15 +5,15 @@ import WhatsAppButton from "../components/ui/WhatsAppButton.astro";
 import "../styles/global.css";
 
 interface Props {
-	title: string;
-	description?: string;
-	image?: string;
+  title: string;
+  description?: string;
+  image?: string;
 }
 
 const {
-	title,
-	description = "Especialistas en importación y distribución de equipos científicos en Perú",
-	image = "/og-image.jpg",
+  title,
+  description = "Especialistas en importación y distribución de equipos científicos en Perú",
+  image = "/og-image.svg",
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -25,6 +25,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="importación equipos científicos Perú, equipamiento laboratorio, distribución equipos médicos, certificación DIGEMID, importación instrumentos científicos, logística equipos científicos, equipos laboratorio Perú, importación tecnología médica"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="author" content="BioSupport" />
+    <meta
+      name="publisher"
+      content="BioSupport - Logística e Importaciones Científicas"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />

@@ -1,0 +1,17 @@
+# robots.txt para BioSupport
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://biosuport.pe/sitemap.xml
+
+# Crawl-delay para bots más agresivos
+User-agent: *
+Crawl-delay: 1
+
+# Bloquear bots maliciosos comunes
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10

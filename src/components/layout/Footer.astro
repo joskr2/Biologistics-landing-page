@@ -5,34 +5,86 @@ import { companyInfo } from "../../data/mockData";
 const currentYear = new Date().getFullYear();
 
 const footerLinks = {
-	servicios: [
-		{ label: "Importación", href: "servicios" },
-		{ label: "Distribución", href: "servicios" },
-		{ label: "Certificaciones", href: "servicios" },
-		{ label: "Consultoría", href: "servicios" },
-	],
-	empresa: [
-		{ label: "Nosotros", href: "equipo" },
-		{ label: "Proceso", href: "proceso" },
-		{ label: "Testimonios", href: "testimonios" },
-		{ label: "FAQ", href: "#faq" },
-	],
-	legal: [
-		{ label: "Términos y Condiciones", href: "#" },
-		{ label: "Política de Privacidad", href: "#" },
-		{ label: "Política de Cookies", href: "#" },
-	],
+  servicios: [
+    {
+      label: "Importación",
+      href: "servicios",
+      title: "Servicio de importación de equipos",
+    },
+    {
+      label: "Distribución",
+      href: "servicios",
+      title: "Servicio de distribución nacional",
+    },
+    {
+      label: "Certificaciones",
+      href: "servicios",
+      title: "Certificaciones y registros sanitarios",
+    },
+    {
+      label: "Consultoría",
+      href: "servicios",
+      title: "Consultoría especializada",
+    },
+  ],
+  empresa: [
+    { label: "Nosotros", href: "equipo", title: "Conocer nuestro equipo" },
+    {
+      label: "Proceso",
+      href: "proceso",
+      title: "Nuestro proceso de importación",
+    },
+    {
+      label: "Testimonios",
+      href: "testimonios",
+      title: "Testimonios de clientes",
+    },
+    { label: "FAQ", href: "#faq", title: "Preguntas frecuentes" },
+  ],
+  legal: [
+    {
+      label: "Términos y Condiciones",
+      href: "#",
+      title: "Términos y condiciones del servicio",
+    },
+    {
+      label: "Política de Privacidad",
+      href: "#",
+      title: "Política de privacidad",
+    },
+    {
+      label: "Política de Cookies",
+      href: "#",
+      title: "Política de uso de cookies",
+    },
+  ],
 };
 
 const socialLinks = [
-	{ name: "LinkedIn", icon: "tabler:brand-linkedin", href: "#" },
-	{ name: "Facebook", icon: "tabler:brand-facebook", href: "#" },
-	{ name: "Instagram", icon: "tabler:brand-instagram", href: "#" },
-	{
-		name: "WhatsApp",
-		icon: "tabler:brand-whatsapp",
-		href: `https://wa.me/${companyInfo.whatsapp}`,
-	},
+  {
+    name: "LinkedIn",
+    icon: "tabler:brand-linkedin",
+    href: "#",
+    title: "Visitar nuestro perfil de LinkedIn",
+  },
+  {
+    name: "Facebook",
+    icon: "tabler:brand-facebook",
+    href: "#",
+    title: "Visitar nuestra página de Facebook",
+  },
+  {
+    name: "Instagram",
+    icon: "tabler:brand-instagram",
+    href: "#",
+    title: "Seguirnos en Instagram",
+  },
+  {
+    name: "WhatsApp",
+    icon: "tabler:brand-whatsapp",
+    href: `https://wa.me/${companyInfo.whatsapp}`,
+    title: "Contactar por WhatsApp",
+  },
 ];
 ---
 
@@ -55,6 +107,7 @@ const socialLinks = [
                 href={social.href}
                 class="social-link"
                 aria-label={social.name}
+                title={social.title}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -72,7 +125,7 @@ const socialLinks = [
           {
             footerLinks.servicios.map((link) => (
               <li>
-                <a href={link.href} class="footer-link">
+                <a href={link.href} class="footer-link" title={link.title}>
                   {link.label}
                 </a>
               </li>
@@ -88,7 +141,7 @@ const socialLinks = [
           {
             footerLinks.empresa.map((link) => (
               <li>
-                <a href={link.href} class="footer-link">
+                <a href={link.href} class="footer-link" title={link.title}>
                   {link.label}
                 </a>
               </li>
@@ -103,13 +156,21 @@ const socialLinks = [
         <ul class="space-y-3 text-gray-400 text-sm">
           <li class="flex items-start gap-2">
             <Icon name="tabler:mail" class="contact-icon" aria-hidden="true" />
-            <a href={`mailto:${companyInfo.email}`} class="footer-link">
+            <a
+              href={`mailto:${companyInfo.email}`}
+              class="footer-link"
+              title="Enviar correo electrónico"
+            >
               {companyInfo.email}
             </a>
           </li>
           <li class="flex items-start gap-2">
             <Icon name="tabler:phone" class="contact-icon" aria-hidden="true" />
-            <a href={`tel:${companyInfo.phone}`} class="footer-link">
+            <a
+              href={`tel:${companyInfo.phone}`}
+              class="footer-link"
+              title="Llamar por teléfono"
+            >
               {companyInfo.phone}
             </a>
           </li>
@@ -135,7 +196,7 @@ const socialLinks = [
         <div class="footer-legal">
           {
             footerLinks.legal.map((link) => (
-              <a href={link.href} class="footer-link">
+              <a href={link.href} class="footer-link" title={link.title}>
                 {link.label}
               </a>
             ))

@@ -5,10 +5,10 @@ import { services } from "../../data/mockData";
 
 // Imágenes de prueba para cada servicio
 const serviceImages = [
-	"https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&h=400&fit=crop",
-	"https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&h=400&fit=crop",
-	"https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop",
-	"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop",
 ];
 ---
 
@@ -90,6 +90,7 @@ const serviceImages = [
               <img
                 src={serviceImages[index] || serviceImages[0]}
                 alt={service.title}
+                title={service.title}
                 loading="lazy"
               />
             </div>
@@ -99,7 +100,11 @@ const serviceImages = [
               <div class="features-list">
                 {service.features.map((feature) => (
                   <div class="feature-item">
-                    <Icon name="tabler:check" class="feature-icon" />
+                    <Icon
+                      name="tabler:check"
+                      class="feature-icon"
+                      aria-hidden="true"
+                    />
                     <span>{feature}</span>
                   </div>
                 ))}

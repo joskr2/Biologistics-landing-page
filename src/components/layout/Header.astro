@@ -8,12 +8,16 @@ import { companyInfo } from "../../data/mockData";
   <div class="max-container">
     <div class="header-inner">
       <!-- Skip to content link -->
-      <a href="#servicios" class="skip-link">
+      <a
+        href="#servicios"
+        class="skip-link"
+        title="Ir directamente a la sección de servicios"
+      >
         Saltar al contenido principal
       </a>
 
       <!-- Logo -->
-      <a href="/" class="header-logo">
+      <a href="/" class="header-logo" title="Volver a la página de inicio">
         <div class="logo-icon" aria-hidden="true">
           <span>B</span>
         </div>
@@ -101,7 +105,12 @@ import { companyInfo } from "../../data/mockData";
         </button>
 
         <div class="header-cta">
-          <Button href="#contacto" variant="primary" size="sm">
+          <Button
+            href="#contacto"
+            variant="primary"
+            size="sm"
+            title="Solicitar cotización"
+          >
             Solicitar Cotización
           </Button>
         </div>
@@ -120,15 +129,38 @@ import { companyInfo } from "../../data/mockData";
   aria-hidden="true"
 >
   <nav class="mobile-nav" aria-label="Navegación principal móvil">
-    <a href="#servicios" class="mobile-nav-link">Servicios</a>
-    <a href="#proceso" class="mobile-nav-link">Proceso</a>
-    <a href="#equipo" class="mobile-nav-link">Equipo</a>
-    <a href="#testimonios" class="mobile-nav-link">Testimonios</a>
-    <a href="#faq" class="mobile-nav-link">FAQ</a>
-    <a href="#contacto" class="mobile-nav-link">Contacto</a>
+    <a
+      href="#servicios"
+      class="mobile-nav-link"
+      title="Ver nuestros servicios de importación">Servicios</a
+    >
+    <a
+      href="#proceso"
+      class="mobile-nav-link"
+      title="Conocer nuestro proceso de importación">Proceso</a
+    >
+    <a href="#equipo" class="mobile-nav-link" title="Conocer a nuestro equipo"
+      >Equipo</a
+    >
+    <a
+      href="#testimonios"
+      class="mobile-nav-link"
+      title="Leer testimonios de clientes">Testimonios</a
+    >
+    <a href="#faq" class="mobile-nav-link" title="Ver preguntas frecuentes"
+      >FAQ</a
+    >
+    <a href="#contacto" class="mobile-nav-link" title="Contactar con BioSupport"
+      >Contacto</a
+    >
   </nav>
   <div class="mobile-menu-cta">
-    <Button href="#contacto" variant="primary" size="md">
+    <Button
+      href="#contacto"
+      variant="primary"
+      size="md"
+      title="Solicitar cotización"
+    >
       Solicitar Cotización
     </Button>
   </div>

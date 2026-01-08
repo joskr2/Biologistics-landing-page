@@ -1,0 +1,33 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none"
+  xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <rect width="1200" height="630" fill="url(#gradient)"/>
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4D59FA" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#58ACF5" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#4D59FA" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Logo circle -->
+  <circle cx="200" cy="315" r="80" fill="#4D59FA"/>
+  <text x="200" y="340" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="white" text-anchor="middle">B</text>
+
+  <!-- Main text -->
+  <text x="350" y="280" font-family="Arial, sans-serif" font-size="56" font-weight="bold" fill="#1a1a1a">BioSupport</text>
+  <text x="350" y="340" font-family="Arial, sans-serif" font-size="32" fill="#4D59FA" font-weight="600">Importación de Equipos Científicos</text>
+  <text x="350" y="390" font-family="Arial, sans-serif" font-size="28" fill="#666666">Perú</text>
+
+  <!-- Bottom tagline -->
+  <text x="600" y="560" font-family="Arial, sans-serif" font-size="20" fill="#888888" text-anchor="middle">Logística e Importaciones Científicas</text>
+
+  <!-- Decorative elements -->
+  <circle cx="1050" cy="150" r="100" fill="#58ACF5" opacity="0.1"/>
+  <circle cx="1100" cy="500" r="80" fill="#4DFAFA" opacity="0.1"/>
+</svg>

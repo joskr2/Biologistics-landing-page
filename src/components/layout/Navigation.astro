@@ -1,11 +1,23 @@
 ---
 const navItems = [
-	{ href: "#servicios", label: "Servicios" },
-	{ href: "#proceso", label: "Proceso" },
-	{ href: "#equipo", label: "Equipo" },
-	{ href: "#testimonios", label: "Testimonios" },
-	{ href: "#faq", label: "FAQ" },
-	{ href: "#contacto", label: "Contacto" },
+  {
+    href: "#servicios",
+    label: "Servicios",
+    title: "Ver nuestros servicios de importación",
+  },
+  {
+    href: "#proceso",
+    label: "Proceso",
+    title: "Conocer nuestro proceso de importación",
+  },
+  { href: "#equipo", label: "Equipo", title: "Conocer a nuestro equipo" },
+  {
+    href: "#testimonios",
+    label: "Testimonios",
+    title: "Leer testimonios de clientes",
+  },
+  { href: "#faq", label: "FAQ", title: "Ver preguntas frecuentes" },
+  { href: "#contacto", label: "Contacto", title: "Contactar con BioSupport" },
 ];
 ---
 
@@ -16,6 +28,7 @@ const navItems = [
         href={item.href}
         class="nav-link"
         data-section={item.href.replace("#", "")}
+        title={item.title}
       >
         {item.label}
       </a>
