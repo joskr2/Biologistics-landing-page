@@ -86,34 +86,61 @@ import { testimonials } from "../../data/mockData";
 </section>
 
 <script>
-  import { initCarousel } from "../../utils/carousel";
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
 
   document.addEventListener("DOMContentLoaded", () => {
-    const carousel = initCarousel({
-      carouselId: "testimonials-carousel",
-      trackId: "testimonials-track",
-      indicatorSelector: ".testimonials-indicator",
-      autoplayInterval: 10000,
-      pauseOnTouch: true,
+    const emblaNode = document.querySelector<HTMLElement>(
+      "#testimonials-carousel .carousel-viewport"
+    );
+    const prevBtn = document.getElementById("testimonials-prev");
+    const nextBtn = document.getElementById("testimonials-next");
+    const dots = document.querySelectorAll<HTMLButtonElement>(
+      ".testimonials-indicator"
+    );
+
+    if (!emblaNode) return;
+
+    const OPTIONS = { loop: true, duration: 25 };
+    const autoplayPlugin = Autoplay({
+      delay: 10000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    });
+    const PLUGINS = [autoplayPlugin];
+
+    const emblaApi = EmblaCarousel(emblaNode, OPTIONS, PLUGINS);
+
+    // Update indicators on slide change
+    const updateIndicators = () => {
+      const selectedIndex = emblaApi.selectedScrollSnap();
+      dots.forEach((dot, index) => {
+        const isActive = index === selectedIndex;
+        dot.classList.toggle("active", isActive);
+        dot.setAttribute("aria-selected", isActive.toString());
+      });
+    };
+
+    // Connect dots to carousel
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        emblaApi.scrollTo(index);
+        autoplayPlugin.reset();
+      });
     });
 
     // Connect navigation buttons
-    const prevBtn = document.getElementById("testimonials-prev");
-    const nextBtn = document.getElementById("testimonials-next");
+    prevBtn?.addEventListener("click", () => {
+      emblaApi.scrollPrev();
+      autoplayPlugin.reset();
+    });
+    nextBtn?.addEventListener("click", () => {
+      emblaApi.scrollNext();
+      autoplayPlugin.reset();
+    });
 
-    if (carousel && prevBtn && nextBtn) {
-      prevBtn.addEventListener("click", () => {
-        carousel.prevSlide();
-        carousel.stopAutoPlay();
-        carousel.startAutoPlay();
-      });
-
-      nextBtn.addEventListener("click", () => {
-        carousel.nextSlide();
-        carousel.stopAutoPlay();
-        carousel.startAutoPlay();
-      });
-    }
+    emblaApi.on("select", updateIndicators);
+    emblaApi.on("init", updateIndicators);
   });
 </script>
 
@@ -159,7 +186,6 @@ import { testimonials } from "../../data/mockData";
 
   .carousel-track {
     display: flex;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .carousel-slide {

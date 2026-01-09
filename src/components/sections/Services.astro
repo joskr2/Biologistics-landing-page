@@ -37,6 +37,7 @@ const serviceImages = [
                     <Image
                       src={serviceImages[index] || serviceImages[0]}
                       alt={service.title}
+                      title={service.title}
                       width={600}
                       height={400}
                       format="webp"
@@ -107,6 +108,7 @@ const serviceImages = [
               <Image
                 src={serviceImages[index] || serviceImages[0]}
                 alt={service.title}
+                title={service.title}
                 width={600}
                 height={400}
                 format="webp"
@@ -138,48 +140,66 @@ const serviceImages = [
 </section>
 
 <script>
-  import { initCarousel } from "../../utils/carousel";
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
 
-  // Initialize carousel dots and setup
   function setupServicesCarousel() {
+    const emblaNode = document.getElementById("services-carousel");
     const dotsContainer = document.getElementById("services-dots");
-    const track = document.getElementById("services-track");
-    const slides = track?.querySelectorAll(".service-slide");
     const prevBtn = document.getElementById("services-prev");
     const nextBtn = document.getElementById("services-next");
 
-    const totalSlides = slides?.length || 0;
-    if (!totalSlides || !dotsContainer) return;
+    if (!emblaNode) return;
+
+    const OPTIONS = { loop: true, duration: 25 };
+    const autoplayPlugin = Autoplay({
+      delay: 8000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    });
+    const PLUGINS = [autoplayPlugin];
+
+    const emblaApi = EmblaCarousel(emblaNode, OPTIONS, PLUGINS);
+    const totalSlides = emblaApi.scrollSnapList().length;
 
     // Create dots
-    const fragment = document.createDocumentFragment();
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement("button");
-      dot.classList.add("carousel-dot");
-      if (i === 0) dot.classList.add("active");
-      dot.setAttribute("aria-label", `Ir a producto ${i + 1}`);
-      fragment.appendChild(dot);
+    if (dotsContainer) {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.classList.add("carousel-dot");
+        if (i === 0) dot.classList.add("active");
+        dot.setAttribute("aria-label", `Ir a producto ${i + 1}`);
+        dot.addEventListener("click", () => {
+          emblaApi.scrollTo(i);
+          autoplayPlugin.reset();
+        });
+        fragment.appendChild(dot);
+      }
+      dotsContainer.appendChild(fragment);
     }
-    dotsContainer.appendChild(fragment);
 
-    // Initialize carousel with utility
-    const carouselInstance = initCarousel({
-      carouselId: "services-carousel",
-      trackId: "services-track",
-      indicatorSelector: "#services-dots .carousel-dot",
-      autoplayInterval: 8000,
-      pauseOnTouch: true,
+    // Update dots on slide change
+    const updateIndicators = () => {
+      const dots =
+        dotsContainer?.querySelectorAll<HTMLButtonElement>(".carousel-dot");
+      const selectedIndex = emblaApi.selectedScrollSnap();
+      dots?.forEach((dot, index) => {
+        dot.classList.toggle("active", index === selectedIndex);
+      });
+    };
+
+    // Connect prev/next buttons
+    prevBtn?.addEventListener("click", () => {
+      emblaApi.scrollPrev();
+      autoplayPlugin.reset();
+    });
+    nextBtn?.addEventListener("click", () => {
+      emblaApi.scrollNext();
+      autoplayPlugin.reset();
     });
 
-    // Connect prev/next buttons to carousel instance
-    if (carouselInstance) {
-      prevBtn?.addEventListener("click", () => {
-        carouselInstance.prevSlide();
-      });
-      nextBtn?.addEventListener("click", () => {
-        carouselInstance.nextSlide();
-      });
-    }
+    emblaApi.on("select", updateIndicators);
   }
 
   // Initialize when browser is idle
@@ -232,11 +252,11 @@ const serviceImages = [
 
   .services-track {
     display: flex;
-    transition: transform 0.5s ease;
   }
 
   .service-slide {
-    min-width: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
     padding: 0 0.5rem;
     box-sizing: border-box;
   }

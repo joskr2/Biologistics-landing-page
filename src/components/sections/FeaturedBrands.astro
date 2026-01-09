@@ -34,6 +34,7 @@ const brandImages = [
                     <Image
                       src={brandImages[index] || brandImages[0]}
                       alt={brand.title}
+                      title={brand.title}
                       width={600}
                       height={400}
                       format="webp"
@@ -102,6 +103,7 @@ const brandImages = [
               <Image
                 src={brandImages[index] || brandImages[0]}
                 alt={brand.title}
+                title={brand.title}
                 width={600}
                 height={400}
                 format="webp"
@@ -133,48 +135,66 @@ const brandImages = [
 </section>
 
 <script>
-  import { initCarousel } from "../../utils/carousel";
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
 
-  // Initialize carousel dots and setup
   function setupBrandsCarousel() {
+    const emblaNode = document.getElementById("brands-carousel");
     const dotsContainer = document.getElementById("brands-dots");
-    const track = document.getElementById("brands-track");
-    const slides = track?.querySelectorAll(".brand-slide");
     const prevBtn = document.getElementById("brands-prev");
     const nextBtn = document.getElementById("brands-next");
 
-    const totalSlides = slides?.length || 0;
-    if (!totalSlides || !dotsContainer) return;
+    if (!emblaNode) return;
+
+    const OPTIONS = { loop: true, duration: 25 };
+    const autoplayPlugin = Autoplay({
+      delay: 8000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    });
+    const PLUGINS = [autoplayPlugin];
+
+    const emblaApi = EmblaCarousel(emblaNode, OPTIONS, PLUGINS);
+    const totalSlides = emblaApi.scrollSnapList().length;
 
     // Create dots
-    const fragment = document.createDocumentFragment();
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement("button");
-      dot.classList.add("carousel-dot");
-      if (i === 0) dot.classList.add("active");
-      dot.setAttribute("aria-label", `Ir a marca ${i + 1}`);
-      fragment.appendChild(dot);
+    if (dotsContainer) {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.classList.add("carousel-dot");
+        if (i === 0) dot.classList.add("active");
+        dot.setAttribute("aria-label", `Ir a marca ${i + 1}`);
+        dot.addEventListener("click", () => {
+          emblaApi.scrollTo(i);
+          autoplayPlugin.reset();
+        });
+        fragment.appendChild(dot);
+      }
+      dotsContainer.appendChild(fragment);
     }
-    dotsContainer.appendChild(fragment);
 
-    // Initialize carousel with utility
-    const carouselInstance = initCarousel({
-      carouselId: "brands-carousel",
-      trackId: "brands-track",
-      indicatorSelector: "#brands-dots .carousel-dot",
-      autoplayInterval: 8000,
-      pauseOnTouch: true,
+    // Update dots on slide change
+    const updateIndicators = () => {
+      const dots =
+        dotsContainer?.querySelectorAll<HTMLButtonElement>(".carousel-dot");
+      const selectedIndex = emblaApi.selectedScrollSnap();
+      dots?.forEach((dot, index) => {
+        dot.classList.toggle("active", index === selectedIndex);
+      });
+    };
+
+    // Connect prev/next buttons
+    prevBtn?.addEventListener("click", () => {
+      emblaApi.scrollPrev();
+      autoplayPlugin.reset();
+    });
+    nextBtn?.addEventListener("click", () => {
+      emblaApi.scrollNext();
+      autoplayPlugin.reset();
     });
 
-    // Connect prev/next buttons to carousel instance
-    if (carouselInstance) {
-      prevBtn?.addEventListener("click", () => {
-        carouselInstance.prevSlide();
-      });
-      nextBtn?.addEventListener("click", () => {
-        carouselInstance.nextSlide();
-      });
-    }
+    emblaApi.on("select", updateIndicators);
   }
 
   // Initialize when browser is idle
@@ -227,11 +247,11 @@ const brandImages = [
 
   .brands-track {
     display: flex;
-    transition: transform 0.5s ease;
   }
 
   .brand-slide {
-    min-width: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
     padding: 0 0.5rem;
     box-sizing: border-box;
   }

@@ -4,7 +4,7 @@ import { faqItems } from "../../data/mockData";
 // Group FAQs in sets of 3
 const faqGroups = [];
 for (let i = 0; i < faqItems.length; i += 3) {
-	faqGroups.push(faqItems.slice(i, i + 3));
+  faqGroups.push(faqItems.slice(i, i + 3));
 }
 ---
 
@@ -71,16 +71,42 @@ for (let i = 0; i < faqItems.length; i += 3) {
 </section>
 
 <script>
-  import { initCarousel } from "../../utils/carousel";
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
 
-  // Initialize FAQ carousel with shared utility
-  initCarousel({
-    carouselId: "faq-carousel",
-    trackId: "faq-track",
-    indicatorSelector: ".faq-indicator",
-    autoplayInterval: 8000,
-    pauseOnTouch: true,
-  });
+  const emblaNode = document.getElementById("faq-carousel");
+  const dots = document.querySelectorAll<HTMLButtonElement>(".faq-indicator");
+
+  if (emblaNode) {
+    const OPTIONS = { loop: true, duration: 25 };
+    const autoplayPlugin = Autoplay({
+      delay: 8000,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    });
+    const PLUGINS = [autoplayPlugin];
+
+    const emblaApi = EmblaCarousel(emblaNode, OPTIONS, PLUGINS);
+
+    // Update indicators on slide change
+    const updateIndicators = () => {
+      const selectedIndex = emblaApi.selectedScrollSnap();
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === selectedIndex);
+      });
+    };
+
+    // Connect dots to carousel
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        emblaApi.scrollTo(index);
+        autoplayPlugin.reset();
+      });
+    });
+
+    emblaApi.on("select", updateIndicators);
+    emblaApi.on("init", updateIndicators);
+  }
 </script>
 
 <style>
@@ -118,11 +144,11 @@ for (let i = 0; i < faqItems.length; i += 3) {
 
   .faq-track {
     display: flex;
-    transition: transform 0.5s ease;
   }
 
   .faq-slide {
-    min-width: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
     padding: 0 0.25rem;
     box-sizing: border-box;
     display: flex;
