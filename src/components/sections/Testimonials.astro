@@ -14,30 +14,108 @@ import { testimonials } from "../../data/mockData";
       </p>
     </div>
 
-    <div class="testimonials-grid">
-      {
-        testimonials.slice(0, 3).map((testimonial) => (
-          <div class="testimonial-card">
-            <div class="stars">
-              {[...Array(testimonial.rating)].map(() => (
-                <Icon name="tabler:star-filled" class="star-icon" />
-              ))}
-            </div>
-            <p class="testimonial-content">"{testimonial.content}"</p>
-            <div class="testimonial-author">
-              <div class="author-avatar">{testimonial.author.charAt(0)}</div>
-              <div>
-                <div class="author-name">{testimonial.author}</div>
-                <div class="author-role">{testimonial.role}</div>
-                <div class="author-company">{testimonial.company}</div>
+    <!-- Carousel Container -->
+    <div id="testimonials-carousel" class="testimonials-carousel">
+      <div class="carousel-viewport">
+        <div id="testimonials-track" class="carousel-track">
+          {
+            testimonials.map((testimonial) => (
+              <div class="carousel-slide">
+                <div class="testimonial-card">
+                  <div class="stars">
+                    {[...Array(testimonial.rating)].map(() => (
+                      <Icon name="tabler:star-filled" class="star-icon" />
+                    ))}
+                  </div>
+                  <p class="testimonial-content">"{testimonial.content}"</p>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">
+                      {testimonial.author.charAt(0)}
+                    </div>
+                    <div>
+                      <div class="author-name">{testimonial.author}</div>
+                      <div class="author-role">{testimonial.role}</div>
+                      <div class="author-company">{testimonial.company}</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        ))
-      }
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button
+        type="button"
+        class="carousel-nav carousel-nav-prev"
+        aria-label="Testimonio anterior"
+        id="testimonials-prev"
+      >
+        <Icon name="tabler:chevron-left" class="nav-icon" />
+      </button>
+      <button
+        type="button"
+        class="carousel-nav carousel-nav-next"
+        aria-label="Testimonio siguiente"
+        id="testimonials-next"
+      >
+        <Icon name="tabler:chevron-right" class="nav-icon" />
+      </button>
+
+      <!-- Indicators -->
+      <div
+        class="carousel-indicators"
+        role="tablist"
+        aria-label="Navegación de testimonios"
+      >
+        {
+          testimonials.map((_, index) => (
+            <button
+              type="button"
+              class={`carousel-indicator testimonials-indicator ${index === 0 ? "active" : ""}`}
+              aria-label={`Ir al testimonio ${index + 1}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              data-index={index}
+            />
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { initCarousel } from "../../utils/carousel";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const carousel = initCarousel({
+      carouselId: "testimonials-carousel",
+      trackId: "testimonials-track",
+      indicatorSelector: ".testimonials-indicator",
+      autoplayInterval: 6000,
+      pauseOnTouch: true,
+    });
+
+    // Connect navigation buttons
+    const prevBtn = document.getElementById("testimonials-prev");
+    const nextBtn = document.getElementById("testimonials-next");
+
+    if (carousel && prevBtn && nextBtn) {
+      prevBtn.addEventListener("click", () => {
+        carousel.prevSlide();
+        carousel.stopAutoPlay();
+        carousel.startAutoPlay();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        carousel.nextSlide();
+        carousel.stopAutoPlay();
+        carousel.startAutoPlay();
+      });
+    }
+  });
+</script>
 
 <style>
   .testimonials-bg {
@@ -67,29 +145,36 @@ import { testimonials } from "../../data/mockData";
     }
   }
 
-  .testimonials-grid {
-    display: grid;
-    gap: 1.5rem;
+  /* Carousel Styles */
+  .testimonials-carousel {
+    position: relative;
+    max-width: 48rem;
+    margin: 0 auto;
   }
 
-  @media (min-width: 768px) {
-    .testimonials-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .carousel-viewport {
+    overflow: hidden;
+    border-radius: 0.75rem;
   }
 
-  @media (min-width: 1024px) {
-    .testimonials-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 0 0.5rem;
   }
 
   .testimonial-card {
     background-color: var(--color-bg);
-    padding: 1.5rem;
+    padding: 2rem;
     border-radius: 0.75rem;
     border: 1px solid var(--color-border);
     transition: box-shadow var(--transition-slow);
+    height: 100%;
   }
 
   .testimonial-card:hover {
@@ -112,8 +197,9 @@ import { testimonials } from "../../data/mockData";
     color: var(--color-text-secondary);
     margin-bottom: 1.5rem;
     font-style: italic;
-    font-size: 0.9375rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.7;
+    min-height: 4.5rem;
   }
 
   .testimonial-author {
@@ -138,6 +224,7 @@ import { testimonials } from "../../data/mockData";
     justify-content: center;
     color: var(--color-white);
     font-weight: 700;
+    flex-shrink: 0;
   }
 
   .author-name {
@@ -154,5 +241,92 @@ import { testimonials } from "../../data/mockData";
     font-size: 0.9375rem;
     color: var(--color-brand-text-accessible);
     font-weight: 600;
+  }
+
+  /* Navigation Arrows */
+  .carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+  }
+
+  .carousel-nav:hover {
+    background-color: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-white);
+  }
+
+  .carousel-nav:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .carousel-nav-prev {
+    left: -1rem;
+  }
+
+  .carousel-nav-next {
+    right: -1rem;
+  }
+
+  @media (min-width: 768px) {
+    .carousel-nav-prev {
+      left: -3rem;
+    }
+
+    .carousel-nav-next {
+      right: -3rem;
+    }
+  }
+
+  .nav-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: inherit;
+  }
+
+  /* Indicators */
+  .carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .carousel-indicator {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-border);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    padding: 0;
+  }
+
+  .carousel-indicator:hover {
+    background-color: var(--color-brand-light);
+  }
+
+  .carousel-indicator.active {
+    background-color: var(--color-brand-primary);
+    width: 1.5rem;
+  }
+
+  .carousel-indicator:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
   }
 </style>
