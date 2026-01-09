@@ -3,12 +3,20 @@ import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import { featuredBrands } from "../../data/mockData";
 
-// Imágenes optimizadas para cada marca
+// Imágenes optimizadas para cada marca (thumbnails)
 const brandImages = [
   "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&h=400&fit=crop&auto=format&q=75",
   "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&h=400&fit=crop&auto=format&q=75",
   "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=400&fit=crop&auto=format&q=75",
   "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=600&h=400&fit=crop&auto=format&q=75",
+];
+
+// High-res images for PhotoSwipe lightbox (pinch-to-zoom)
+const brandImagesHiRes = [
+  "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1600&h=1067&fit=crop&auto=format&q=90",
+  "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=1600&h=1067&fit=crop&auto=format&q=90",
+  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1600&h=1067&fit=crop&auto=format&q=90",
+  "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=1600&h=1067&fit=crop&auto=format&q=90",
 ];
 ---
 
@@ -30,11 +38,18 @@ const brandImages = [
             featuredBrands.map((brand, index) => (
               <div class="brand-slide">
                 <div class="brand-card-mobile">
-                  <div class="brand-image-mobile">
+                  <a
+                    href={brandImagesHiRes[index] || brandImagesHiRes[0]}
+                    class="brand-image-mobile pswp-gallery__item"
+                    data-pswp-width="1600"
+                    data-pswp-height="1067"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Image
                       src={brandImages[index] || brandImages[0]}
                       alt={brand.title}
-                      title={brand.title}
+                      title={`Ver ${brand.title} en detalle`}
                       width={600}
                       height={400}
                       format="webp"
@@ -42,7 +57,27 @@ const brandImages = [
                       decoding={index < 2 ? "sync" : "async"}
                       class="brand-img"
                     />
-                  </div>
+                    <span class="zoom-hint">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <>
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.3-4.3" />
+                          <path d="M11 8v6" />
+                          <path d="M8 11h6" />
+                        </>
+                      </svg>
+                    </span>
+                  </a>
                   <div class="brand-content-mobile">
                     <h3 class="brand-title-mobile">{brand.title}</h3>
                     <p class="brand-description-mobile">{brand.description}</p>
@@ -99,18 +134,45 @@ const brandImages = [
       {
         featuredBrands.map((brand, index) => (
           <div class="brand-card-desktop">
-            <div class="brand-image">
+            <a
+              href={brandImagesHiRes[index] || brandImagesHiRes[0]}
+              class="brand-image pswp-gallery__item"
+              data-pswp-width="1600"
+              data-pswp-height="1067"
+              target="_blank"
+              rel="noreferrer"
+            >
               <Image
                 src={brandImages[index] || brandImages[0]}
                 alt={brand.title}
-                title={brand.title}
+                title={`Ver ${brand.title} en detalle`}
                 width={600}
                 height={400}
                 format="webp"
                 loading={index < 2 ? "eager" : "lazy"}
                 decoding={index < 2 ? "sync" : "async"}
               />
-            </div>
+              <span class="zoom-hint">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <>
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                    <path d="M11 8v6" />
+                    <path d="M8 11h6" />
+                  </>
+                </svg>
+              </span>
+            </a>
             <div class="brand-content">
               <h3 class="brand-title">{brand.title}</h3>
               <p class="brand-description">{brand.description}</p>
@@ -198,11 +260,40 @@ const brandImages = [
     emblaApi.on("select", updateIndicators);
   }
 
+  // Initialize PhotoSwipe lightbox for equipment images
+  async function setupPhotoSwipe() {
+    const { default: PhotoSwipeLightbox } = await import("photoswipe/lightbox");
+    await import("photoswipe/style.css");
+
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: "#marcas",
+      children: ".pswp-gallery__item",
+      pswpModule: () => import("photoswipe"),
+      // Premium touch physics
+      pinchToClose: true,
+      closeOnVerticalDrag: true,
+      // Smooth zoom
+      initialZoomLevel: "fit",
+      secondaryZoomLevel: 2,
+      maxZoomLevel: 4,
+      // UI options
+      bgOpacity: 0.9,
+      showHideAnimationType: "zoom",
+      // Accessibility
+      imageClickAction: "zoom",
+      tapAction: "zoom",
+    });
+
+    lightbox.init();
+  }
+
   // Initialize when browser is idle
   if ("requestIdleCallback" in window) {
     requestIdleCallback(setupBrandsCarousel, { timeout: 2000 });
+    requestIdleCallback(setupPhotoSwipe, { timeout: 3000 });
   } else {
     setTimeout(setupBrandsCarousel, 1);
+    setTimeout(setupPhotoSwipe, 100);
   }
 
   // Animate brand cards on scroll (desktop grid)
@@ -452,5 +543,41 @@ const brandImages = [
     color: var(--color-brand-primary);
     margin-top: 0.125rem;
     flex-shrink: 0;
+  }
+
+  /* PhotoSwipe Lightbox trigger styles */
+  .pswp-gallery__item {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    color: white;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+  }
+
+  .pswp-gallery__item:hover .zoom-hint,
+  .pswp-gallery__item:focus .zoom-hint {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .zoom-hint {
+      opacity: 0.8;
+    }
   }
 </style>
