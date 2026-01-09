@@ -1,11 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
 import Card from "../ui/Card.astro";
 import { services } from "../../data/mockData";
-
-// Placeholder SVG en base64
-const placeholderImage =
-  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlN2ViIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOWNhM2FmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+SW1hZ2VuIG5vIGRpc3BvbmlibGU8L3RleHQ+PC9zdmc+";
 
 // Imágenes optimizadas para cada servicio
 const serviceImages = [
@@ -37,14 +34,15 @@ const serviceImages = [
               <div class="service-slide">
                 <div class="service-card-mobile">
                   <div class="service-image-mobile">
-                    <img
+                    <Image
                       src={serviceImages[index] || serviceImages[0]}
                       alt={service.title}
-                      width="600"
-                      height="400"
-                      loading="lazy"
+                      width={600}
+                      height={400}
+                      format="webp"
+                      loading={index < 2 ? "eager" : "lazy"}
+                      decoding={index < 2 ? "sync" : "async"}
                       class="service-img"
-                      onerror={`this.onerror=null;this.src='${placeholderImage}'`}
                     />
                   </div>
                   <div class="service-content-mobile">
@@ -106,16 +104,14 @@ const serviceImages = [
         services.map((service, index) => (
           <div class="service-card-desktop">
             <div class="service-image">
-              <img
+              <Image
                 src={serviceImages[index] || serviceImages[0]}
                 alt={service.title}
-                title={service.title}
-                loading="lazy"
-                decoding="async"
-                width="600"
-                height="400"
-                style="aspect-ratio: 3/2;"
-                onerror={`this.onerror=null;this.src='${placeholderImage}'`}
+                width={600}
+                height={400}
+                format="webp"
+                loading={index < 2 ? "eager" : "lazy"}
+                decoding={index < 2 ? "sync" : "async"}
               />
             </div>
             <div class="service-content">
@@ -142,120 +138,55 @@ const serviceImages = [
 </section>
 
 <script>
-  // Defer carousel initialization until DOM is ready and idle
-  function initCarousel() {
-    const carousel = document.getElementById("services-carousel");
+  import { initCarousel } from "../../utils/carousel";
+
+  // Initialize carousel dots and setup
+  function setupServicesCarousel() {
+    const dotsContainer = document.getElementById("services-dots");
     const track = document.getElementById("services-track");
     const slides = track?.querySelectorAll(".service-slide");
     const prevBtn = document.getElementById("services-prev");
     const nextBtn = document.getElementById("services-next");
-    const dotsContainer = document.getElementById("services-dots");
-
-    let currentIndex = 0;
-    let autoPlayInterval: ReturnType<typeof setInterval>;
-    let isPaused = false;
 
     const totalSlides = slides?.length || 0;
-    if (!totalSlides) return;
+    if (!totalSlides || !dotsContainer) return;
 
     // Create dots
-    if (dotsContainer) {
-      const fragment = document.createDocumentFragment();
-      for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement("button");
-        dot.classList.add("carousel-dot");
-        if (i === 0) dot.classList.add("active");
-        dot.setAttribute("aria-label", `Ir a slide ${i + 1}`);
-        dot.addEventListener("click", () => goToSlide(i));
-        fragment.appendChild(dot);
-      }
-      dotsContainer.appendChild(fragment);
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("button");
+      dot.classList.add("carousel-dot");
+      if (i === 0) dot.classList.add("active");
+      dot.setAttribute("aria-label", `Ir a producto ${i + 1}`);
+      fragment.appendChild(dot);
     }
+    dotsContainer.appendChild(fragment);
 
-    const updateDots = () => {
-      const dots = dotsContainer?.querySelectorAll(".carousel-dot");
-      dots?.forEach((dot, i) => {
-        dot.classList.toggle("active", i === currentIndex);
+    // Initialize carousel with utility
+    const carouselInstance = initCarousel({
+      carouselId: "services-carousel",
+      trackId: "services-track",
+      indicatorSelector: "#services-dots .carousel-dot",
+      autoplayInterval: 8000,
+      pauseOnTouch: true,
+    });
+
+    // Connect prev/next buttons to carousel instance
+    if (carouselInstance) {
+      prevBtn?.addEventListener("click", () => {
+        carouselInstance.prevSlide();
       });
-    };
-
-    const goToSlide = (index: number) => {
-      if (!track) return;
-      currentIndex = (index + totalSlides) % totalSlides;
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-      updateDots();
-    };
-
-    const nextSlide = () => goToSlide(currentIndex + 1);
-    const prevSlide = () => goToSlide(currentIndex - 1);
-
-    const startAutoPlay = () => {
-      if (!isPaused) {
-        autoPlayInterval = setInterval(nextSlide, 8000);
-      }
-    };
-
-    const stopAutoPlay = () => {
-      clearInterval(autoPlayInterval);
-    };
-
-    prevBtn?.addEventListener("click", () => {
-      prevSlide();
-      stopAutoPlay();
-      startAutoPlay();
-    });
-
-    nextBtn?.addEventListener("click", () => {
-      nextSlide();
-      stopAutoPlay();
-      startAutoPlay();
-    });
-
-    // Pause on hover
-    carousel?.addEventListener("mouseenter", () => {
-      isPaused = true;
-      stopAutoPlay();
-    });
-
-    carousel?.addEventListener("mouseleave", () => {
-      isPaused = false;
-      startAutoPlay();
-    });
-
-    // Touch support
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    carousel?.addEventListener(
-      "touchstart",
-      (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      },
-      { passive: true }
-    );
-
-    carousel?.addEventListener(
-      "touchend",
-      (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 50) {
-          if (diff > 0) nextSlide();
-          else prevSlide();
-        }
-      },
-      { passive: true }
-    );
-
-    // Start autoplay
-    startAutoPlay();
+      nextBtn?.addEventListener("click", () => {
+        carouselInstance.nextSlide();
+      });
+    }
   }
 
-  // Initialize carousel when browser is idle
+  // Initialize when browser is idle
   if ("requestIdleCallback" in window) {
-    requestIdleCallback(initCarousel, { timeout: 2000 });
+    requestIdleCallback(setupServicesCarousel, { timeout: 2000 });
   } else {
-    setTimeout(initCarousel, 1);
+    setTimeout(setupServicesCarousel, 1);
   }
 </script>
 

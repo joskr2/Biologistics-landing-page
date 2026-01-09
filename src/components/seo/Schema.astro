@@ -1,0 +1,29 @@
+---
+import { companyInfo } from "../../data/mockData";
+
+// Define schema data for organization
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: companyInfo.name,
+  url: "https://biologistics.pe",
+  logo: "https://biologistics.pe/logo.png",
+  description:
+    "Especialistas en importación y distribución de equipos científicos de laboratorio en Perú. Certificados DIGEMID y logística especializada.",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "PE",
+    addressLocality: "Lima",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: companyInfo.phone,
+    email: companyInfo.email,
+    contactType: "sales",
+    areaServed: "PE",
+    availableLanguage: ["es"],
+  },
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schemaData)} />
