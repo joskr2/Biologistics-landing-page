@@ -2,11 +2,12 @@
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
+import alpinejs from "@astrojs/alpinejs";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://biologistics.pe",
-  integrations: [icon(), sitemap()],
+  integrations: [icon(), sitemap(), alpinejs()],
   image: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },

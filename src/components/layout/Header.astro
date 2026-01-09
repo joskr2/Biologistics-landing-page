@@ -2,9 +2,63 @@
 import Navigation from "./Navigation.astro";
 import Button from "../ui/Button.astro";
 import { companyInfo } from "../../data/mockData";
+
+const navItems = [
+  {
+    href: "#productos",
+    label: "Productos",
+    title: "Ver nuestro catálogo de equipos científicos",
+  },
+  {
+    href: "#proceso",
+    label: "Proceso",
+    title: "Conocer nuestro proceso de compra",
+  },
+  { href: "#equipo", label: "Equipo", title: "Conocer a nuestro equipo" },
+  {
+    href: "#testimonios",
+    label: "Testimonios",
+    title: "Leer testimonios de clientes",
+  },
+  { href: "#faq", label: "FAQ", title: "Ver preguntas frecuentes" },
+  { href: "#contacto", label: "Contacto", title: "Contactar con BioSupport" },
+];
 ---
 
-<header class="header">
+<header
+  class="header"
+  x-data="{ 
+    menuOpen: false,
+    darkMode: false,
+    init() {
+      // Initialize theme from localStorage or system preference
+      this.darkMode = localStorage.getItem('theme') === 'dark' || 
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      this.applyTheme();
+    },
+    toggleMenu() {
+      this.menuOpen = !this.menuOpen;
+      document.body.style.overflow = this.menuOpen ? 'hidden' : '';
+    },
+    closeMenu() {
+      this.menuOpen = false;
+      document.body.style.overflow = '';
+    },
+    toggleTheme() {
+      this.darkMode = !this.darkMode;
+      this.applyTheme();
+      localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+    },
+    applyTheme() {
+      if (this.darkMode) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+  }"
+  @keydown.escape.window="closeMenu()"
+>
   <div class="max-container">
     <div class="header-inner">
       <!-- Skip to content link -->
@@ -32,14 +86,16 @@ import { companyInfo } from "../../data/mockData";
 
       <!-- Actions: Theme Toggle + Menu (mobile) + CTA (desktop) -->
       <div class="header-actions">
+        <!-- Theme Toggle with Alpine -->
         <button
           class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Cambiar tema"
           type="button"
+          aria-label="Cambiar tema"
+          @click="toggleTheme()"
         >
           <svg
             class="icon-moon"
+            x-show="!darkMode"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -54,6 +110,7 @@ import { companyInfo } from "../../data/mockData";
           </svg>
           <svg
             class="icon-sun"
+            x-show="darkMode"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -68,16 +125,19 @@ import { companyInfo } from "../../data/mockData";
           </svg>
         </button>
 
+        <!-- Mobile Menu Toggle with Alpine -->
         <button
           class="menu-toggle"
-          id="menu-toggle"
           type="button"
-          aria-label="Abrir menú de navegación"
-          aria-expanded="false"
+          :aria-label="menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+          :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
+          :class="{ 'open': menuOpen }"
+          @click="toggleMenu()"
         >
           <svg
             class="menu-icon-open"
+            x-show="!menuOpen"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -91,6 +151,7 @@ import { companyInfo } from "../../data/mockData";
           </svg>
           <svg
             class="menu-icon-close"
+            x-show="menuOpen"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -117,173 +178,59 @@ import { companyInfo } from "../../data/mockData";
       </div>
     </div>
   </div>
+
+  <!-- Mobile Menu with Alpine transitions -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menú de navegación"
+    :aria-hidden="!menuOpen"
+    x-show="menuOpen"
+    x-transition:enter="menu-enter"
+    x-transition:enter-start="menu-enter-start"
+    x-transition:enter-end="menu-enter-end"
+    x-transition:leave="menu-leave"
+    x-transition:leave-start="menu-leave-start"
+    x-transition:leave-end="menu-leave-end"
+    @click.outside="closeMenu()"
+    x-cloak
+  >
+    <nav class="mobile-nav" aria-label="Navegación principal móvil">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="mobile-nav-link"
+            title={item.title}
+            @click="closeMenu()"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mobile-menu-cta">
+      <Button
+        href="#contacto"
+        variant="primary"
+        size="md"
+        title="Solicitar cotización"
+        x-on:click="closeMenu()"
+      >
+        Solicitar Cotización
+      </Button>
+    </div>
+  </div>
 </header>
 
-<!-- Mobile Menu -->
-<div
-  id="mobile-menu"
-  class="mobile-menu"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Menú de navegación"
-  aria-hidden="true"
->
-  <nav class="mobile-nav" aria-label="Navegación principal móvil">
-    <a
-      href="#productos"
-      class="mobile-nav-link"
-      title="Ver nuestro catálogo de equipos científicos">Productos</a
-    >
-    <a
-      href="#proceso"
-      class="mobile-nav-link"
-      title="Conocer nuestro proceso de compra">Proceso</a
-    >
-    <a href="#equipo" class="mobile-nav-link" title="Conocer a nuestro equipo"
-      >Equipo</a
-    >
-    <a
-      href="#testimonios"
-      class="mobile-nav-link"
-      title="Leer testimonios de clientes">Testimonios</a
-    >
-    <a href="#faq" class="mobile-nav-link" title="Ver preguntas frecuentes"
-      >FAQ</a
-    >
-    <a href="#contacto" class="mobile-nav-link" title="Contactar con BioSupport"
-      >Contacto</a
-    >
-  </nav>
-  <div class="mobile-menu-cta">
-    <Button
-      href="#contacto"
-      variant="primary"
-      size="md"
-      title="Solicitar cotización"
-    >
-      Solicitar Cotización
-    </Button>
-  </div>
-</div>
-
-<script>
-  // Theme toggle - optimized
-  function initTheme() {
-    const toggle = document.getElementById("theme-toggle");
-    const html = document.documentElement;
-
-    const getTheme = () => {
-      try {
-        return (
-          localStorage.getItem("theme") ||
-          (window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light")
-        );
-      } catch {
-        return "light";
-      }
-    };
-
-    const setTheme = (theme: string) => {
-      if (theme === "dark") {
-        html.setAttribute("data-theme", "dark");
-      } else {
-        html.removeAttribute("data-theme");
-      }
-      try {
-        localStorage.setItem("theme", theme);
-      } catch {}
-    };
-
-    setTheme(getTheme());
-    toggle?.addEventListener(
-      "click",
-      () =>
-        setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark"),
-      { passive: true }
-    );
-  }
-
-  // Mobile menu - optimized
-  function initMenu() {
-    const toggle = document.getElementById("menu-toggle");
-    const menu = document.getElementById("mobile-menu");
-    if (!toggle || !menu) return;
-
-    const updateMenu = (open: boolean) => {
-      menu.classList.toggle("open", open);
-      toggle.classList.toggle("open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute(
-        "aria-label",
-        open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
-      );
-      menu.setAttribute("aria-hidden", String(!open));
-      document.body.style.overflow = open ? "hidden" : "";
-
-      if (open) {
-        setTimeout(() => {
-          (menu.querySelector("a, button") as HTMLElement)?.focus();
-        }, 100);
-      } else {
-        toggle.focus();
-      }
-    };
-
-    toggle.addEventListener(
-      "click",
-      () => updateMenu(!menu.classList.contains("open")),
-      { passive: true }
-    );
-
-    // Close on link click
-    menu.addEventListener(
-      "click",
-      (e) => {
-        if ((e.target as HTMLElement).tagName === "A") updateMenu(false);
-      },
-      { passive: true }
-    );
-
-    // Keyboard handling
-    menu.addEventListener("keydown", (e: KeyboardEvent) => {
-      if (!menu.classList.contains("open")) return;
-
-      if (e.key === "Escape") {
-        e.preventDefault();
-        updateMenu(false);
-      } else if (e.key === "Tab") {
-        const focusable = Array.from(
-          menu.querySelectorAll("a[href], button:not([disabled])")
-        ) as HTMLElement[];
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last?.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
-      }
-    });
-  }
-
-  // Initialize with requestIdleCallback
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(() => {
-      initTheme();
-      initMenu();
-    });
-  } else {
-    initTheme();
-    initMenu();
-  }
-</script>
-
 <style>
+  /* Hide elements until Alpine initializes */
+  [x-cloak] {
+    display: none !important;
+  }
+
   /* Skip Link */
   .skip-link {
     position: absolute;
@@ -371,6 +318,37 @@ import { companyInfo } from "../../data/mockData";
     gap: 0.5rem;
   }
 
+  /* Theme Toggle */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-brand-primary);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Menu Toggle */
   .menu-toggle {
     display: flex;
     align-items: center;
@@ -400,18 +378,6 @@ import { companyInfo } from "../../data/mockData";
     height: 1.25rem;
   }
 
-  .menu-icon-close {
-    display: none;
-  }
-
-  .menu-toggle.open .menu-icon-open {
-    display: none;
-  }
-
-  .menu-toggle.open .menu-icon-close {
-    display: block;
-  }
-
   @media (min-width: 768px) {
     .menu-toggle {
       display: none;
@@ -437,15 +403,35 @@ import { companyInfo } from "../../data/mockData";
     bottom: 0;
     background-color: var(--color-bg);
     z-index: 40;
-    transform: translateX(100%);
-    transition: transform var(--transition-slow);
     overflow-y: auto;
-    visibility: hidden;
   }
 
-  .mobile-menu.open {
+  /* Alpine.js transition classes */
+  .menu-enter {
+    transition:
+      transform 300ms ease-out,
+      opacity 300ms ease-out;
+  }
+  .menu-enter-start {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  .menu-enter-end {
     transform: translateX(0);
-    visibility: visible;
+    opacity: 1;
+  }
+  .menu-leave {
+    transition:
+      transform 200ms ease-in,
+      opacity 200ms ease-in;
+  }
+  .menu-leave-start {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  .menu-leave-end {
+    transform: translateX(100%);
+    opacity: 0;
   }
 
   @media (min-width: 768px) {
