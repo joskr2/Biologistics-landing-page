@@ -1,6 +1,11 @@
 ---
 import { partners } from "../../data/mockData";
 
+// Agrupar partners de 3 en 3
+const groupedPartners: (typeof partners)[] = [];
+for (let i = 0; i < partners.length; i += 3) {
+  groupedPartners.push(partners.slice(i, i + 3));
+}
 ---
 
 <section class="section-padding partners-section">
@@ -15,82 +20,92 @@ import { partners } from "../../data/mockData";
       </p>
     </div>
 
-    <!-- Auto-scroll Carousel -->
+    <!-- Carousel -->
     <div class="partners-carousel-wrapper">
       <div class="partners-carousel" id="partners-carousel">
         <div class="partners-track" id="partners-track">
-          {/* Duplicate for infinite scroll effect */}
           {
-            [...partners, ...partners].map((partner, index) => (
+            groupedPartners.map((group, groupIndex) => (
               <div class="partner-slide">
-                <div class="partner-card">
-                  <div class={`partner-icon icon-style-${(index % 8) + 1}`}>
-                    <svg
-                      class="partner-svg"
-                      viewBox="0 0 40 40"
-                      fill="currentColor"
-                    >
-                      {index % 8 === 0 && (
-                        <path d="M20 4c-1.1 0-2 .9-2 2v2h-4v-2c0-1.1-.9-2-2-2s-2 .9-2 2v4c0 1.1.9 2 2 2h2v18h-2c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2s2-.9 2-2v-2h4v2c0 1.1.9 2 2 2s2-.9 2-2v-2h4v2c0 1.1.9 2 2 2s2-.9 2-2v-4c0-1.1-.9-2-2-2h-2V12h2c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2s-2 .9-2 2v2h-4V6c0-1.1-.9-2-2-2z" />
-                      )}
-                      {index % 8 === 1 && (
-                        <path d="M26 8h-3V6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v2h-3c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2zm-2 22l2-12H14l2 12h8zm-2-6h-4v-2h4v2z" />
-                      )}
-                      {index % 8 === 2 && <circle cx="20" cy="20" r="4" />}
-                      {index % 8 === 2 && (
-                        <circle
-                          cx="20"
-                          cy="20"
-                          r="10"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        />
-                      )}
-                      {index % 8 === 2 && (
-                        <circle
-                          cx="20"
-                          cy="20"
-                          r="16"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-dasharray="4 4"
-                        />
-                      )}
-                      {index % 8 === 3 && (
-                        <path d="M20 4c-1.5 0-2.7.8-3.4 2H16c-1.7 0-3 1.3-3 3v.6c-1.2.7-2 2-2 3.4v18c0 2.2 1.8 4 4 4h10c2.2 0 4-1.8 4-4V13c0-1.4-.8-2.7-2-3.4V9c0-1.7-1.3-3-3-3h-.6c-.7-1.2-1.9-2-3.4-2zm-2 14h4v2h-4v-2zm-4 4h12v2H14v-2z" />
-                      )}
-                      {index % 8 === 4 && (
-                        <path d="M30 6H10c-2.2 0-4 1.8-4 4v20c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V10c0-2.2-1.8-4-4-4zm-16 8h12v2H14v-2zm0 4h12v2H14v-2zm0 4h8v2h-8v-2z" />
-                      )}
-                      {index % 8 === 5 && (
-                        <path d="M32 14h-4v-4c0-2.2-1.8-4-4-4H16c-2.2 0-4 1.8-4 4v4H8c-2.2 0-4 1.8-4 4v12c0 2.2 1.8 4 4 4h24c2.2 0 4-1.8 4-4V18c0-2.2-1.8-4-4-4zM14 10c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v4H14v-4z" />
-                      )}
-                      {index % 8 === 6 && (
-                        <path d="M20 4l-2 4-4 .6 2.9 2.8-.7 4.1L20 13.2l3.8 2.3-.7-4.1 2.9-2.8-4-.6L20 4zm-10 12v18h20V16H10zm4 4h12v2H14v-2zm0 4h8v2h-8v-2z" />
-                      )}
-                      {index % 8 === 7 && (
-                        <circle
-                          cx="20"
-                          cy="20"
-                          r="14"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        />
-                      )}
-                      {index % 8 === 7 && (
-                        <path
-                          d="M12 20h16M20 12v16"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          fill="none"
-                        />
-                      )}
-                    </svg>
-                  </div>
-                  <p class="partner-name">{partner.name}</p>
+                <div class="partner-slide-inner">
+                  {group.map((partner, index) => {
+                    const globalIndex = groupIndex * 3 + index;
+                    return (
+                      <div class="partner-item">
+                        <div
+                          class={`partner-icon icon-style-${(globalIndex % 8) + 1}`}
+                        >
+                          <svg
+                            class="partner-svg"
+                            viewBox="0 0 40 40"
+                            fill="currentColor"
+                          >
+                            {globalIndex % 8 === 0 && (
+                              <path d="M20 4c-1.1 0-2 .9-2 2v2h-4v-2c0-1.1-.9-2-2-2s-2 .9-2 2v4c0 1.1.9 2 2 2h2v18h-2c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2s2-.9 2-2v-2h4v2c0 1.1.9 2 2 2s2-.9 2-2v-2h4v2c0 1.1.9 2 2 2s2-.9 2-2v-4c0-1.1-.9-2-2-2h-2V12h2c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2s-2 .9-2 2v2h-4V6c0-1.1-.9-2-2-2z" />
+                            )}
+                            {globalIndex % 8 === 1 && (
+                              <path d="M26 8h-3V6c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v2h-3c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2zm-2 22l2-12H14l2 12h8zm-2-6h-4v-2h4v2z" />
+                            )}
+                            {globalIndex % 8 === 2 && (
+                              <circle cx="20" cy="20" r="4" />
+                            )}
+                            {globalIndex % 8 === 2 && (
+                              <circle
+                                cx="20"
+                                cy="20"
+                                r="10"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                              />
+                            )}
+                            {globalIndex % 8 === 2 && (
+                              <circle
+                                cx="20"
+                                cy="20"
+                                r="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-dasharray="4 4"
+                              />
+                            )}
+                            {globalIndex % 8 === 3 && (
+                              <path d="M20 4c-1.5 0-2.7.8-3.4 2H16c-1.7 0-3 1.3-3 3v.6c-1.2.7-2 2-2 3.4v18c0 2.2 1.8 4 4 4h10c2.2 0 4-1.8 4-4V13c0-1.4-.8-2.7-2-3.4V9c0-1.7-1.3-3-3-3h-.6c-.7-1.2-1.9-2-3.4-2zm-2 14h4v2h-4v-2zm-4 4h12v2H14v-2z" />
+                            )}
+                            {globalIndex % 8 === 4 && (
+                              <path d="M30 6H10c-2.2 0-4 1.8-4 4v20c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V10c0-2.2-1.8-4-4-4zm-16 8h12v2H14v-2zm0 4h12v2H14v-2zm0 4h8v2h-8v-2z" />
+                            )}
+                            {globalIndex % 8 === 5 && (
+                              <path d="M32 14h-4v-4c0-2.2-1.8-4-4-4H16c-2.2 0-4 1.8-4 4v4H8c-2.2 0-4 1.8-4 4v12c0 2.2 1.8 4 4 4h24c2.2 0 4-1.8 4-4V18c0-2.2-1.8-4-4-4zM14 10c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v4H14v-4z" />
+                            )}
+                            {globalIndex % 8 === 6 && (
+                              <path d="M20 4l-2 4-4 .6 2.9 2.8-.7 4.1L20 13.2l3.8 2.3-.7-4.1 2.9-2.8-4-.6L20 4zm-10 12v18h20V16H10zm4 4h12v2H14v-2zm0 4h8v2h-8v-2z" />
+                            )}
+                            {globalIndex % 8 === 7 && (
+                              <circle
+                                cx="20"
+                                cy="20"
+                                r="14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                              />
+                            )}
+                            {globalIndex % 8 === 7 && (
+                              <path
+                                d="M12 20h16M20 12v16"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                fill="none"
+                              />
+                            )}
+                          </svg>
+                        </div>
+                        <p class="partner-name">{partner.name}</p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             ))
@@ -102,60 +117,85 @@ import { partners } from "../../data/mockData";
 </section>
 
 <script>
-  const carousel = document.getElementById("partners-carousel");
-  const track = document.getElementById("partners-track");
+  function initPartnersCarousel() {
+    const carousel = document.getElementById("partners-carousel");
+    const track = document.getElementById("partners-track");
+    const slides = track?.querySelectorAll(".partner-slide");
 
-  if (track && carousel) {
-    let scrollPosition = 0;
+    if (!carousel || !track || !slides || slides.length === 0) return;
+
+    let currentIndex = 0;
+    let autoPlayInterval: ReturnType<typeof setInterval>;
     let isPaused = false;
-    const slideWidth = 200; // Approximate slide width
-    const totalWidth = slideWidth * 8; // Original items width
 
-    const scroll = () => {
+    function updateCarousel() {
+      if (!track) return;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+    function startAutoPlay() {
       if (!isPaused) {
-        scrollPosition += 1;
-        if (scrollPosition >= totalWidth) {
-          scrollPosition = 0;
-        }
-        track.style.transform = `translateX(-${scrollPosition}px)`;
+        autoPlayInterval = setInterval(nextSlide, 4000);
       }
-      requestAnimationFrame(scroll);
-    };
+    }
 
-    // Start scrolling
-    requestAnimationFrame(scroll);
+    function stopAutoPlay() {
+      clearInterval(autoPlayInterval);
+    }
 
-    // Pause on hover
-    carousel.addEventListener("mouseenter", () => {
+    carousel?.addEventListener("mouseenter", () => {
       isPaused = true;
+      stopAutoPlay();
     });
 
-    carousel.addEventListener("mouseleave", () => {
+    carousel?.addEventListener("mouseleave", () => {
       isPaused = false;
+      startAutoPlay();
     });
 
-    // Touch support
-    carousel.addEventListener(
+    let touchStartX = 0;
+    carousel?.addEventListener(
       "touchstart",
-      () => {
-        isPaused = true;
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
       },
       { passive: true }
     );
 
-    carousel.addEventListener(
+    carousel?.addEventListener(
       "touchend",
-      () => {
-        isPaused = false;
+      (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
       },
       { passive: true }
     );
+
+    startAutoPlay();
+  }
+
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(initPartnersCarousel, { timeout: 2000 });
+  } else {
+    setTimeout(initPartnersCarousel, 1);
   }
 </script>
 
 <style>
   .partners-section {
-    background-color: var(--color-bg-secondary);
     overflow: hidden;
   }
 
@@ -171,65 +211,65 @@ import { partners } from "../../data/mockData";
     margin-right: auto;
   }
 
-  /* Carousel */
+  /* Carousel - visible en todos los tamaños */
   .partners-carousel-wrapper {
-    margin: 0 -1rem;
-    overflow: hidden;
+    display: block;
+    max-width: 900px;
+    margin: 0 auto;
   }
 
   .partners-carousel {
     overflow: hidden;
-    padding: 1rem 0;
   }
 
   .partners-track {
     display: flex;
-    gap: 1rem;
-    width: max-content;
-    will-change: transform;
+    transition: transform 0.5s ease;
   }
 
   .partner-slide {
-    flex-shrink: 0;
-    width: 160px;
+    min-width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
   }
 
-  @media (min-width: 640px) {
-    .partner-slide {
-      width: 180px;
+  .partner-slide-inner {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .partner-slide-inner {
+      gap: 4rem;
     }
   }
 
-  .partner-card {
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
+  .partner-item {
     text-align: center;
-    transition: all var(--transition-normal);
-  }
-
-  .partner-card:hover {
-    border-color: var(--color-brand-primary);
-    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
   }
 
   .partner-icon {
-    width: 4rem;
-    height: 4rem;
+    width: 10rem;
+    height: 10rem;
     margin: 0 auto 1rem;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--color-bg-tertiary);
     color: var(--color-text-muted);
-    filter: grayscale(100%);
     transition: all var(--transition-normal);
   }
 
-  .partner-card:hover .partner-icon {
-    filter: grayscale(0%);
+  @media (min-width: 768px) {
+    .partner-icon {
+      width: 14rem;
+      height: 14rem;
+    }
+  }
+
+  .partner-item:hover .partner-icon {
     color: var(--color-brand-primary);
     background-color: rgba(77, 89, 250, 0.1);
   }
@@ -272,20 +312,31 @@ import { partners } from "../../data/mockData";
   }
 
   .partner-svg {
-    width: 2rem;
-    height: 2rem;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .partner-svg {
+      width: 7rem;
+      height: 7rem;
+    }
   }
 
   .partner-name {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: 0.75rem;
   }
 
-  .partner-card:hover .partner-name {
-    color: var(--color-text-secondary);
+  @media (min-width: 768px) {
+    .partner-name {
+      font-size: 1.75rem;
+    }
+  }
+
+  .partner-item:hover .partner-name {
+    color: var(--color-brand-primary);
   }
 </style>
