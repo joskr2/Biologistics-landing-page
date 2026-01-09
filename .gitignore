@@ -26,3 +26,4 @@ pnpm-debug.log*
 .serena
 .codacy/codacy.yaml
 test-production.sh
+bun.lock
