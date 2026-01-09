@@ -236,12 +236,14 @@ for (let i = 0; i < partners.length; i += 3) {
   .partner-slide-inner {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 4rem;
   }
 
-  @media (min-width: 768px) {
+  /* Mobile: wrap items in 2 columns */
+  @media (max-width: 767px) {
     .partner-slide-inner {
-      gap: 4rem;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
   }
 
@@ -250,9 +252,18 @@ for (let i = 0; i < partners.length; i += 3) {
     padding: 1.5rem;
   }
 
+  /* Mobile: 2 columns layout */
+  @media (max-width: 767px) {
+    .partner-item {
+      flex: 0 0 calc(50% - 0.5rem);
+      max-width: calc(50% - 0.5rem);
+      padding: 0.75rem;
+    }
+  }
+
   .partner-icon {
-    width: 10rem;
-    height: 10rem;
+    width: 14rem;
+    height: 14rem;
     margin: 0 auto 1rem;
     border-radius: 50%;
     display: flex;
@@ -262,10 +273,20 @@ for (let i = 0; i < partners.length; i += 3) {
     transition: all var(--transition-normal);
   }
 
-  @media (min-width: 768px) {
+  /* Tablet */
+  @media (max-width: 1023px) {
     .partner-icon {
-      width: 14rem;
-      height: 14rem;
+      width: 10rem;
+      height: 10rem;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .partner-icon {
+      width: 4.5rem;
+      height: 4.5rem;
+      margin-bottom: 0.5rem;
     }
   }
 
@@ -312,27 +333,45 @@ for (let i = 0; i < partners.length; i += 3) {
   }
 
   .partner-svg {
-    width: 5rem;
-    height: 5rem;
+    width: 7rem;
+    height: 7rem;
   }
 
-  @media (min-width: 768px) {
+  /* Tablet */
+  @media (max-width: 1023px) {
     .partner-svg {
-      width: 7rem;
-      height: 7rem;
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .partner-svg {
+      width: 2.25rem;
+      height: 2.25rem;
     }
   }
 
   .partner-name {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--color-text);
     margin-top: 0.75rem;
   }
 
-  @media (min-width: 768px) {
+  /* Tablet */
+  @media (max-width: 1023px) {
     .partner-name {
-      font-size: 1.75rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .partner-name {
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
     }
   }
 
