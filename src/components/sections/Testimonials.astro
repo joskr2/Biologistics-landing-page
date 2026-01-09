@@ -88,6 +88,7 @@ import { testimonials } from "../../data/mockData";
 <script>
   import EmblaCarousel from "embla-carousel";
   import Autoplay from "embla-carousel-autoplay";
+  import { animate, inView } from "motion";
 
   document.addEventListener("DOMContentLoaded", () => {
     const emblaNode = document.querySelector<HTMLElement>(
@@ -141,6 +142,15 @@ import { testimonials } from "../../data/mockData";
 
     emblaApi.on("select", updateIndicators);
     emblaApi.on("init", updateIndicators);
+
+    // Animate testimonial cards on scroll
+    inView(".testimonial-card", (element) => {
+      animate(
+        element,
+        { opacity: [0, 1], scale: [0.95, 1] },
+        { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+      );
+    });
   });
 </script>
 

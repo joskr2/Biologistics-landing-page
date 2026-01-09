@@ -142,6 +142,7 @@ const serviceImages = [
 <script>
   import EmblaCarousel from "embla-carousel";
   import Autoplay from "embla-carousel-autoplay";
+  import { animate, inView } from "motion";
 
   function setupServicesCarousel() {
     const emblaNode = document.getElementById("services-carousel");
@@ -208,6 +209,15 @@ const serviceImages = [
   } else {
     setTimeout(setupServicesCarousel, 1);
   }
+
+  // Animate service cards on scroll (desktop grid)
+  inView(".services-grid .service-card-desktop", (element) => {
+    animate(
+      element,
+      { opacity: [0, 1], y: [50, 0] },
+      { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+    );
+  });
 </script>
 
 <style>

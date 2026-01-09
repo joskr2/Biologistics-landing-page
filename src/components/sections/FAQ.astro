@@ -73,6 +73,7 @@ for (let i = 0; i < faqItems.length; i += 3) {
 <script>
   import EmblaCarousel from "embla-carousel";
   import Autoplay from "embla-carousel-autoplay";
+  import { animate, inView } from "motion";
 
   const emblaNode = document.getElementById("faq-carousel");
   const dots = document.querySelectorAll<HTMLButtonElement>(".faq-indicator");
@@ -107,6 +108,15 @@ for (let i = 0; i < faqItems.length; i += 3) {
     emblaApi.on("select", updateIndicators);
     emblaApi.on("init", updateIndicators);
   }
+
+  // Animate FAQ items on scroll (desktop)
+  inView(".faq-item", (element) => {
+    animate(
+      element,
+      { opacity: [0, 1], x: [-30, 0] },
+      { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+    );
+  });
 </script>
 
 <style>

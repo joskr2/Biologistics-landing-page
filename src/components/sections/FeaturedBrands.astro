@@ -137,6 +137,7 @@ const brandImages = [
 <script>
   import EmblaCarousel from "embla-carousel";
   import Autoplay from "embla-carousel-autoplay";
+  import { animate, inView } from "motion";
 
   function setupBrandsCarousel() {
     const emblaNode = document.getElementById("brands-carousel");
@@ -203,6 +204,15 @@ const brandImages = [
   } else {
     setTimeout(setupBrandsCarousel, 1);
   }
+
+  // Animate brand cards on scroll (desktop grid)
+  inView(".brands-grid .brand-card-desktop", (element) => {
+    animate(
+      element,
+      { opacity: [0, 1], y: [50, 0] },
+      { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+    );
+  });
 </script>
 
 <style>

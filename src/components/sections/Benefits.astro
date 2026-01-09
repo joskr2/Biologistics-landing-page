@@ -150,6 +150,7 @@ for (let i = 0; i < benefits.length; i += 2) {
 <script>
   import EmblaCarousel from "embla-carousel";
   import Autoplay from "embla-carousel-autoplay";
+  import { animate, inView } from "motion";
 
   const emblaNode = document.getElementById("benefits-carousel");
   const dots = document.querySelectorAll<HTMLButtonElement>(
@@ -186,6 +187,15 @@ for (let i = 0; i < benefits.length; i += 2) {
     emblaApi.on("select", updateIndicators);
     emblaApi.on("init", updateIndicators);
   }
+
+  // Animate benefit cards on scroll (desktop grid)
+  inView(".benefits-grid .benefit-card", (element) => {
+    animate(
+      element,
+      { opacity: [0, 1], y: [50, 0] },
+      { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+    );
+  });
 </script>
 
 <style>
